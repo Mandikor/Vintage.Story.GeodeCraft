@@ -12,6 +12,7 @@
 
 ## Completed
 
+- [x] In-game testing of material-colored impact particles and solid/hollow fracture sounds.
 - [x] Support both original Geodes and Gemstones and its community fork on Vintage Story 1.22.8.
 - [x] Small/large geode placement, fitted jaws, hammer/chisel animations and controlled strikes.
 - [x] Material-dependent strike progress, turntable positions, tool durability and growing surface cracks.

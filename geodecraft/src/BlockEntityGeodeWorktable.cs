@@ -5,6 +5,7 @@ using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Vintagestory.API.Datastructures;
+using Vintagestory.API.MathTools;
 
 namespace geodecraft.src
 {
@@ -20,6 +21,7 @@ namespace geodecraft.src
         private Shape?[] largeShapes = Array.Empty<Shape?>();
         private long nextStrikeAllowed;
         private float pendingCrackStart = GeodeCrackGeometry.DefaultStart;
+        private double pendingImpactAngle = -Math.PI / 2;
 
         public int GeodeSize => GetGeodeSize(geode);
         public GeodeWorkProgress Progress => GetProgress(geode);
@@ -67,6 +69,7 @@ namespace geodecraft.src
                 var position = live.Entity.Pos;
                 double dx = position.X - (Pos.X + 0.5), dy = position.Y - (Pos.Y + 1), dz = position.Z - (Pos.Z + 0.5);
                 if (dx * dx + dy * dy + dz * dz > 36) return;
+                pendingImpactAngle = dx * dx + dz * dz > 0.0001 ? Math.Atan2(dz, dx) : -Math.PI / 2;
                 pendingCrackStart = Progress.Strikes == 0
                     ? GeodeCrackGeometry.AnchorForDirection(dx, dz) : GeodeCrackGeometry.DefaultStart;
                 if (CommitStrike() && live.WorldData.CurrentGameMode == EnumGameMode.Survival)
@@ -98,6 +101,8 @@ namespace geodecraft.src
             // Store progress on the original item so removing, breaking the
             // table, saving or moving the geode cannot reset prior work.
             var updated = geode.Clone();
+            int size = GetGeodeSize(updated);
+            var filling = GeodeInterior.Ensure(updated, size, Api.World.Rand);
             updated.Attributes.SetInt(GeodeWorkProgress.StrikeAttribute, progress.Advance().Strikes);
             if (!updated.Attributes.HasAttribute(GeodeCrackGeometry.StartAngleAttribute))
                 updated.Attributes.SetFloat(GeodeCrackGeometry.StartAngleAttribute, pendingCrackStart);
@@ -105,7 +110,62 @@ namespace geodecraft.src
             MarkDirty(true);
             Api.World.PlaySoundAt(new AssetLocation("game:sounds/block/rock-hit-pickaxe.ogg"),
                 Pos, GeodeBaseY - 0.5, null, true, 12, 0.65f);
+            // Separate fracture layer with a slightly delayed transient in
+            // the audio asset; do not replace the ordinary hammer impact.
+            var crackSound = filling == GeodeFilling.Hollow
+                ? "geodecraft:sounds/block/geode-crack-hollow.ogg"
+                : "geodecraft:sounds/block/geode-crack-solid.ogg";
+            Api.World.PlaySoundAt(new AssetLocation(crackSound), Pos,
+                GeodeBaseY + (size == 1 ? 2 : 6) / 16.0 - 0.5, null, true, 12, 0.78f);
+            SpawnImpactParticles(updated, progress);
             return true;
+        }
+
+        private void SpawnImpactParticles(ItemStack stack, GeodeWorkProgress before)
+        {
+            // Server-only emission at the validated contact frame. All nearby
+            // clients, including the striking player, receive the same burst.
+            var world = Api.World;
+            int size = GetGeodeSize(stack);
+            string? rock = stack.Block?.Variant?["rock"];
+            var material = rock == null ? null : world.GetBlock(new AssetLocation("game", "rock-" + rock));
+            if (material == null || material.BlockId == 0) material = stack.Block;
+
+            double nx = Math.Cos(pendingImpactAngle), nz = Math.Sin(pendingImpactAngle);
+            double radius = GeodeCrackGeometry.SurfaceRadius(size, pendingImpactAngle, before.Angle) + 0.025;
+            var center = Pos.ToVec3d().Add(0.5 + nx * radius,
+                GeodeBaseY + (size == 1 ? 2 : 6) / 16.0, 0.5 + nz * radius);
+            float outwardX = (float)nx, outwardZ = (float)nz;
+            float spread = size == 1 ? 0.018f : 0.028f;
+
+            // Small solid flakes, ejected away from the contact and falling
+            // under gravity. The vanilla rock block supplies its actual colors.
+            var chips = new SimpleParticleProperties(size == 1 ? 5 : 8, size == 1 ? 8 : 12,
+                ColorUtil.ToRgba(255, 130, 125, 115),
+                center.AddCopy(-spread, -spread, -spread), center.AddCopy(spread, spread, spread),
+                new Vec3f(outwardX * 0.9f - 0.65f, 0.55f, outwardZ * 0.9f - 0.65f),
+                new Vec3f(outwardX * 0.9f + 0.65f, 1.65f, outwardZ * 0.9f + 0.65f),
+                0.65f, 1f, 0.18f, size == 1 ? 0.38f : 0.55f, EnumParticleModel.Cube)
+            {
+                ColorByBlock = material,
+                Bounciness = 0.25f,
+                SizeEvolve = EvolvingNatFloat.create(EnumTransformFunction.LINEAR, -0.12f)
+            };
+            world.SpawnParticles(chips);
+
+            // Fine, brief dust rather than a large smoke cloud.
+            var dust = new SimpleParticleProperties(size == 1 ? 4 : 6, size == 1 ? 7 : 10,
+                ColorUtil.ToRgba(255, 155, 150, 140),
+                center.AddCopy(-spread, -spread, -spread), center.AddCopy(spread, spread, spread),
+                new Vec3f(outwardX * 0.35f - 0.25f, 0.15f, outwardZ * 0.35f - 0.25f),
+                new Vec3f(outwardX * 0.35f + 0.25f, 0.55f, outwardZ * 0.35f + 0.25f),
+                0.42f, 0.12f, 0.12f, 0.27f, EnumParticleModel.Quad)
+            {
+                ColorByBlock = material,
+                OpacityEvolve = EvolvingNatFloat.create(EnumTransformFunction.LINEAR, -255f),
+                SizeEvolve = EvolvingNatFloat.create(EnumTransformFunction.LINEAR, 0.12f)
+            };
+            world.SpawnParticles(dust);
         }
 
         // Accept closed originals and Geode Craft's own partially worked

@@ -45,6 +45,29 @@ namespace geodecraft.src
             return (float)(Math.Round(Math.Atan2(dz, dx) * 180 / Math.PI / 15) * 15);
         }
 
+        // Intersect the actual stepped shell before the platter advances.
+        // The mesh's positive Y rotation decreases its azimuth in the XZ plane.
+        public static double SurfaceRadius(int size, double worldAngle, double rotationDegrees)
+        {
+            double localAngle = worldAngle + rotationDegrees * Math.PI / 180;
+            var ray = new Point(Math.Cos(localAngle), Math.Sin(localAngle));
+            var outline = Outline(size);
+            double radius = double.PositiveInfinity;
+            for (int i = 0; i < outline.Length; i++)
+            {
+                var a = outline[i];
+                var b = outline[(i + 1) % outline.Length];
+                var edge = new Point(b.X - a.X, b.Z - a.Z);
+                double denominator = Cross(ray, edge);
+                if (Math.Abs(denominator) < Epsilon) continue;
+                double t = Cross(a, edge) / denominator;
+                double u = Cross(a, ray) / denominator;
+                if (t >= 0 && u >= -Epsilon && u <= 1 + Epsilon)
+                    radius = Math.Min(radius, t);
+            }
+            return double.IsFinite(radius) ? radius / 16 : (size == 1 ? 2 : 6) / 16.0;
+        }
+
         private static double Norm(double a)
         {
             double n = a % Tau;
