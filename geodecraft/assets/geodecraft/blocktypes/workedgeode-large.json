@@ -1,0 +1,87 @@
+{
+  "code": "workedgeode-large",
+  "class": "GeodeCraftWorkedGeode",
+  "entityClass": "GeodeCraftWorkedGeodeEntity",
+  "drawtype": "json",
+  "blockmaterial": "Stone",
+  "shape": {
+    "base": "geodesandgemstones:block/geodes/giantgeodeclosed"
+  },
+  "variantgroups": [
+    {
+      "loadFromProperties": "block/rockwithdeposit",
+      "code": "rock"
+    },
+    {
+      "states": [
+        "quartz",
+        "amethyst",
+        "smokyquartz",
+        "rosequartz",
+        "olivine"
+      ],
+      "code": "type"
+    }
+  ],
+  "textures": {
+    "crackedge": {
+      "base": "geodecraft:block/crack/edge"
+    },
+    "geodeouter": {
+      "base": "game:block/stone/rock/{rock}1"
+    },
+    "crackcore": {
+      "base": "geodecraft:block/crack/core"
+    }
+  },
+  "creativeinventory": {},
+  "maxStackSize": 1,
+  "replaceable": 50,
+  "resistance": 5,
+  "randomizeRotations": false,
+  "placedPriorityInteract": true,
+  "collisionSelectionBoxes": [
+    {
+      "z1": 0.025000000000000022,
+      "y2": 0.75,
+      "x1": 0.025000000000000022,
+      "z2": 0.975,
+      "x2": 0.975,
+      "y1": 0
+    }
+  ],
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "sideao": {
+    "all": true
+  },
+  "emitsideao": {
+    "all": false
+  },
+  "lightAbsorption": 0,
+  "sounds": {
+    "break": "game:block/rock-break-pickaxe",
+    "hit": "game:block/rock-hit-pickaxe",
+    "place": "game:block/rock-hit-pickaxe",
+    "walk": "game:walk/rock-hit-pickaxe"
+  },
+  "heldTpIdleAnimation": "holdbothhandslarge",
+  "heldTpUseAnimation": "twohandplaceblock",
+  "tpHandTransform": {
+    "rotation": {
+      "x": -2,
+      "z": -78,
+      "y": 25
+    },
+    "scale": 0.4,
+    "translation": {
+      "x": -1.23,
+      "z": -0.8,
+      "y": -0.91
+    }
+  }
+}

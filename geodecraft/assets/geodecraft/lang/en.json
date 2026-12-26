@@ -1,3 +1,13 @@
 {
-    "hello": "hello world!"
+  "hello": "hello world!",
+  "block-geodeworktable": "Geode Worktable (Prototype)",
+  "blockdesc-geodeworktable": "Insert a closed geode. Work with a hammer in the right hand and a chisel in the left hand. Remove with an empty hand.",
+  "worktable-empty": "Empty: Right-click with a small or large closed geode.",
+  "worktable-occupied": "Mounted: {0} (right-click with an empty hand to remove).",
+  "worktable-progress": "Positions completed: {0}/{1}; strikes at current position: {2}/{3}.",
+  "worktable-complete": "Scored all the way around. Splitting results will be added in the next development step.",
+  "workedgeode-generic": "Geode",
+  "workedgeode-name": "Worked {0}",
+  "workedgeode-progress": "Splitting progress: {0}/{1} strikes.",
+  "workedgeode-pickup": "Right-click with an empty hand to pick up."
 }

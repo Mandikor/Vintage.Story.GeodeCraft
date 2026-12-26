@@ -13,6 +13,13 @@ namespace geodecraft.src
         // The 1.22.8 JSON patch loader runs at 0.05.
         public override double ExecuteOrder() => 0.04;
 
+        public override void Start(ICoreAPI api)
+        {
+            api.RegisterBlockClass("GeodeCraftWorktable", typeof(BlockGeodeWorktable));
+            api.RegisterBlockEntityClass("GeodeCraftWorktableEntity", typeof(BlockEntityGeodeWorktable));
+            api.RegisterBlockClass("GeodeCraftWorkedGeode", typeof(BlockWorkedGeode));
+            api.RegisterBlockEntityClass("GeodeCraftWorkedGeodeEntity", typeof(BlockEntityWorkedGeode));
+        }
         public override void AssetsLoaded(ICoreAPI api)
         {
             bool original = api.ModLoader.IsModEnabled(OriginalId);
@@ -95,4 +102,3 @@ namespace geodecraft.src
         }
     }
 }
-

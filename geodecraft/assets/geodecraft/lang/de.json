@@ -1,0 +1,12 @@
+{
+  "blockdesc-geodeworktable": "Geschlossene Geode einsetzen. Mit Hammer rechts und Meißel links bearbeiten. Mit leerer Hand entnehmen.",
+  "block-geodeworktable": "Geoden-Arbeitstisch (Prototyp)",
+  "worktable-empty": "Leer: Mit kleiner oder großer geschlossener Geode rechtsklicken.",
+  "worktable-occupied": "Eingesetzt: {0} (mit leerer Hand rechtsklicken zum Entnehmen).",
+  "worktable-progress": "Positionen fertig: {0}/{1}; Schläge an aktueller Position: {2}/{3}.",
+  "worktable-complete": "Rundum bearbeitet. Die Spaltausbeute folgt im nächsten Entwicklungsschritt.",
+  "workedgeode-generic": "Geode",
+  "workedgeode-name": "Angeschlagen: {0}",
+  "workedgeode-progress": "Bearbeitungsfortschritt: {0}/{1} Schläge.",
+  "workedgeode-pickup": "Mit leerer Hand rechtsklicken zum Aufheben."
+}
