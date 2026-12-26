@@ -3,7 +3,7 @@
   "block-geodeworktable": "Geoden-Arbeitstisch (Prototyp)",
   "worktable-empty": "Leer: Mit kleiner oder großer geschlossener Geode rechtsklicken.",
   "worktable-occupied": "Eingesetzt: {0} (mit leerer Hand rechtsklicken zum Entnehmen).",
-  "worktable-progress": "Positionen fertig: {0}/{1}; Schläge an aktueller Position: {2}/{3}.",
+  "worktable-progress": "Bearbeitungsfortschritt: {0}/{1} Schläge.",
   "worktable-complete": "Rundum angerissen. Meißel rechts, linke Hand leer: Rechte Maustaste zum Aufhebeln gedrückt halten.",
   "workedgeode-generic": "Geode",
   "workedgeode-name": "Angeschlagen: {0}",

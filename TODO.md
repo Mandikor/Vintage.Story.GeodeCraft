@@ -2,7 +2,7 @@
 
 ## Next steps
 
-- [ ] Animate the turntable smoothly between the existing 90° and 60° working positions.
+- [ ] Verify material-dependent smooth turntable increments after every strike, including the final wrap-around.
 - [ ] Verify early cancellation, third-person gameplay and full-inventory reward collection before release.
 - [ ] Add a cost for careless repeated strikes; retain useful fragments when a geode is damaged.
 - [ ] Add the worktable's survival crafting recipe and balance the material-dependent splitting resistance.
@@ -11,6 +11,8 @@
 - [ ] Validate multiplayer behavior, survival balance, translations and save compatibility before the first public release.
 
 ## Completed
+
+- [x] Smooth turntable animation tested in-game.
 
 - [x] In-world geode opening, persistent randomized output, and corrected small-geode mineral textures tested in-game.
 - [x] In-game testing of material-colored impact particles and solid/hollow fracture sounds.

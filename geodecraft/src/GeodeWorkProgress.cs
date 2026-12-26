@@ -13,8 +13,9 @@ namespace geodecraft.src
         public int CompletedPositions => Positions == 0 ? 0 : Strikes / HitsPerPosition;
         public int HitsAtPosition => Positions == 0 ? 0 : Strikes % HitsPerPosition;
         public bool Complete => Total > 0 && Strikes >= Total;
-        public int RotationIndex => Positions == 0 ? 0 : CompletedPositions % Positions;
-        public float Angle => Positions == 0 ? 0 : RotationIndex * (360f / Positions);
+        public int RotationIndex => Total == 0 ? 0 : Strikes % Total;
+        public float TurnStepDegrees => Total == 0 ? 0 : 360f / Total;
+        public float Angle => RotationIndex * TurnStepDegrees;
 
         public static int Resistance(string? rock) => rock?.ToLowerInvariant() switch
         {

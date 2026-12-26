@@ -8,7 +8,7 @@ Geode Craft expands the experience of discovering and processing geodes. Its goa
 
 - A dedicated worktable with a rotating platform and adjustable clamps for small and large geodes.
 - Controlled strikes with a hammer in the right hand and a chisel in the left hand, supported by first- and third-person animations.
-- Material-dependent splitting resistance: harder host rocks require more strikes before the platform rotates.
+- Material-dependent splitting resistance: harder host rocks require more strikes, with smaller smooth turntable increments after each strike.
 - Visible cracks that grow around the shell as the geode is worked.
 - Stone chips and dust matching the host rock, accompanied by distinct fracture sounds for solid and hollow interiors.
 - Persistent processing progress, including the hidden interior type. Partially worked geodes retain their cracks when carried, placed, or returned to the worktable.

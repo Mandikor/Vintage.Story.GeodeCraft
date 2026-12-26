@@ -6,9 +6,10 @@
 
 - Geode worktable prototype with adjustable jaws and a horizontal turntable for small and large geodes.
 - Dedicated first-/third-person hammer and chisel strike animations, with the chisel held in the offhand.
-- Material-dependent splitting resistance (one to four strikes per position); four positions for small geodes and six for large ones.
+- Material-dependent splitting resistance (4–16 strikes for small geodes, 6–24 for large ones), with one angular position per strike.
 - Persistent processing progress, rotation, impact sound and one durability point per tool per valid survival strike.
 - Progressively growing, irregular cracks following the geode's surface.
+- Smooth turntable rotation after every valid strike, with the mounted geode, jaws and surface cracks moving together; each step is 360 degrees divided by the required strike count.
 - Material-colored rock chips and fine dust at the impact point of each validated strike.
 - Separate dry and resonant fracture sounds, selected from the geode's persistent solid or hollow interior. Initial hollow probability: 5% for small geodes and 50% for large geodes.
 - Worked geode variants retaining their material, mineral and progress when removed, carried, placed or picked up again.
@@ -30,6 +31,6 @@
 
 ### Development status
 
-This is a tested work-in-progress, not a public release. Final splitting and randomized output are implemented. The author successfully tested opening geodes in-game and confirmed the corrected small-geode mineral textures. The survival worktable recipe and smooth rotation animation are still planned.
+This is a tested work-in-progress, not a public release. Final splitting and randomized output are implemented. The author successfully tested opening geodes in-game and confirmed the corrected small-geode mineral textures. The author confirmed the smooth, resistance-dependent per-strike rotation in-game. The survival worktable recipe is still planned.
 
 The current strike, crack, worked-geode state, impact particles and both fracture sounds have been tested in-game. Isolated server tests verified variant conversion, the persistence of progress, 480 geode/filling combinations per supported baseline mod and exact reward persistence after restart.

@@ -4,7 +4,7 @@
   "blockdesc-geodeworktable": "Insert a closed geode. Score it with hammer (right) and chisel (left). Once fully scored, hold right-click with the chisel in your right hand and your left hand empty to pry it open. Collect with an empty hand.",
   "worktable-empty": "Empty: Right-click with a small or large closed geode.",
   "worktable-occupied": "Mounted: {0} (right-click with an empty hand to remove).",
-  "worktable-progress": "Positions completed: {0}/{1}; strikes at current position: {2}/{3}.",
+  "worktable-progress": "Processing progress: {0}/{1} strikes.",
   "worktable-complete": "Scored all the way around. Hold right-click with chisel in the right hand and empty left hand to pry open.",
   "workedgeode-generic": "Geode",
   "workedgeode-name": "Worked {0}",

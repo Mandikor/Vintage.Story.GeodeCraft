@@ -17,8 +17,8 @@ namespace geodecraft.src
         private const string LargeShapeCacheKey = "geodecraft:worktable-large-shape-v1";
         private const double LargeJawLift = 2.5;
         private ItemStack? geode;
-        private Shape?[] smallShapes = Array.Empty<Shape?>();
-        private Shape?[] largeShapes = Array.Empty<Shape?>();
+        private Shape?[][] smallShapes = Array.Empty<Shape?[]>();
+        private Shape?[][] largeShapes = Array.Empty<Shape?[]>();
         private long nextStrikeAllowed;
         private float pendingCrackStart = GeodeCrackGeometry.DefaultStart;
         private double pendingImpactAngle = -Math.PI / 2;
@@ -186,8 +186,33 @@ namespace geodecraft.src
             base.Initialize(api);
             if (api is not ICoreClientAPI capi) return;
 
-            smallShapes = GetRotatedShapes(capi, false, 4);
-            largeShapes = GetRotatedShapes(capi, true, 6);
+            smallShapes = GetResistanceShapes(capi, false, 4);
+            largeShapes = GetResistanceShapes(capi, true, 6);
+            stationaryTableShape = SelectTablePart(capi, smallShapes[0][0], false);
+        }
+
+        private static Shape?[][] GetResistanceShapes(ICoreClientAPI capi, bool large, int basePositions)
+        {
+            // Four resistance levels, one angular position per required strike.
+            // Shared cached shape arrays are immutable after construction.
+            var variants = new Shape?[4][];
+            for (int resistance = 1; resistance <= variants.Length; resistance++)
+            {
+                int steps = basePositions * resistance;
+                string key = (large ? LargeShapeCacheKey : ShapeCacheKey) + ":steps-" + steps;
+                if (capi.ObjectCache.TryGetValue(key, out var cached) && cached is Shape?[] ready)
+                    variants[resistance - 1] = ready;
+                else
+                    capi.ObjectCache[key] = variants[resistance - 1] = GetRotatedShapes(capi, large, steps);
+            }
+            return variants;
+        }
+
+        private Shape?[] GetTurnShapes(int size, GeodeWorkProgress progress)
+        {
+            var variants = size == 1 ? smallShapes : size == 2 ? largeShapes : Array.Empty<Shape?[]>();
+            int i = progress.HitsPerPosition - 1;
+            return i >= 0 && i < variants.Length ? variants[i] : Array.Empty<Shape?>();
         }
 
         private static Shape?[] GetRotatedShapes(ICoreClientAPI capi, bool large, int positions)
@@ -198,7 +223,7 @@ namespace geodecraft.src
             if (baseline == null) return shapes;
             for (int i = 1; i < positions; i++)
             {
-                string key = (large ? LargeShapeCacheKey : ShapeCacheKey) + ":turn-" + i;
+                string key = (large ? LargeShapeCacheKey : ShapeCacheKey) + ":turn-" + positions + "-" + i;
                 if (capi.ObjectCache.TryGetValue(key, out var cached) && cached is Shape ready)
                 {
                     shapes[i] = ready;
@@ -346,11 +371,13 @@ namespace geodecraft.src
         public override void FromTreeAttributes(ITreeAttribute tree, IWorldAccessor resolver)
         {
             base.FromTreeAttributes(tree, resolver);
+            var previous = geode;
+            var before = Progress;
             geode = tree.GetItemstack(StackKey);
             geode?.ResolveBlockOrItem(resolver);
             ReadOpenState(tree, resolver);
-            if (Api?.Side == EnumAppSide.Client)
-                Api.World.BlockAccessor.MarkBlockDirty(Pos);
+            if (Api is ICoreClientAPI capi)
+                UpdateTurn(capi, previous, before);
         }
 
         public override void OnStoreCollectibleMappings(Dictionary<int, AssetLocation> blockIds,
@@ -423,8 +450,7 @@ namespace geodecraft.src
                 if (p.Complete)
                     dsc.AppendLine(Lang.Get("geodecraft:worktable-complete"));
                 else if (p.Total > 0)
-                    dsc.AppendLine(Lang.Get("geodecraft:worktable-progress", p.CompletedPositions, p.Positions,
-                        p.HitsAtPosition, p.HitsPerPosition));
+                    dsc.AppendLine(Lang.Get("geodecraft:worktable-progress", p.Strikes, p.Total));
             }
         }
 
@@ -436,8 +462,17 @@ namespace geodecraft.src
             ItemStack? stack = geode;
             int size = GetGeodeSize(stack);
             var progress = GetProgress(stack);
+            if (hideMovingParts && size != 0 && stationaryTableShape != null)
+            {
+                tess.TesselateShape(Block, stationaryTableShape, out var stationary);
+                if (stationary != null)
+                {
+                    pool.AddMeshData(stationary);
+                    return true;
+                }
+            }
             bool replaceDefault = false;
-            var variants = size == 1 ? smallShapes : size == 2 ? largeShapes : Array.Empty<Shape?>();
+            var variants = GetTurnShapes(size, progress);
             Shape? tableShape = variants.Length > progress.RotationIndex ? variants[progress.RotationIndex] : null;
             if (tableShape != null)
             {
