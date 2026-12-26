@@ -14,6 +14,7 @@
 - Worked geode variants retaining their material, mineral and progress when removed, carried, placed or picked up again.
 - Dedicated two-second pry-open animations in both perspectives, temporary suppression of conflicting chisel-ready poses, and an opening interaction requiring a fully scored geode and a right-hand chisel.
 - Visible opening halves, persistent natural yield and collectible geode halves, mineral fragments, raw crystals and crystal specimens.
+- Dedicated final splitting sounds for solid and hollow geodes, with longer brittle fracture and falling-chip tails.
 - Stored rewards remain unchanged through world reload; the closed original cannot be recovered or opened twice.
 - German and English worktable and geode interface text.
 

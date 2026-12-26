@@ -132,8 +132,13 @@ namespace geodecraft.src
         private bool CommitPry(IPlayer player)
         {
             if (!FinalizeOpening()) return false;
-            Api.World.PlaySoundAt(new AssetLocation("game:sounds/block/rock-break-pickaxe.ogg"),
-                Pos, GeodeBaseY + (GeodeSize == 1 ? 2 : 6) / 16.0 - 0.5, null, true, 12, 0.8f);
+            // Successful opening has its own longer fracture and debris sound,
+            // selected from the same persistent interior used for the yield.
+            var splitSound = GeodeInterior.Read(geode!) == GeodeFilling.Hollow
+                ? "geodecraft:sounds/block/geode-split-hollow.ogg"
+                : "geodecraft:sounds/block/geode-split-solid.ogg";
+            Api.World.PlaySoundAt(new AssetLocation(splitSound),
+                Pos, GeodeBaseY + (GeodeSize == 1 ? 2 : 6) / 16.0 - 0.5, null, true, 12, GeodeSize == 1 ? 0.72f : 0.85f);
             pendingImpactAngle = openingFacing * Math.PI / 180;
             SpawnImpactParticles(geode!, Progress);
             if (player.WorldData.CurrentGameMode == EnumGameMode.Survival)
