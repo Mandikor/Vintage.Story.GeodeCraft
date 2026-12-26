@@ -9,7 +9,7 @@ using Vintagestory.API.MathTools;
 
 namespace geodecraft.src
 {
-    public class BlockEntityGeodeWorktable : BlockEntity
+    public partial class BlockEntityGeodeWorktable : BlockEntity
     {
         public const float GeodeBaseY = 14.05f / 16f;
         private const string StackKey = "geode";
@@ -45,7 +45,7 @@ namespace geodecraft.src
         // contact frame of the already approved 35-frame animation.
         public bool TryBeginStrike(IPlayer player)
         {
-            if (Api?.Side != EnumAppSide.Server || geode == null || Progress.Complete ||
+            if (Api?.Side != EnumAppSide.Server || geode == null || opened || Prying || Progress.Complete ||
                 GeodeSize == 0 || !HasStrikeTools(player) ||
                 Api.World.ElapsedMilliseconds < nextStrikeAllowed) return false;
 
@@ -103,6 +103,7 @@ namespace geodecraft.src
             var updated = geode.Clone();
             int size = GetGeodeSize(updated);
             var filling = GeodeInterior.Ensure(updated, size, Api.World.Rand);
+            GeodeYield.Ensure(updated, size, Api.World.Rand);
             updated.Attributes.SetInt(GeodeWorkProgress.StrikeAttribute, progress.Advance().Strikes);
             if (!updated.Attributes.HasAttribute(GeodeCrackGeometry.StartAngleAttribute))
                 updated.Attributes.SetFloat(GeodeCrackGeometry.StartAngleAttribute, pendingCrackStart);
@@ -303,7 +304,7 @@ namespace geodecraft.src
         }
         public bool TryInsert(ItemSlot slot)
         {
-            if (Api?.Side != EnumAppSide.Server || geode != null || slot.Empty ||
+            if (Api?.Side != EnumAppSide.Server || geode != null || opened || Prying || slot.Empty ||
                 GetGeodeSize(slot.Itemstack) == 0) return false;
 
             // Both sizes protrude above the table; do not insert into an occupied space.
@@ -320,7 +321,7 @@ namespace geodecraft.src
 
         public bool TryTake(ItemSlot slot)
         {
-            if (Api?.Side != EnumAppSide.Server || geode == null || !slot.Empty ||
+            if (Api?.Side != EnumAppSide.Server || geode == null || opened || Prying || !slot.Empty ||
                 geode.Collectible == null || Api.World.ElapsedMilliseconds < nextStrikeAllowed) return false;
 
             slot.Itemstack = BlockWorkedGeode.AsWorked(Api.World, geode);
@@ -335,6 +336,7 @@ namespace geodecraft.src
             base.ToTreeAttributes(tree);
             if (geode != null) tree.SetItemstack(StackKey, geode);
             else tree.RemoveAttribute(StackKey);
+            WriteOpenState(tree);
             // Optional reference-export consumers can use the current platter angle.
             tree.SetFloat("worktableAngleDegrees", Progress.Angle);
             tree.SetFloat("worktableCrackStartDegrees",
@@ -346,6 +348,7 @@ namespace geodecraft.src
             base.FromTreeAttributes(tree, resolver);
             geode = tree.GetItemstack(StackKey);
             geode?.ResolveBlockOrItem(resolver);
+            ReadOpenState(tree, resolver);
             if (Api?.Side == EnumAppSide.Client)
                 Api.World.BlockAccessor.MarkBlockDirty(Pos);
         }
@@ -356,6 +359,11 @@ namespace geodecraft.src
             base.OnStoreCollectibleMappings(blockIds, itemIds);
             if (geode?.Block?.Code is AssetLocation code)
                 blockIds[geode.Id] = code;
+            foreach (var stack in results)
+            {
+                if (stack.Block?.Code is AssetLocation blockCode) blockIds[stack.Id] = blockCode;
+                else if (stack.Item?.Code is AssetLocation itemCode) itemIds[stack.Id] = itemCode;
+            }
         }
 
         public override void OnLoadCollectibleMappings(IWorldAccessor resolver,
@@ -365,16 +373,33 @@ namespace geodecraft.src
             base.OnLoadCollectibleMappings(resolver, blockIds, itemIds, schematicSeed, resolveImports);
             if (geode != null && !geode.FixMapping(blockIds, itemIds, resolver))
                 geode = null;
+            var mapped = new List<ItemStack>();
+            foreach (var stack in results)
+                if (stack.FixMapping(blockIds, itemIds, resolver)) mapped.Add(stack);
+            results = mapped.ToArray();
         }
 
         public override void OnBlockBroken(IPlayer byPlayer = null!)
         {
-            if (Api?.Side == EnumAppSide.Server && geode != null)
+            if (Api?.Side == EnumAppSide.Server)
             {
-                var drop = BlockWorkedGeode.AsWorked(Api.World, geode);
-                geode = null;
-                if (drop.Collectible != null)
-                    Api.World.SpawnItemEntity(drop, Pos.ToVec3d().Add(0.5, 0.9, 0.5));
+                if (opened)
+                {
+                    var drops = results;
+                    results = Array.Empty<ItemStack>();
+                    opened = false;
+                    geode = null;
+                    foreach (var drop in drops)
+                        if (drop.Collectible != null)
+                            Api.World.SpawnItemEntity(drop, Pos.ToVec3d().Add(0.5, 0.9, 0.5));
+                }
+                else if (geode != null)
+                {
+                    var drop = BlockWorkedGeode.AsWorked(Api.World, geode);
+                    geode = null;
+                    if (drop.Collectible != null)
+                        Api.World.SpawnItemEntity(drop, Pos.ToVec3d().Add(0.5, 0.9, 0.5));
+                }
             }
             base.OnBlockBroken(byPlayer);
         }
@@ -382,6 +407,13 @@ namespace geodecraft.src
         public override void GetBlockInfo(IPlayer forPlayer, StringBuilder dsc)
         {
             base.GetBlockInfo(forPlayer, dsc);
+            if (opened)
+            {
+                dsc.AppendLine(Lang.Get("geodecraft:worktable-opened"));
+                foreach (var stack in results)
+                    dsc.AppendLine($"{stack.StackSize}x {stack.GetName()}");
+                return;
+            }
             if (geode?.Collectible == null)
                 dsc.AppendLine(Lang.Get("geodecraft:worktable-empty"));
             else
@@ -416,6 +448,12 @@ namespace geodecraft.src
                     replaceDefault = true;
                 }
             }
+
+            int step = openingStep;
+            bool open = opened;
+            if (size != 0 && stack != null && (open || step > 0) &&
+                RenderOpened(capi, pool, tess, stack, size, step, open))
+                return base.OnTesselation(pool, tess) || replaceDefault;
 
             if (size != 0 && stack?.Block is Block geodeBlock)
             {

@@ -1,0 +1,160 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "elements": [
+    {
+      "name": "fragment",
+      "from": [
+        5,
+        0.5,
+        5
+      ],
+      "to": [
+        11,
+        3.8,
+        11
+      ],
+      "rotationOrigin": [
+        8,
+        2,
+        8
+      ],
+      "rotationX": 5,
+      "rotationY": 18,
+      "rotationZ": -9,
+      "faces": {
+        "north": {
+          "texture": "#crystalcolor",
+          "uv": [
+            0,
+            0,
+            6,
+            3.3
+          ]
+        },
+        "east": {
+          "texture": "#crystalcolor",
+          "uv": [
+            0,
+            0,
+            6,
+            3.3
+          ]
+        },
+        "south": {
+          "texture": "#crystalcolor",
+          "uv": [
+            0,
+            0,
+            6,
+            3.3
+          ]
+        },
+        "west": {
+          "texture": "#crystalcolor",
+          "uv": [
+            0,
+            0,
+            6,
+            3.3
+          ]
+        },
+        "up": {
+          "texture": "#crystalcolor",
+          "uv": [
+            0,
+            0,
+            6,
+            6
+          ]
+        },
+        "down": {
+          "texture": "#crystalcolor",
+          "uv": [
+            0,
+            0,
+            6,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "name": "facet",
+      "from": [
+        6,
+        3,
+        6
+      ],
+      "to": [
+        9.8,
+        5.3,
+        9.3
+      ],
+      "rotationOrigin": [
+        8,
+        3,
+        8
+      ],
+      "rotationX": 15,
+      "rotationY": -8,
+      "rotationZ": 14,
+      "faces": {
+        "north": {
+          "texture": "#crystalcolorsolid",
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#crystalcolorsolid",
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#crystalcolorsolid",
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#crystalcolorsolid",
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#crystalcolorsolid",
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#crystalcolorsolid",
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ]
+        }
+      }
+    }
+  ]
+}

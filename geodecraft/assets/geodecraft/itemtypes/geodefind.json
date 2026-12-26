@@ -1,0 +1,127 @@
+{
+  "code": "geodefind",
+  "class": "GeodeCraftFind",
+  "variantgroups": [
+    {
+      "code": "kind",
+      "states": [
+        "fragment",
+        "crystal",
+        "cluster"
+      ]
+    },
+    {
+      "code": "type",
+      "states": [
+        "quartz",
+        "amethyst",
+        "smokyquartz",
+        "rosequartz",
+        "olivine"
+      ]
+    }
+  ],
+  "shapeByType": {
+    "geodefind-fragment-*": {
+      "base": "geodecraft:item/geodefragment"
+    },
+    "geodefind-crystal-*": {
+      "base": "geodecraft:item/geodecrystal"
+    },
+    "geodefind-cluster-*": {
+      "base": "geodecraft:item/geodecluster"
+    }
+  },
+  "texturesByType": {
+    "*-quartz": {
+      "geodeouter": {
+        "base": "game:block/stone/rock/granite1"
+      },
+      "crystalcolor": {
+        "base": "game:block/stone/mineral/milkyquartz"
+      },
+      "crystalcolorsolid": {
+        "base": "geodesandgemstones:block/smallgeodes/crystaltypes/quartz"
+      }
+    },
+    "*-amethyst": {
+      "geodeouter": {
+        "base": "game:block/stone/rock/granite1"
+      },
+      "crystalcolor": {
+        "base": "game:block/stone/mineral/amethyst"
+      },
+      "crystalcolorsolid": {
+        "base": "geodesandgemstones:block/smallgeodes/crystaltypes/amethyst"
+      }
+    },
+    "*-smokyquartz": {
+      "geodeouter": {
+        "base": "game:block/stone/rock/granite1"
+      },
+      "crystalcolor": {
+        "base": "game:block/stone/mineral/smokyquartz"
+      },
+      "crystalcolorsolid": {
+        "base": "geodesandgemstones:block/smallgeodes/crystaltypes/smokyquartz"
+      }
+    },
+    "*-rosequartz": {
+      "geodeouter": {
+        "base": "game:block/stone/rock/granite1"
+      },
+      "crystalcolor": {
+        "base": "game:block/stone/mineral/rosequartz"
+      },
+      "crystalcolorsolid": {
+        "base": "geodesandgemstones:block/smallgeodes/crystaltypes/rosequartz"
+      }
+    },
+    "*-olivine": {
+      "geodeouter": {
+        "base": "game:block/stone/rock/granite1"
+      },
+      "crystalcolor": {
+        "base": "game:block/stone/mineral/olivine"
+      },
+      "crystalcolorsolid": {
+        "base": "geodesandgemstones:block/smallgeodes/crystaltypes/olivine"
+      }
+    }
+  },
+  "maxstacksize": 32,
+  "creativeinventory": {},
+  "attributes": {
+    "displaycaseable": true,
+    "shelvable": true
+  },
+  "guiTransform": {
+    "rotation": {
+      "x": 20,
+      "y": 25,
+      "z": 15
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0.25,
+      "z": 0.5
+    },
+    "scale": 1.8
+  },
+  "groundTransform": {
+    "scale": 1
+  },
+  "tpHandTransform": {
+    "translation": {
+      "x": -0.55,
+      "y": -0.45,
+      "z": -0.65
+    },
+    "rotation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "scale": 1
+  }
+}

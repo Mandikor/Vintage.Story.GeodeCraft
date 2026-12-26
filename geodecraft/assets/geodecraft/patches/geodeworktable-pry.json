@@ -1,0 +1,4067 @@
+[
+  {
+    "value": {
+      "name": "Geode Craft: Pry Open",
+      "code": "geodecraft-pry",
+      "quantityframes": 60,
+      "onAnimationEnd": "EaseOut",
+      "onActivityStopped": "EaseOut",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 19.4858,
+              "rotationY": 3.8985,
+              "rotationZ": 21.0186,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -33.9078,
+              "rotationY": 21.9156,
+              "rotationZ": -49.5674,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 18.845,
+              "rotationY": -2.824,
+              "rotationZ": -154.9947,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 1,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 19.4858,
+              "rotationY": 3.8985,
+              "rotationZ": 21.0186,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -33.9078,
+              "rotationY": 21.9156,
+              "rotationZ": -49.5674,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 18.845,
+              "rotationY": -2.824,
+              "rotationZ": -154.9947,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 2,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 19.4858,
+              "rotationY": 3.8985,
+              "rotationZ": 21.0186,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -33.9078,
+              "rotationY": 21.9156,
+              "rotationZ": -49.5674,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 18.845,
+              "rotationY": -2.824,
+              "rotationZ": -154.9947,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 3,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 19.4858,
+              "rotationY": 3.8985,
+              "rotationZ": 21.0186,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -33.9078,
+              "rotationY": 21.9156,
+              "rotationZ": -49.5674,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 18.845,
+              "rotationY": -2.824,
+              "rotationZ": -154.9947,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 4,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 19.4858,
+              "rotationY": 3.8985,
+              "rotationZ": 21.0186,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -33.9078,
+              "rotationY": 21.9156,
+              "rotationZ": -49.5674,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 18.845,
+              "rotationY": -2.824,
+              "rotationZ": -154.9947,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 5,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 19.4858,
+              "rotationY": 3.8985,
+              "rotationZ": 21.0186,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -33.9078,
+              "rotationY": 21.9156,
+              "rotationZ": -49.5674,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 18.845,
+              "rotationY": -2.824,
+              "rotationZ": -154.9947,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 6,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 17.5025,
+              "rotationY": 3.1847,
+              "rotationZ": 22.2294,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -30.8584,
+              "rotationY": 21.7523,
+              "rotationZ": -54.4156,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 17.9233,
+              "rotationY": -1.4924,
+              "rotationZ": -150.8131,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 7,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 13.2213,
+              "rotationY": 1.5326,
+              "rotationZ": 23.23,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -25.0219,
+              "rotationY": 20.8352,
+              "rotationZ": -64.0138,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 16.0775,
+              "rotationY": 1.3006,
+              "rotationZ": -140.7535,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 8,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 8.6581,
+              "rotationY": -0.0812,
+              "rotationZ": 21.1546,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -20.0403,
+              "rotationY": 19.3688,
+              "rotationZ": -72.7355,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 14.4892,
+              "rotationY": 4.1866,
+              "rotationZ": -127.7087,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 9,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 4.4613,
+              "rotationY": -0.9579,
+              "rotationZ": 15.3975,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -16.4498,
+              "rotationY": 17.5777,
+              "rotationZ": -78.5799,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 13.3468,
+              "rotationY": 6.4624,
+              "rotationZ": -113.3365,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 10,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 0.8145,
+              "rotationY": -0.8191,
+              "rotationZ": 6.6804,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -13.6543,
+              "rotationY": 15.2245,
+              "rotationZ": -81.0174,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 12.3296,
+              "rotationY": 7.6272,
+              "rotationZ": -99.1982,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 11,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -2.0161,
+              "rotationY": 0.2135,
+              "rotationZ": -3.3667,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -11.1784,
+              "rotationY": 12.3008,
+              "rotationZ": -80.2389,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 11.2096,
+              "rotationY": 7.5144,
+              "rotationZ": -86.998,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 12,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -3.8586,
+              "rotationY": 1.6526,
+              "rotationZ": -12.74,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -8.9223,
+              "rotationY": 9.3264,
+              "rotationZ": -77.2746,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 10.0337,
+              "rotationY": 6.5059,
+              "rotationZ": -78.0098,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 13,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -4.8091,
+              "rotationY": 2.8834,
+              "rotationZ": -19.565,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -7.168,
+              "rotationY": 7.0713,
+              "rotationZ": -73.9464,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 9.0665,
+              "rotationY": 5.36,
+              "rotationZ": -72.6642,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 14,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -5.0935,
+              "rotationY": 3.3826,
+              "rotationZ": -22.1771,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -6.4578,
+              "rotationY": 6.2036,
+              "rotationZ": -72.4214,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 8.6687,
+              "rotationY": 4.8467,
+              "rotationZ": -70.8722,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 15,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -5.3074,
+              "rotationY": 3.7005,
+              "rotationZ": -23.7968,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -6.2084,
+              "rotationY": 5.8639,
+              "rotationZ": -71.4516,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 8.9821,
+              "rotationY": 4.7686,
+              "rotationZ": -70.0174,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 16,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -5.8151,
+              "rotationY": 4.5322,
+              "rotationZ": -27.8965,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -5.4986,
+              "rotationY": 4.9573,
+              "rotationZ": -68.7912,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 9.6916,
+              "rotationY": 4.5238,
+              "rotationZ": -68.046,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 17,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -6.4072,
+              "rotationY": 5.6909,
+              "rotationZ": -33.3416,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -4.3782,
+              "rotationY": 3.6788,
+              "rotationZ": -64.7964,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 10.4566,
+              "rotationY": 4.0868,
+              "rotationZ": -65.8541,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 18,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -6.908,
+              "rotationY": 6.9373,
+              "rotationZ": -38.9433,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -3.0087,
+              "rotationY": 2.3256,
+              "rotationZ": -60.1269,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 11.043,
+              "rotationY": 3.4944,
+              "rotationZ": -64.112,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 19,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -7.2209,
+              "rotationY": 7.958,
+              "rotationZ": -43.3921,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -1.7622,
+              "rotationY": 1.2635,
+              "rotationZ": -56.0073,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 11.3698,
+              "rotationY": 2.9153,
+              "rotationZ": -63.1057,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 20,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -7.3262,
+              "rotationY": 8.3823,
+              "rotationZ": -45.2149,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -1.2111,
+              "rotationY": 0.84,
+              "rotationZ": -54.2132,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 11.469,
+              "rotationY": 2.6494,
+              "rotationZ": -62.7914,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 21,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -7.3262,
+              "rotationY": 8.3823,
+              "rotationZ": -45.2149,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -1.2111,
+              "rotationY": 0.84,
+              "rotationZ": -54.2132,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 11.469,
+              "rotationY": 2.6494,
+              "rotationZ": -62.7914,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 22,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -7.3262,
+              "rotationY": 8.3823,
+              "rotationZ": -45.2149,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -1.2111,
+              "rotationY": 0.84,
+              "rotationZ": -54.2132,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 11.469,
+              "rotationY": 2.6494,
+              "rotationZ": -62.7914,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 23,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -7.3262,
+              "rotationY": 8.3823,
+              "rotationZ": -45.2149,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -1.2111,
+              "rotationY": 0.84,
+              "rotationZ": -54.2132,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 11.469,
+              "rotationY": 2.6494,
+              "rotationZ": -62.7914,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 24,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -7.3262,
+              "rotationY": 8.3823,
+              "rotationZ": -45.2149,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -1.2111,
+              "rotationY": 0.84,
+              "rotationZ": -54.2132,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 11.469,
+              "rotationY": 2.6494,
+              "rotationZ": -62.7914,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 25,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -7.3552,
+              "rotationY": 8.3662,
+              "rotationZ": -45.1104,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -1.2208,
+              "rotationY": 0.8448,
+              "rotationZ": -54.0944,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 11.4373,
+              "rotationY": 2.6385,
+              "rotationZ": -63.3858,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 26,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -7.4358,
+              "rotationY": 8.3244,
+              "rotationZ": -44.8353,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -1.2384,
+              "rotationY": 0.8513,
+              "rotationZ": -53.7354,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 11.3437,
+              "rotationY": 2.6018,
+              "rotationZ": -65.0585,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 27,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -7.5582,
+              "rotationY": 8.2709,
+              "rotationZ": -44.4648,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -1.2374,
+              "rotationY": 0.8407,
+              "rotationZ": -53.1075,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 11.1861,
+              "rotationY": 2.5282,
+              "rotationZ": -67.651,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 28,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -7.7132,
+              "rotationY": 8.2219,
+              "rotationZ": -44.0846,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -1.1848,
+              "rotationY": 0.7908,
+              "rotationZ": -52.1684,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 10.9594,
+              "rotationY": 2.4041,
+              "rotationZ": -71.0076,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 29,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -7.8934,
+              "rotationY": 8.1944,
+              "rotationZ": -43.7795,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -1.0476,
+              "rotationY": 0.6823,
+              "rotationZ": -50.8809,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 10.6596,
+              "rotationY": 2.2189,
+              "rotationZ": -74.9689,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 30,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -8.093,
+              "rotationY": 8.2038,
+              "rotationZ": -43.6216,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -0.7982,
+              "rotationY": 0.5036,
+              "rotationZ": -49.2268,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 10.2857,
+              "rotationY": 1.9675,
+              "rotationZ": -79.3693,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 31,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -8.3068,
+              "rotationY": 8.2612,
+              "rotationZ": -43.6624,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -0.4197,
+              "rotationY": 0.2546,
+              "rotationZ": -47.2173,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 9.8424,
+              "rotationY": 1.6527,
+              "rotationZ": -84.0347,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 32,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -8.5294,
+              "rotationY": 8.3719,
+              "rotationZ": -43.9248,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": 0.09,
+              "rotationY": -0.0521,
+              "rotationZ": -44.8999,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 9.3417,
+              "rotationY": 1.2855,
+              "rotationZ": -88.783,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 33,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -8.7533,
+              "rotationY": 8.5335,
+              "rotationZ": -44.3986,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": 0.7133,
+              "rotationY": -0.3925,
+              "rotationZ": -42.3646,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 8.8035,
+              "rotationY": 0.8846,
+              "rotationZ": -93.4223,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 34,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -8.9685,
+              "rotationY": 8.7342,
+              "rotationZ": -45.0376,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": 1.4105,
+              "rotationY": -0.7347,
+              "rotationZ": -39.7502,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 8.2572,
+              "rotationY": 0.4756,
+              "rotationZ": -97.7494,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 35,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -9.1622,
+              "rotationY": 8.9521,
+              "rotationZ": -45.758,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": 2.1171,
+              "rotationY": -1.0446,
+              "rotationZ": -37.2492,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 7.7418,
+              "rotationY": 0.0903,
+              "rotationZ": -101.5454,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 36,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -9.3197,
+              "rotationY": 9.1553,
+              "rotationZ": -46.4425,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": 2.7461,
+              "rotationY": -1.2919,
+              "rotationZ": -35.1089,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 7.306,
+              "rotationY": -0.234,
+              "rotationZ": -104.5727,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 37,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -9.4251,
+              "rotationY": 9.3048,
+              "rotationZ": -46.9506,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": 3.1951,
+              "rotationY": -1.4527,
+              "rotationZ": -33.6175,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 7.0049,
+              "rotationY": -0.457,
+              "rotationZ": -106.5769,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 38,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -9.4633,
+              "rotationY": 9.3617,
+              "rotationZ": -47.1448,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": 3.3635,
+              "rotationY": -1.5098,
+              "rotationZ": -33.0645,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 6.8938,
+              "rotationY": -0.539,
+              "rotationZ": -107.2997,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 39,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -9.4633,
+              "rotationY": 9.3617,
+              "rotationZ": -47.1448,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": 3.3635,
+              "rotationY": -1.5098,
+              "rotationZ": -33.0645,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 6.8938,
+              "rotationY": -0.539,
+              "rotationZ": -107.2997,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 40,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -9.4633,
+              "rotationY": 9.3617,
+              "rotationZ": -47.1448,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": 3.3635,
+              "rotationY": -1.5098,
+              "rotationZ": -33.0645,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 6.8938,
+              "rotationY": -0.539,
+              "rotationZ": -107.2997,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 41,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -9.4633,
+              "rotationY": 9.3617,
+              "rotationZ": -47.1448,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": 3.3635,
+              "rotationY": -1.5098,
+              "rotationZ": -33.0645,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 6.8938,
+              "rotationY": -0.539,
+              "rotationZ": -107.2997,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 42,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -9.4633,
+              "rotationY": 9.3617,
+              "rotationZ": -47.1448,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": 3.3635,
+              "rotationY": -1.5098,
+              "rotationZ": -33.0645,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 6.8938,
+              "rotationY": -0.539,
+              "rotationZ": -107.2997,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 43,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -9.2039,
+              "rotationY": 8.5547,
+              "rotationZ": -44.0465,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": 1.8471,
+              "rotationY": -0.9137,
+              "rotationZ": -37.3646,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 7.7489,
+              "rotationY": 0.1706,
+              "rotationZ": -105.872,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 44,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -8.4187,
+              "rotationY": 6.7267,
+              "rotationZ": -36.8024,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -1.4767,
+              "rotationY": 0.8867,
+              "rotationZ": -46.688,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 9.6471,
+              "rotationY": 1.7923,
+              "rotationZ": -103.1338,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 45,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -7.1211,
+              "rotationY": 4.6304,
+              "rotationZ": -27.8741,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -5.0613,
+              "rotationY": 3.6797,
+              "rotationZ": -56.7466,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 11.7504,
+              "rotationY": 3.6397,
+              "rotationZ": -100.9391,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 46,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -5.4494,
+              "rotationY": 2.7318,
+              "rotationZ": -18.7733,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -8.0986,
+              "rotationY": 6.879,
+              "rotationZ": -65.3898,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 13.5715,
+              "rotationY": 5.2255,
+              "rotationZ": -100.0485,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 47,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -3.6956,
+              "rotationY": 1.2948,
+              "rotationZ": -10.6897,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -10.3091,
+              "rotationY": 9.7916,
+              "rotationZ": -71.7623,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 14.8723,
+              "rotationY": 6.2788,
+              "rotationZ": -100.3672,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 48,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -2.2879,
+              "rotationY": 0.4264,
+              "rotationZ": -4.8588,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -11.6548,
+              "rotationY": 11.8401,
+              "rotationZ": -75.6369,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 15.6031,
+              "rotationY": 6.7856,
+              "rotationZ": -101.2158,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 49,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -1.7153,
+              "rotationY": 0.1325,
+              "rotationZ": -2.6103,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -12.1247,
+              "rotationY": 12.6064,
+              "rotationZ": -76.9758,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 15.8347,
+              "rotationY": 6.9184,
+              "rotationZ": -101.676,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 50,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -1.3748,
+              "rotationY": -0.0176,
+              "rotationZ": -1.3636,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -12.4185,
+              "rotationY": 12.9658,
+              "rotationZ": -77.2173,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 15.8569,
+              "rotationY": 6.8993,
+              "rotationZ": -102.7805,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 51,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -0.4058,
+              "rotationY": -0.3688,
+              "rotationZ": 1.9421,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -13.2065,
+              "rotationY": 13.8958,
+              "rotationZ": -77.6678,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 15.888,
+              "rotationY": 6.7763,
+              "rotationZ": -105.8891,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 52,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 1.1384,
+              "rotationY": -0.7277,
+              "rotationZ": 6.5714,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -14.3668,
+              "rotationY": 15.1435,
+              "rotationZ": -77.7756,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 15.8674,
+              "rotationY": 6.4091,
+              "rotationZ": -110.747,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 53,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 3.1994,
+              "rotationY": -0.8875,
+              "rotationZ": 11.7094,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -15.8477,
+              "rotationY": 16.4732,
+              "rotationZ": -76.9739,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 15.7739,
+              "rotationY": 5.6776,
+              "rotationZ": -117.0506,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 54,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 5.7034,
+              "rotationY": -0.6843,
+              "rotationZ": 16.5252,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -17.7121,
+              "rotationY": 17.7407,
+              "rotationZ": -74.821,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 15.6775,
+              "rotationY": 4.5445,
+              "rotationZ": -124.3808,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 55,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 8.5902,
+              "rotationY": -0.0371,
+              "rotationZ": 20.2748,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -20.158,
+              "rotationY": 18.9307,
+              "rotationZ": -71.0597,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 15.7543,
+              "rotationY": 3.0625,
+              "rotationZ": -132.2282,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 56,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 11.8212,
+              "rotationY": 1.0268,
+              "rotationZ": 22.4126,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -23.4642,
+              "rotationY": 20.0888,
+              "rotationZ": -65.6488,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 16.2276,
+              "rotationY": 1.3367,
+              "rotationZ": -140.0481,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 57,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 15.2379,
+              "rotationY": 2.3223,
+              "rotationZ": 22.7345,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -27.6907,
+              "rotationY": 21.1312,
+              "rotationZ": -58.9639,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 17.1869,
+              "rotationY": -0.4909,
+              "rotationZ": -147.2168,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 58,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 18.2079,
+              "rotationY": 3.4432,
+              "rotationZ": 21.7484,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -31.9357,
+              "rotationY": 21.7643,
+              "rotationZ": -52.5186,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 18.3089,
+              "rotationY": -2.1061,
+              "rotationZ": -152.7464,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 59,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 19.4858,
+              "rotationY": 3.8985,
+              "rotationZ": 21.0186,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "LowerArmR": {
+              "rotationX": -33.9078,
+              "rotationY": 21.9156,
+              "rotationZ": -49.5674,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "ItemAnchor": {
+              "rotationX": 18.845,
+              "rotationY": -2.824,
+              "rotationZ": -154.9947,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          }
+        }
+      ]
+    },
+    "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+    "path": "/animations/-",
+    "op": "add"
+  },
+  {
+    "value": {
+      "code": "geodecraft-pry",
+      "animation": "geodecraft-pry",
+      "animationSpeed": 1,
+      "easeInSpeed": 20,
+      "easeOutSpeed": 12,
+      "holdEyePosAfterEasein": 0,
+      "weight": 0.001,
+      "blendMode": "AddAverage",
+      "elementWeight": {
+        "UpperArmR": 60,
+        "LowerArmR": 60,
+        "ItemAnchor": 60
+      },
+      "elementBlendMode": {
+        "UpperArmR": "AddAverage",
+        "LowerArmR": "AddAverage",
+        "ItemAnchor": "AddAverage"
+      }
+    },
+    "file": "game:entities/humanoid/player.json",
+    "path": "/client/animations/-",
+    "op": "add"
+  },
+  {
+    "value": {
+      "name": "Geode Craft: Pry Open (First Person)",
+      "code": "geodecraft-pry-fp",
+      "quantityframes": 60,
+      "onAnimationEnd": "EaseOut",
+      "onActivityStopped": "EaseOut",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 7.604,
+              "rotationY": -7.167,
+              "rotationZ": -63.307,
+              "offsetX": 3.1488,
+              "offsetY": 1.3801,
+              "offsetZ": -1.8402
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 23.741,
+              "rotationZ": -23.232,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 11.3291,
+              "rotationY": -24.5395,
+              "rotationZ": -110.033,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 1,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 7.604,
+              "rotationY": -7.167,
+              "rotationZ": -63.307,
+              "offsetX": 3.1488,
+              "offsetY": 1.3801,
+              "offsetZ": -1.8402
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 23.741,
+              "rotationZ": -23.232,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 11.3291,
+              "rotationY": -24.5395,
+              "rotationZ": -110.033,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 2,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 7.604,
+              "rotationY": -7.167,
+              "rotationZ": -63.307,
+              "offsetX": 3.1488,
+              "offsetY": 1.3801,
+              "offsetZ": -1.8402
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 23.741,
+              "rotationZ": -23.232,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 11.3291,
+              "rotationY": -24.5395,
+              "rotationZ": -110.033,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 3,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 7.604,
+              "rotationY": -7.167,
+              "rotationZ": -63.307,
+              "offsetX": 3.1488,
+              "offsetY": 1.3801,
+              "offsetZ": -1.8402
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 23.741,
+              "rotationZ": -23.232,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 11.3291,
+              "rotationY": -24.5395,
+              "rotationZ": -110.033,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 4,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 7.604,
+              "rotationY": -7.167,
+              "rotationZ": -63.307,
+              "offsetX": 3.1488,
+              "offsetY": 1.3801,
+              "offsetZ": -1.8402
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 23.741,
+              "rotationZ": -23.232,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 11.3291,
+              "rotationY": -24.5395,
+              "rotationZ": -110.033,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 5,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 7.604,
+              "rotationY": -7.167,
+              "rotationZ": -63.307,
+              "offsetX": 3.1488,
+              "offsetY": 1.3801,
+              "offsetZ": -1.8402
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 23.741,
+              "rotationZ": -23.232,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 11.3291,
+              "rotationY": -24.5395,
+              "rotationZ": -110.033,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 6,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 7.5011,
+              "rotationY": -6.8241,
+              "rotationZ": -64.0272,
+              "offsetX": 3.1306,
+              "offsetY": 1.4094,
+              "offsetZ": -1.8332
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 23.5352,
+              "rotationZ": -23.5406,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 12.2702,
+              "rotationY": -24.56,
+              "rotationZ": -108.3191,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 7,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 7.2254,
+              "rotationY": -5.905,
+              "rotationZ": -65.9572,
+              "offsetX": 3.0648,
+              "offsetY": 1.4811,
+              "offsetZ": -1.8167
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 22.9838,
+              "rotationZ": -24.3678,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 14.8081,
+              "rotationY": -24.4701,
+              "rotationZ": -103.7262,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 8,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 6.8262,
+              "rotationY": -4.5744,
+              "rotationZ": -68.7514,
+              "offsetX": 2.9374,
+              "offsetY": 1.5518,
+              "offsetZ": -1.7934
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 22.1854,
+              "rotationZ": -25.5653,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 18.4838,
+              "rotationY": -23.9645,
+              "rotationZ": -97.1127,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 9,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 6.353,
+              "rotationY": -2.9969,
+              "rotationZ": -72.0642,
+              "offsetX": 2.7524,
+              "offsetY": 1.569,
+              "offsetZ": -1.7619
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 21.2389,
+              "rotationZ": -26.9851,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 22.7606,
+              "rotationY": -22.7964,
+              "rotationZ": -89.4015,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 10,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 5.855,
+              "rotationY": -1.3371,
+              "rotationZ": -75.5498,
+              "offsetX": 2.5277,
+              "offsetY": 1.5023,
+              "offsetZ": -1.7246
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 20.2431,
+              "rotationZ": -28.4789,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 27.0615,
+              "rotationY": -20.9255,
+              "rotationZ": -81.5322,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 11,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 5.3818,
+              "rotationY": 0.2404,
+              "rotationZ": -78.8626,
+              "offsetX": 2.2913,
+              "offsetY": 1.3558,
+              "offsetZ": -1.6874
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 19.2966,
+              "rotationZ": -29.8987,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 30.8778,
+              "rotationY": -18.5764,
+              "rotationZ": -74.3557,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 12,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 4.9826,
+              "rotationY": 1.571,
+              "rotationZ": -81.6568,
+              "offsetX": 2.0729,
+              "offsetY": 1.1725,
+              "offsetZ": -1.6577
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 18.4982,
+              "rotationZ": -31.0962,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 33.8494,
+              "rotationY": -16.1973,
+              "rotationZ": -68.5647,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 13,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 4.7069,
+              "rotationY": 2.4901,
+              "rotationZ": -83.5868,
+              "offsetX": 1.8949,
+              "offsetY": 1.0244,
+              "offsetZ": -1.6439
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 17.9468,
+              "rotationZ": -31.9234,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 35.7582,
+              "rotationY": -14.3588,
+              "rotationZ": -64.7123,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 14,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 4.604,
+              "rotationY": 2.833,
+              "rotationZ": -84.307,
+              "offsetX": 1.7738,
+              "offsetY": 0.9942,
+              "offsetZ": -1.6533
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 17.741,
+              "rotationZ": -32.232,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 36.4393,
+              "rotationY": -13.6344,
+              "rotationZ": -63.3062,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 15,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 4.5299,
+              "rotationY": 3.1293,
+              "rotationZ": -84.8255,
+              "offsetX": 1.6888,
+              "offsetY": 0.9384,
+              "offsetZ": -1.6689
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 17.5929,
+              "rotationZ": -32.5283,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 36.9618,
+              "rotationY": -13.0385,
+              "rotationZ": -62.5223,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 16,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 4.3447,
+              "rotationY": 3.87,
+              "rotationZ": -86.1218,
+              "offsetX": 1.6153,
+              "offsetY": 0.7073,
+              "offsetZ": -1.6726
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 17.2225,
+              "rotationZ": -33.269,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 38.221,
+              "rotationY": -11.4985,
+              "rotationZ": -60.6086,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 17,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 4.104,
+              "rotationY": 4.833,
+              "rotationZ": -87.807,
+              "offsetX": 1.5652,
+              "offsetY": 0.3678,
+              "offsetZ": -1.6711
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 16.741,
+              "rotationZ": -34.232,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 39.7574,
+              "rotationY": -9.394,
+              "rotationZ": -58.2172,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 18,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 3.8633,
+              "rotationY": 5.796,
+              "rotationZ": -89.4922,
+              "offsetX": 1.5442,
+              "offsetY": 0.0003,
+              "offsetZ": -1.6695
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 16.2595,
+              "rotationZ": -35.195,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 41.181,
+              "rotationY": -7.1816,
+              "rotationZ": -55.9315,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 19,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 3.6781,
+              "rotationY": 6.5367,
+              "rotationZ": -90.7885,
+              "offsetX": 1.5449,
+              "offsetY": -0.2983,
+              "offsetZ": -1.6697
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 15.8891,
+              "rotationZ": -35.9357,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 42.2002,
+              "rotationY": -5.4115,
+              "rotationZ": -54.2426,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 20,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 3.604,
+              "rotationY": 6.833,
+              "rotationZ": -91.307,
+              "offsetX": 1.5494,
+              "offsetY": -0.4214,
+              "offsetZ": -1.6702
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 15.741,
+              "rotationZ": -36.232,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 42.5897,
+              "rotationY": -4.6878,
+              "rotationZ": -53.5834,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 21,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 3.604,
+              "rotationY": 6.833,
+              "rotationZ": -91.307,
+              "offsetX": 1.5494,
+              "offsetY": -0.4214,
+              "offsetZ": -1.6702
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 15.741,
+              "rotationZ": -36.232,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 42.5897,
+              "rotationY": -4.6878,
+              "rotationZ": -53.5834,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 22,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 3.604,
+              "rotationY": 6.833,
+              "rotationZ": -91.307,
+              "offsetX": 1.5494,
+              "offsetY": -0.4214,
+              "offsetZ": -1.6702
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 15.741,
+              "rotationZ": -36.232,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 42.5897,
+              "rotationY": -4.6878,
+              "rotationZ": -53.5834,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 23,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 3.604,
+              "rotationY": 6.833,
+              "rotationZ": -91.307,
+              "offsetX": 1.5494,
+              "offsetY": -0.4214,
+              "offsetZ": -1.6702
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 15.741,
+              "rotationZ": -36.232,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 42.5897,
+              "rotationY": -4.6878,
+              "rotationZ": -53.5834,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 24,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 3.604,
+              "rotationY": 6.833,
+              "rotationZ": -91.307,
+              "offsetX": 1.5494,
+              "offsetY": -0.4214,
+              "offsetZ": -1.6702
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 15.741,
+              "rotationZ": -36.232,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 42.5897,
+              "rotationY": -4.6878,
+              "rotationZ": -53.5834,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 25,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 3.604,
+              "rotationY": 6.833,
+              "rotationZ": -91.205,
+              "offsetX": 1.569,
+              "offsetY": -0.4367,
+              "offsetZ": -1.6625
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 15.741,
+              "rotationZ": -36.334,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 42.5642,
+              "rotationY": -4.6577,
+              "rotationZ": -53.9861,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 26,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 3.604,
+              "rotationY": 6.833,
+              "rotationZ": -90.9192,
+              "offsetX": 1.6232,
+              "offsetY": -0.4814,
+              "offsetZ": -1.6414
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 15.741,
+              "rotationZ": -36.6198,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 42.4919,
+              "rotationY": -4.5728,
+              "rotationZ": -55.1138,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 27,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 3.604,
+              "rotationY": 6.833,
+              "rotationZ": -90.4805,
+              "offsetX": 1.7043,
+              "offsetY": -0.5545,
+              "offsetZ": -1.6093
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 15.741,
+              "rotationZ": -37.0585,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 42.3787,
+              "rotationY": -4.4407,
+              "rotationZ": -56.845,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 28,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 3.604,
+              "rotationY": 6.833,
+              "rotationZ": -89.9192,
+              "offsetX": 1.804,
+              "offsetY": -0.6561,
+              "offsetZ": -1.5692
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 15.741,
+              "rotationZ": -37.6198,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 42.2301,
+              "rotationY": -4.2685,
+              "rotationZ": -59.0585,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 29,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 3.604,
+              "rotationY": 6.833,
+              "rotationZ": -89.2662,
+              "offsetX": 1.914,
+              "offsetY": -0.7854,
+              "offsetZ": -1.5239
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 15.741,
+              "rotationZ": -38.2728,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 42.052,
+              "rotationY": -4.0636,
+              "rotationZ": -61.6328,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 30,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 3.604,
+              "rotationY": 6.833,
+              "rotationZ": -88.5519,
+              "offsetX": 2.0257,
+              "offsetY": -0.94,
+              "offsetZ": -1.4761
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 15.741,
+              "rotationZ": -38.9871,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 41.8509,
+              "rotationY": -3.8339,
+              "rotationZ": -64.4467,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 31,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 3.604,
+              "rotationY": 6.833,
+              "rotationZ": -87.807,
+              "offsetX": 2.1319,
+              "offsetY": -1.1154,
+              "offsetZ": -1.4282
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 15.741,
+              "rotationZ": -39.732,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 41.6346,
+              "rotationY": -3.5878,
+              "rotationZ": -67.3791,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 32,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 3.604,
+              "rotationY": 6.833,
+              "rotationZ": -87.0621,
+              "offsetX": 2.2267,
+              "offsetY": -1.3046,
+              "offsetZ": -1.3825
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 15.741,
+              "rotationZ": -40.4769,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 41.4119,
+              "rotationY": -3.3351,
+              "rotationZ": -70.3092,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 33,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 3.604,
+              "rotationY": 6.833,
+              "rotationZ": -86.3478,
+              "offsetX": 2.3059,
+              "offsetY": -1.4981,
+              "offsetZ": -1.3408
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 15.741,
+              "rotationZ": -41.1912,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 41.1928,
+              "rotationY": -3.0863,
+              "rotationZ": -73.1166,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 34,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 3.604,
+              "rotationY": 6.833,
+              "rotationZ": -85.6948,
+              "offsetX": 2.3676,
+              "offsetY": -1.6849,
+              "offsetZ": -1.3046
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 15.741,
+              "rotationZ": -41.8442,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 40.988,
+              "rotationY": -2.8533,
+              "rotationZ": -75.6814,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 35,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 3.604,
+              "rotationY": 6.833,
+              "rotationZ": -85.1335,
+              "offsetX": 2.412,
+              "offsetY": -1.8524,
+              "offsetZ": -1.275
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 15.741,
+              "rotationZ": -42.4055,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 40.8086,
+              "rotationY": -2.6488,
+              "rotationZ": -77.8839,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 36,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 3.604,
+              "rotationY": 6.833,
+              "rotationZ": -84.6948,
+              "offsetX": 2.441,
+              "offsetY": -1.9876,
+              "offsetZ": -1.2528
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 15.741,
+              "rotationZ": -42.8442,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 40.6665,
+              "rotationY": -2.4862,
+              "rotationZ": -79.6048,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 37,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 3.604,
+              "rotationY": 6.833,
+              "rotationZ": -84.409,
+              "offsetX": 2.4571,
+              "offsetY": -2.0776,
+              "offsetZ": -1.2388
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 15.741,
+              "rotationZ": -43.13,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 40.573,
+              "rotationY": -2.379,
+              "rotationZ": -80.7249,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 38,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 3.604,
+              "rotationY": 6.833,
+              "rotationZ": -84.307,
+              "offsetX": 2.4623,
+              "offsetY": -2.1101,
+              "offsetZ": -1.2339
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 15.741,
+              "rotationZ": -43.232,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 40.5395,
+              "rotationY": -2.3404,
+              "rotationZ": -81.1248,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 39,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 3.604,
+              "rotationY": 6.833,
+              "rotationZ": -84.307,
+              "offsetX": 2.4623,
+              "offsetY": -2.1101,
+              "offsetZ": -1.2339
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 15.741,
+              "rotationZ": -43.232,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 40.5395,
+              "rotationY": -2.3404,
+              "rotationZ": -81.1248,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 40,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 3.604,
+              "rotationY": 6.833,
+              "rotationZ": -84.307,
+              "offsetX": 2.4623,
+              "offsetY": -2.1101,
+              "offsetZ": -1.2339
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 15.741,
+              "rotationZ": -43.232,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 40.5395,
+              "rotationY": -2.3404,
+              "rotationZ": -81.1248,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 41,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 3.604,
+              "rotationY": 6.833,
+              "rotationZ": -84.307,
+              "offsetX": 2.4623,
+              "offsetY": -2.1101,
+              "offsetZ": -1.2339
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 15.741,
+              "rotationZ": -43.232,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 40.5395,
+              "rotationY": -2.3404,
+              "rotationZ": -81.1248,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 42,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 3.604,
+              "rotationY": 6.833,
+              "rotationZ": -84.307,
+              "offsetX": 2.4623,
+              "offsetY": -2.1101,
+              "offsetZ": -1.2339
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 15.741,
+              "rotationZ": -43.232,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 40.5395,
+              "rotationY": -2.3404,
+              "rotationZ": -81.1248,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 43,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 3.604,
+              "rotationY": 6.7222,
+              "rotationZ": -84.1962,
+              "offsetX": 2.4991,
+              "offsetY": -1.9608,
+              "offsetZ": -1.3009
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 15.8518,
+              "rotationZ": -42.5673,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 40.1916,
+              "rotationY": -3.0145,
+              "rotationZ": -81.4403,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 44,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 3.604,
+              "rotationY": 6.4365,
+              "rotationZ": -83.9105,
+              "offsetX": 2.5936,
+              "offsetY": -1.5827,
+              "offsetZ": -1.4729
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 16.1375,
+              "rotationZ": -40.853,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 39.2542,
+              "rotationY": -4.722,
+              "rotationZ": -82.2907,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 45,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 3.604,
+              "rotationY": 6.0458,
+              "rotationZ": -83.5198,
+              "offsetX": 2.7222,
+              "offsetY": -1.0818,
+              "offsetZ": -1.7063
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 16.5282,
+              "rotationZ": -38.509,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 37.8772,
+              "rotationY": -6.9801,
+              "rotationZ": -83.5422,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 46,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 3.604,
+              "rotationY": 5.6202,
+              "rotationZ": -83.0942,
+              "offsetX": 2.8631,
+              "offsetY": -0.5591,
+              "offsetZ": -1.9571
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 16.9538,
+              "rotationZ": -35.955,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 36.2495,
+              "rotationY": -9.3311,
+              "rotationZ": -85.0283,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 47,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 3.604,
+              "rotationY": 5.2295,
+              "rotationZ": -82.7035,
+              "offsetX": 2.9994,
+              "offsetY": -0.1048,
+              "offsetZ": -2.1824
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 17.3445,
+              "rotationZ": -33.611,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 34.6369,
+              "rotationY": -11.3795,
+              "rotationZ": -86.5094,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 48,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 3.604,
+              "rotationY": 4.9438,
+              "rotationZ": -82.4178,
+              "offsetX": 3.1173,
+              "offsetY": 0.2022,
+              "offsetZ": -2.3404
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 17.6302,
+              "rotationZ": -31.8967,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 33.3851,
+              "rotationY": -12.806,
+              "rotationZ": -87.6657,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 49,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 3.604,
+              "rotationY": 4.833,
+              "rotationZ": -82.307,
+              "offsetX": 3.2058,
+              "offsetY": 0.2897,
+              "offsetZ": -2.3908
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 17.741,
+              "rotationZ": -31.232,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 32.8832,
+              "rotationY": -13.342,
+              "rotationZ": -88.131,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 50,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 3.716,
+              "rotationY": 4.497,
+              "rotationZ": -81.775,
+              "offsetX": 3.253,
+              "offsetY": 0.3069,
+              "offsetZ": -2.3585
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 17.909,
+              "rotationZ": -31.008,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 32.4109,
+              "rotationY": -13.8784,
+              "rotationZ": -88.6193,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 51,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 4.02,
+              "rotationY": 3.585,
+              "rotationZ": -80.331,
+              "offsetX": 3.2634,
+              "offsetY": 0.4262,
+              "offsetZ": -2.3006
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 18.365,
+              "rotationZ": -30.4,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 31.0818,
+              "rotationY": -15.2796,
+              "rotationZ": -89.9869,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 52,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 4.468,
+              "rotationY": 2.241,
+              "rotationZ": -78.203,
+              "offsetX": 3.2516,
+              "offsetY": 0.6066,
+              "offsetZ": -2.2263
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 19.037,
+              "rotationZ": -29.504,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 29.0006,
+              "rotationY": -17.1919,
+              "rotationZ": -92.1142,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 53,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 5.012,
+              "rotationY": 0.609,
+              "rotationZ": -75.619,
+              "offsetX": 3.2309,
+              "offsetY": 0.8084,
+              "offsetZ": -2.1449
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 19.853,
+              "rotationZ": -28.416,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 26.2861,
+              "rotationY": -19.2524,
+              "rotationZ": -94.8724,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 54,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 5.604,
+              "rotationY": -1.167,
+              "rotationZ": -72.807,
+              "offsetX": 3.2099,
+              "offsetY": 0.9984,
+              "offsetZ": -2.0643
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 20.741,
+              "rotationZ": -27.232,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 23.1197,
+              "rotationY": -21.1443,
+              "rotationZ": -98.078,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 55,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 6.196,
+              "rotationY": -2.943,
+              "rotationZ": -69.995,
+              "offsetX": 3.1916,
+              "offsetY": 1.1542,
+              "offsetZ": -1.9909
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 21.629,
+              "rotationZ": -26.048,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 19.766,
+              "rotationY": -22.6458,
+              "rotationZ": -101.4696,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 56,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 6.74,
+              "rotationY": -4.575,
+              "rotationZ": -67.411,
+              "offsetX": 3.1761,
+              "offsetY": 1.2658,
+              "offsetZ": -1.9288
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 22.445,
+              "rotationZ": -24.96,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 16.5586,
+              "rotationY": -23.6632,
+              "rotationZ": -104.7168,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 57,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 7.188,
+              "rotationY": -5.919,
+              "rotationZ": -65.283,
+              "offsetX": 3.1629,
+              "offsetY": 1.3346,
+              "offsetZ": -1.8814
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 23.117,
+              "rotationZ": -24.064,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 13.8585,
+              "rotationY": -24.2321,
+              "rotationZ": -107.4573,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 58,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 7.492,
+              "rotationY": -6.831,
+              "rotationZ": -63.839,
+              "offsetX": 3.1529,
+              "offsetY": 1.3696,
+              "offsetZ": -1.851
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 23.573,
+              "rotationZ": -23.456,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 12.0108,
+              "rotationY": -24.4777,
+              "rotationZ": -109.3378,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        },
+        {
+          "frame": 59,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 7.604,
+              "rotationY": -7.167,
+              "rotationZ": -63.307,
+              "offsetX": 3.1488,
+              "offsetY": 1.3801,
+              "offsetZ": -1.8402
+            },
+            "LowerArmR": {
+              "rotationX": -14.688,
+              "rotationY": 23.741,
+              "rotationZ": -23.232,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": 11.3291,
+              "rotationY": -24.5395,
+              "rotationZ": -110.033,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": 0.0,
+              "rotationY": 0.0,
+              "rotationZ": 0.0,
+              "offsetX": 0.0,
+              "offsetY": 0.0,
+              "offsetZ": 7.0
+            }
+          }
+        }
+      ]
+    },
+    "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+    "path": "/animations/-",
+    "op": "add"
+  },
+  {
+    "value": {
+      "code": "geodecraft-pry-fp",
+      "animation": "geodecraft-pry-fp",
+      "animationSpeed": 1,
+      "easeInSpeed": 20,
+      "easeOutSpeed": 12,
+      "holdEyePosAfterEasein": 0,
+      "weight": 0.001,
+      "blendMode": "AddAverage",
+      "elementWeight": {
+        "UpperArmR": 250,
+        "LowerArmR": 250,
+        "ItemAnchor": 250,
+        "UpperArmL": 250
+      },
+      "elementBlendMode": {
+        "UpperArmR": "AddAverage",
+        "LowerArmR": "AddAverage",
+        "ItemAnchor": "AddAverage",
+        "UpperArmL": "AddAverage"
+      }
+    },
+    "file": "game:entities/humanoid/player.json",
+    "path": "/client/animations/-",
+    "op": "add"
+  },
+  {
+    "value": {
+      "code": "geodecraft-pry-ifp",
+      "animation": "geodecraft-pry",
+      "animationSpeed": 1,
+      "easeInSpeed": 20,
+      "easeOutSpeed": 12,
+      "holdEyePosAfterEasein": 0,
+      "weight": 0.001,
+      "blendMode": "AddAverage",
+      "elementWeight": {
+        "UpperArmR": 60,
+        "LowerArmR": 60,
+        "ItemAnchor": 60
+      },
+      "elementBlendMode": {
+        "UpperArmR": "AddAverage",
+        "LowerArmR": "AddAverage",
+        "ItemAnchor": "AddAverage"
+      }
+    },
+    "file": "game:entities/humanoid/player.json",
+    "path": "/client/animations/-",
+    "op": "add"
+  }
+]

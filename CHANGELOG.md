@@ -12,7 +12,14 @@
 - Material-colored rock chips and fine dust at the impact point of each validated strike.
 - Separate dry and resonant fracture sounds, selected from the geode's persistent solid or hollow interior. Initial hollow probability: 5% for small geodes and 50% for large geodes.
 - Worked geode variants retaining their material, mineral and progress when removed, carried, placed or picked up again.
+- Dedicated two-second pry-open animations in both perspectives, temporary suppression of conflicting chisel-ready poses, and an opening interaction requiring a fully scored geode and a right-hand chisel.
+- Visible opening halves, persistent natural yield and collectible geode halves, mineral fragments, raw crystals and crystal specimens.
+- Stored rewards remain unchanged through world reload; the closed original cannot be recovered or opened twice.
 - German and English worktable and geode interface text.
+
+### Fixed
+
+- Small-geode interior and mineral-finding UV coordinates now sample the colored center of the original textures instead of the black corners.
 
 ### Compatibility
 
@@ -22,6 +29,6 @@
 
 ### Development status
 
-This is a tested work-in-progress, not a public release. The final split and randomized output, survival worktable recipe and smooth rotation animation are still planned.
+This is a tested work-in-progress, not a public release. Final splitting and randomized output are implemented. The author successfully tested opening geodes in-game and confirmed the corrected small-geode mineral textures. The survival worktable recipe and smooth rotation animation are still planned.
 
-The current strike, crack, worked-geode state, impact particles and both fracture sounds have been tested in-game. Isolated server tests verified variant conversion and the persistence of progress with both supported baseline mods.
+The current strike, crack, worked-geode state, impact particles and both fracture sounds have been tested in-game. Isolated server tests verified variant conversion, the persistence of progress, 480 geode/filling combinations per supported baseline mod and exact reward persistence after restart.

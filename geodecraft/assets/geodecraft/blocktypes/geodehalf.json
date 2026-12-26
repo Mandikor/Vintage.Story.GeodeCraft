@@ -1,0 +1,209 @@
+{
+  "code": "geodehalf",
+  "class": "GeodeCraftHalf",
+  "drawtype": "json",
+  "blockmaterial": "Stone",
+  "variantgroups": [
+    {
+      "code": "size",
+      "states": [
+        "small",
+        "large"
+      ]
+    },
+    {
+      "code": "filling",
+      "states": [
+        "solid",
+        "hollow"
+      ]
+    },
+    {
+      "code": "rock",
+      "loadFromProperties": "block/rockwithdeposit"
+    },
+    {
+      "code": "type",
+      "states": [
+        "quartz",
+        "amethyst",
+        "smokyquartz",
+        "rosequartz",
+        "olivine"
+      ]
+    }
+  ],
+  "shapeByType": {
+    "geodehalf-large-hollow-*": {
+      "base": "geodesandgemstones:block/geodes/giantgeodeopentop"
+    },
+    "geodehalf-large-solid-*": {
+      "base": "geodecraft:block/geodehalf-large-solid"
+    },
+    "geodehalf-small-solid-*": {
+      "base": "geodecraft:block/geodehalf-small-solid"
+    },
+    "geodehalf-small-hollow-*": {
+      "base": "geodecraft:block/geodehalf-small-hollow"
+    }
+  },
+  "texturesByType": {
+    "geodehalf-large-*-quartz": {
+      "geodeouter": {
+        "base": "game:block/stone/rock/{rock}1"
+      },
+      "crystalcolor": {
+        "base": "game:block/stone/mineral/milkyquartz"
+      },
+      "crystalcolorsolid": {
+        "base": "game:block/stone/quartz/full/plain1"
+      }
+    },
+    "*-quartz": {
+      "geodeouter": {
+        "base": "game:block/stone/rock/{rock}1"
+      },
+      "crystalcolor": {
+        "base": "game:block/stone/mineral/milkyquartz"
+      },
+      "crystalcolorsolid": {
+        "base": "geodesandgemstones:block/smallgeodes/crystaltypes/quartz"
+      }
+    },
+    "geodehalf-large-*-amethyst": {
+      "geodeouter": {
+        "base": "game:block/stone/rock/{rock}1"
+      },
+      "crystalcolor": {
+        "base": "game:block/stone/mineral/amethyst"
+      },
+      "crystalcolorsolid": {
+        "base": "geodesandgemstones:block/giantgeodes/crystaltypes/amethyst"
+      }
+    },
+    "*-amethyst": {
+      "geodeouter": {
+        "base": "game:block/stone/rock/{rock}1"
+      },
+      "crystalcolor": {
+        "base": "game:block/stone/mineral/amethyst"
+      },
+      "crystalcolorsolid": {
+        "base": "geodesandgemstones:block/smallgeodes/crystaltypes/amethyst"
+      }
+    },
+    "geodehalf-large-*-smokyquartz": {
+      "geodeouter": {
+        "base": "game:block/stone/rock/{rock}1"
+      },
+      "crystalcolor": {
+        "base": "game:block/stone/mineral/smokyquartz"
+      },
+      "crystalcolorsolid": {
+        "base": "geodesandgemstones:block/giantgeodes/crystaltypes/smokyquartz"
+      }
+    },
+    "*-smokyquartz": {
+      "geodeouter": {
+        "base": "game:block/stone/rock/{rock}1"
+      },
+      "crystalcolor": {
+        "base": "game:block/stone/mineral/smokyquartz"
+      },
+      "crystalcolorsolid": {
+        "base": "geodesandgemstones:block/smallgeodes/crystaltypes/smokyquartz"
+      }
+    },
+    "geodehalf-large-*-rosequartz": {
+      "geodeouter": {
+        "base": "game:block/stone/rock/{rock}1"
+      },
+      "crystalcolor": {
+        "base": "game:block/stone/mineral/rosequartz"
+      },
+      "crystalcolorsolid": {
+        "base": "geodesandgemstones:block/giantgeodes/crystaltypes/rosequartz"
+      }
+    },
+    "*-rosequartz": {
+      "geodeouter": {
+        "base": "game:block/stone/rock/{rock}1"
+      },
+      "crystalcolor": {
+        "base": "game:block/stone/mineral/rosequartz"
+      },
+      "crystalcolorsolid": {
+        "base": "geodesandgemstones:block/smallgeodes/crystaltypes/rosequartz"
+      }
+    },
+    "geodehalf-large-*-olivine": {
+      "geodeouter": {
+        "base": "game:block/stone/rock/{rock}1"
+      },
+      "crystalcolor": {
+        "base": "game:block/stone/mineral/olivine"
+      },
+      "crystalcolorsolid": {
+        "base": "geodesandgemstones:block/giantgeodes/crystaltypes/olivine"
+      }
+    },
+    "*-olivine": {
+      "geodeouter": {
+        "base": "game:block/stone/rock/{rock}1"
+      },
+      "crystalcolor": {
+        "base": "game:block/stone/mineral/olivine"
+      },
+      "crystalcolorsolid": {
+        "base": "geodesandgemstones:block/smallgeodes/crystaltypes/olivine"
+      }
+    }
+  },
+  "creativeinventory": {},
+  "attributesByType": {
+    "geodehalf-small-*": {
+      "displaycaseable": true,
+      "shelvable": true
+    },
+    "*": {}
+  },
+  "maxStackSize": 1,
+  "replaceable": 50,
+  "resistance": 3,
+  "randomizeRotations": false,
+  "placedPriorityInteract": true,
+  "collisionSelectionBoxesByType": {
+    "geodehalf-small-*": [
+      {
+        "x1": 0.375,
+        "y1": 0,
+        "z1": 0.375,
+        "x2": 0.625,
+        "y2": 0.15,
+        "z2": 0.625
+      }
+    ],
+    "*": [
+      {
+        "x1": 0.125,
+        "y1": 0,
+        "z1": 0.125,
+        "x2": 0.875,
+        "y2": 0.375,
+        "z2": 0.875
+      }
+    ]
+  },
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "lightAbsorption": 0,
+  "sounds": {
+    "break": "game:block/rock-break-pickaxe",
+    "hit": "game:block/rock-hit-pickaxe",
+    "place": "game:block/rock-hit-pickaxe"
+  }
+}

@@ -18,6 +18,8 @@ namespace geodecraft.src
             api.RegisterBlockClass("GeodeCraftWorktable", typeof(BlockGeodeWorktable));
             api.RegisterBlockEntityClass("GeodeCraftWorktableEntity", typeof(BlockEntityGeodeWorktable));
             api.RegisterBlockClass("GeodeCraftWorkedGeode", typeof(BlockWorkedGeode));
+            api.RegisterBlockClass("GeodeCraftHalf", typeof(BlockGeodeHalf));
+            api.RegisterItemClass("GeodeCraftFind", typeof(ItemGeodeFind));
             api.RegisterBlockEntityClass("GeodeCraftWorkedGeodeEntity", typeof(BlockEntityWorkedGeode));
         }
         public override void AssetsLoaded(ICoreAPI api)

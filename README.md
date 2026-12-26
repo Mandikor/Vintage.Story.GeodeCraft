@@ -13,6 +13,7 @@ Geode Craft expands the experience of discovering and processing geodes. Its goa
 - Stone chips and dust matching the host rock, accompanied by distinct fracture sounds for solid and hollow interiors.
 - Persistent processing progress, including the hidden interior type. Partially worked geodes retain their cracks when carried, placed, or returned to the worktable.
 - Normal tool durability consumption during survival gameplay.
+- A dedicated chisel-only pry-open action that reveals the geode interior and yields persistent randomized halves, crystals, specimens and fragments.
 
 ## Compatibility
 
@@ -20,9 +21,9 @@ Geode Craft currently targets Vintage Story **1.22.8**. It is an add-on for eith
 
 ## Roadmap
 
-The next stage is to complete the splitting process and introduce varied mineral yields, including geode halves, crystal specimens and fragments. Further plans include cleaning, grinding and polishing, an upgradeable workstation, and optional integration with other mineral-related mods.
+The newly implemented splitting process opens fully scored geodes to reveal halves, crystal specimens and fragments. Further plans include cleaning, grinding and polishing, an upgradeable workstation, and optional integration with other mineral-related mods.
 
-**Development status:** Geode Craft 0.1.0 is a work in progress. The current worktable, strike mechanics, visual effects and sound effects have been tested in-game. Final splitting, output generation and the survival crafting recipe are not yet implemented.
+**Development status:** Geode Craft 0.1.0 is a work in progress. The current worktable, strike mechanics, visual effects and sound effects have been tested in-game. The author has tested geode opening and the corrected mineral textures in-game. Isolated server tests also verified the randomized output and persistence after reload with both supported base mods. The survival crafting recipe is not yet implemented.
 
 See [TODO.md](TODO.md) and [CHANGELOG.md](CHANGELOG.md) for the development progress.
 
