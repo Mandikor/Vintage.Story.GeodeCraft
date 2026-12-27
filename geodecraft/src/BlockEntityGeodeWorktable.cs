@@ -19,6 +19,7 @@ namespace geodecraft.src
         private ItemStack? geode;
         private Shape?[][] smallShapes = Array.Empty<Shape?[]>();
         private Shape?[][] largeShapes = Array.Empty<Shape?[]>();
+        private Shape?[] smallOpeningShapes = Array.Empty<Shape?>();
         private long nextStrikeAllowed;
         public const int HeldStrikeDelayMs = GeodeWorkProgress.StrikeDurationMs + 150;
         private string? strikeHoldOwner;
@@ -232,14 +233,16 @@ namespace geodecraft.src
             base.Initialize(api);
             if (api is not ICoreClientAPI capi) return;
 
-            smallShapes = GetResistanceShapes(capi, false, 4);
-            largeShapes = GetResistanceShapes(capi, true, 6);
+            bool assembled = Block.Code.Path.StartsWith("geodeworktableassembled-", StringComparison.Ordinal);
+            smallShapes = GetResistanceShapes(capi, false, 4, assembled);
+            largeShapes = GetResistanceShapes(capi, true, 6, assembled);
+            smallOpeningShapes = GetSmallOpeningShapes(capi, smallShapes[0][0], assembled);
             stationaryTableShape = SelectTablePart(capi, smallShapes[0][0], false);
             PrepareLooseFindShapes(capi);
             if (geode != null && !opened) UpdateTurn(capi, null, default, initialLoad: true);
         }
 
-        private static Shape?[][] GetResistanceShapes(ICoreClientAPI capi, bool large, int basePositions)
+        private static Shape?[][] GetResistanceShapes(ICoreClientAPI capi, bool large, int basePositions, bool assembled)
         {
             // Four resistance levels, one angular position per required strike.
             // Shared cached shape arrays are immutable after construction.
@@ -247,11 +250,11 @@ namespace geodecraft.src
             for (int resistance = 1; resistance <= variants.Length; resistance++)
             {
                 int steps = basePositions * resistance;
-                string key = (large ? LargeShapeCacheKey : ShapeCacheKey) + ":steps-" + steps;
+                string key = GetShapeCacheKey(large, assembled) + ":steps-" + steps;
                 if (capi.ObjectCache.TryGetValue(key, out var cached) && cached is Shape?[] ready)
                     variants[resistance - 1] = ready;
                 else
-                    capi.ObjectCache[key] = variants[resistance - 1] = GetRotatedShapes(capi, large, steps);
+                    capi.ObjectCache[key] = variants[resistance - 1] = GetRotatedShapes(capi, large, steps, assembled);
             }
             return variants;
         }
@@ -263,15 +266,15 @@ namespace geodecraft.src
             return i >= 0 && i < variants.Length ? variants[i] : Array.Empty<Shape?>();
         }
 
-        private static Shape?[] GetRotatedShapes(ICoreClientAPI capi, bool large, int positions)
+        private static Shape?[] GetRotatedShapes(ICoreClientAPI capi, bool large, int positions, bool assembled)
         {
             var shapes = new Shape?[positions];
-            var baseline = GetWorktableShape(capi, large);
+            var baseline = GetWorktableShape(capi, large, assembled);
             shapes[0] = baseline;
             if (baseline == null) return shapes;
             for (int i = 1; i < positions; i++)
             {
-                string key = (large ? LargeShapeCacheKey : ShapeCacheKey) + ":turn-" + positions + "-" + i;
+                string key = GetShapeCacheKey(large, assembled) + ":turn-" + positions + "-" + i;
                 if (capi.ObjectCache.TryGetValue(key, out var cached) && cached is Shape ready)
                 {
                     shapes[i] = ready;
@@ -290,14 +293,18 @@ namespace geodecraft.src
             return shapes;
         }
 
-        private static Shape? GetWorktableShape(ICoreClientAPI capi, bool large)
+        private static string GetShapeCacheKey(bool large, bool assembled) =>
+            (large ? LargeShapeCacheKey : ShapeCacheKey) + (assembled ? ":assembled" : "");
+
+        private static Shape? GetWorktableShape(ICoreClientAPI capi, bool large, bool assembled)
         {
             // Independent, cached shapes: the default block mesh is never mutated.
-            string cacheKey = large ? LargeShapeCacheKey : ShapeCacheKey;
+            string cacheKey = GetShapeCacheKey(large, assembled);
             if (capi.ObjectCache.TryGetValue(cacheKey, out var cached) && cached is Shape shape)
                 return shape;
 
-            var model = Shape.TryGet(capi, new AssetLocation("geodecraft:shapes/block/geodeworktable.json"));
+            string asset = assembled ? "geodeworktableassembled" : "geodeworktable";
+            var model = Shape.TryGet(capi, new AssetLocation($"geodecraft:shapes/block/{asset}.json"));
             if (model == null) return null;
             var left = model.GetElementByName("jaw-left");
             var right = model.GetElementByName("jaw-right");
@@ -322,8 +329,8 @@ namespace geodecraft.src
             }
             else
             {
-                ShiftJaw(left, 4, 0);
-                ShiftJaw(right, -4, 0);
+                ShiftJaw(left, GeodeOpeningLayout.SmallJawTravel, 0);
+                ShiftJaw(right, -GeodeOpeningLayout.SmallJawTravel, 0);
             }
 
             model.ResolveReferences(capi.Logger, cacheKey);
@@ -515,19 +522,25 @@ namespace geodecraft.src
             var progress = GetProgress(stack);
             if (hideMovingParts && size != 0 && stationaryTableShape != null)
             {
-                tess.TesselateShape(Block, stationaryTableShape, out var stationary);
+                tess.TesselateShape(Block, stationaryTableShape, out var stationary, Block.Shape.RotateXYZCopy);
                 if (stationary != null)
                 {
                     pool.AddMeshData(stationary);
                     return true;
                 }
             }
+            int step = openingStep;
+            bool open = opened;
             bool replaceDefault = false;
             var variants = GetTurnShapes(size, progress);
             Shape? tableShape = variants.Length > progress.RotationIndex ? variants[progress.RotationIndex] : null;
+            // Small geodes use the closed-in jaw geometry while scoring.
+            // During prying, replace it with a prebuilt release step.
+            if (size == 1 && (open || step > 0) && smallOpeningShapes.Length > PrySteps)
+                tableShape = smallOpeningShapes[open ? PrySteps : Math.Clamp(step, 0, PrySteps)];
             if (tableShape != null)
             {
-                tess.TesselateShape(Block, tableShape, out var tableMesh);
+                tess.TesselateShape(Block, tableShape, out var tableMesh, Block.Shape.RotateXYZCopy);
                 if (tableMesh != null)
                 {
                     pool.AddMeshData(tableMesh);
@@ -535,8 +548,6 @@ namespace geodecraft.src
                 }
             }
 
-            int step = openingStep;
-            bool open = opened;
             if (size != 0 && stack != null && (open || step > 0) &&
                 RenderOpened(capi, pool, tess, stack, size, step, open))
                 return base.OnTesselation(pool, tess) || replaceDefault;

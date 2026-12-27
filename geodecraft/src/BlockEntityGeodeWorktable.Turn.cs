@@ -113,7 +113,7 @@ namespace geodecraft.src
             var moving = SelectTablePart(capi, variants.Length > 0 ? variants[0] : null, true);
             if (moving == null || stack.Block is not Block geodeBlock) return null;
             var tess = capi.Tesselator;
-            tess.TesselateShape(Block, moving, out var platter);
+            tess.TesselateShape(Block, moving, out var platter, Block.Shape.RotateXYZCopy);
             var item = capi.TesselatorManager.GetDefaultBlockMesh(geodeBlock)?.Clone();
             if (item == null) tess.TesselateBlock(geodeBlock, out item);
             if (platter == null || item == null) return null;

@@ -1,0 +1,32 @@
+{
+  "ingredientPattern": "BLB\tNMN",
+  "ingredients": {
+    "B": {
+      "type": "item",
+      "code": "game:ingot-brass",
+      "quantity": 1
+    },
+    "L": {
+      "type": "item",
+      "code": "game:leather-normal-*",
+      "quantity": 2
+    },
+    "N": {
+      "type": "item",
+      "code": "game:metalnailsandstrips-brass",
+      "quantity": 1
+    },
+    "M": {
+      "type": "item",
+      "code": "game:metalnailsandstrips-brass",
+      "quantity": 2
+    }
+  },
+  "width": 3,
+  "height": 2,
+  "output": {
+    "type": "item",
+    "code": "geodecraft:geodeworktableclamps",
+    "quantity": 1
+  }
+}

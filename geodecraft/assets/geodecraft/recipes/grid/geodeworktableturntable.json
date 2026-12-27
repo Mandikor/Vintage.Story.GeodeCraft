@@ -1,0 +1,27 @@
+{
+  "ingredientPattern": "P\tA\tN",
+  "ingredients": {
+    "P": {
+      "type": "item",
+      "code": "game:metalplate-brass",
+      "quantity": 1
+    },
+    "A": {
+      "type": "block",
+      "code": "game:woodenaxle-ud",
+      "quantity": 1
+    },
+    "N": {
+      "type": "item",
+      "code": "game:metalnailsandstrips-brass",
+      "quantity": 4
+    }
+  },
+  "width": 1,
+  "height": 3,
+  "output": {
+    "type": "item",
+    "code": "geodecraft:geodeworktableturntable",
+    "quantity": 1
+  }
+}

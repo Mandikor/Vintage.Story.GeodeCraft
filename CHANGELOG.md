@@ -5,6 +5,10 @@
 ### Added
 
 - Geode worktable prototype with adjustable jaws and a horizontal turntable for small and large geodes.
+- Modular survival construction: 14 wooden base variants, brass turntable with a wooden axle, and leather-padded brass clamp assembly. Craft the components in the grid and install the turntable and clamps in the world.
+- Native four-way placement, preserving the wood and orientation through both assembly stages; retain the original prototype and earlier base codes for existing saves.
+- Breaking the intermediate table returns its base and turntable separately. Breaking the complete table returns the assembled worktable in the same wood variant.
+- The initial strike location is saved as the crack starting point.
 - Dedicated first-/third-person hammer and chisel strike animations, with the chisel held in the offhand.
 - Material-dependent splitting resistance (4–16 strikes for small geodes, 6–24 for large ones), with one angular position per strike.
 - Persistent processing progress, rotation, impact sound and one durability point per tool per valid survival strike.
@@ -28,6 +32,8 @@
 - Eliminated the visible flicker at the start of turntable rotation by keeping the mounted geode, jaws and cracks in a continuous renderer.
 - Small-geode interior and mineral-finding UV coordinates now sample the colored center of the original textures instead of the black corners.
 - Loose finds on the worktable use the block texture atlas instead of the item atlas, preventing repeated terrain rendering errors and stuttering.
+- Opening halves and loose finds align to the table's clear front/rear axis rather than rotating into its clamps at diagonal or side approaches.
+- Small-geode clamps move outward during opening, allowing the halves and loose finds to clear the jaws; cancellation restores the clamped state.
 
 ### Compatibility
 
@@ -37,6 +43,6 @@
 
 ### Development status
 
-This is a tested work-in-progress, not a public release. Final splitting and randomized output are implemented. The author successfully tested opening geodes in-game and confirmed the corrected small-geode mineral textures. The author confirmed the smooth, resistance-dependent per-strike rotation in-game. The author also confirmed the revised third-person strike animation, flicker-free rotation, cancellation without rewards or chisel wear, and excess rewards dropping to the ground when the inventory is full. The author also confirmed the one- and two-sided damage outcomes, the separated arrangement of surviving halves and loose finds, and the absence of the rendering stutter. Automated checks covered 2,400 crack geometry cases and 100 persistent damage/yield trials. The survival worktable recipe is still planned.
+This is a tested work-in-progress, not a public release. Final splitting and randomized output are implemented. The author successfully tested opening geodes in-game and confirmed the corrected small-geode mineral textures. The author confirmed the smooth, resistance-dependent per-strike rotation in-game. The author also confirmed the revised third-person strike animation, flicker-free rotation, cancellation without rewards or chisel wear, and excess rewards dropping to the ground when the inventory is full. The author also confirmed the one- and two-sided damage outcomes, the separated arrangement of surviving halves and loose finds, and the absence of the rendering stutter. Automated checks covered 2,400 crack geometry cases and 100 persistent damage/yield trials. The author successfully tested modular survival crafting and assembly, facing-aware placement, completed-table recovery, opening direction and smooth release of the small-geode clamps. Automated checks also covered 1,800 opening direction cases and 14 jaw travel states for the old and new worktable models.
 
 The current strike, crack, worked-geode state, impact particles and both fracture sounds have been tested in-game. Isolated server tests verified variant conversion, the persistence of progress, 480 geode/filling combinations per supported baseline mod and exact reward persistence after restart.

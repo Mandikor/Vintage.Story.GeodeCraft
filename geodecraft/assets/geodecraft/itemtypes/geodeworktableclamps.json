@@ -1,0 +1,45 @@
+{
+  "code": "geodeworktableclamps",
+  "shape": {
+    "base": "geodecraft:item/geodeworktableclamps"
+  },
+  "textures": {
+    "brass": {
+      "base": "game:block/metal/plate/brass"
+    },
+    "brassrim": {
+      "base": "game:block/metal/tarnished/brass"
+    },
+    "leather": {
+      "base": "game:block/leather/plain"
+    }
+  },
+  "maxstacksize": 8,
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ]
+  },
+  "guiTransform": {
+    "rotation": {
+      "x": -35,
+      "y": 35,
+      "z": 0
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0.09,
+      "z": 0.5
+    },
+    "scale": 0.9
+  },
+  "groundTransform": {
+    "scale": 1
+  },
+  "tpHandTransform": {
+    "scale": 0.5
+  }
+}

@@ -16,6 +16,9 @@ namespace geodecraft.src
         public override void Start(ICoreAPI api)
         {
             api.RegisterBlockClass("GeodeCraftWorktable", typeof(BlockGeodeWorktable));
+            api.RegisterBlockClass("GeodeCraftWorktableBase", typeof(BlockGeodeWorktableBase));
+            api.RegisterBlockClass("GeodeCraftWorktableMounted", typeof(BlockGeodeWorktableMounted));
+            api.RegisterBlockClass("GeodeCraftLegacyWorktableBase", typeof(BlockLegacyGeodeWorktableBase));
             api.RegisterBlockEntityClass("GeodeCraftWorktableEntity", typeof(BlockEntityGeodeWorktable));
             api.RegisterBlockClass("GeodeCraftWorkedGeode", typeof(BlockWorkedGeode));
             api.RegisterBlockClass("GeodeCraftHalf", typeof(BlockGeodeHalf));

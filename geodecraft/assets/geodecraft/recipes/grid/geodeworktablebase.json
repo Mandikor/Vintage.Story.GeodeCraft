@@ -1,0 +1,39 @@
+{
+  "ingredientPattern": "BBB,BNB,BBB",
+  "ingredients": {
+    "B": {
+      "type": "item",
+      "code": "game:plank-*",
+      "name": "wood",
+      "allowedVariants": [
+        "birch",
+        "oak",
+        "maple",
+        "pine",
+        "acacia",
+        "kapok",
+        "baldcypress",
+        "larch",
+        "redwood",
+        "ebony",
+        "walnut",
+        "purpleheart",
+        "aged",
+        "veryaged"
+      ],
+      "quantity": 1
+    },
+    "N": {
+      "type": "item",
+      "code": "game:metalnailsandstrips-*",
+      "quantity": 4
+    }
+  },
+  "width": 3,
+  "height": 3,
+  "output": {
+    "type": "block",
+    "code": "geodecraft:geodeworktablebaseoriented-{wood}-north",
+    "quantity": 1
+  }
+}

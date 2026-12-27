@@ -20,9 +20,38 @@ namespace geodecraft.src
         private long pryStarted, prySequence;
         private int openingStep;
         private float openingFacing;
+        private string? TableSide => Block?.Variant != null && Block.Variant.TryGetValue("side", out var side) ? side : null;
+        private float SafeOpeningFacing => GeodeOpeningLayout.SnapAngle(TableSide, openingFacing);
         private bool opened;
         private ItemStack[] results = Array.Empty<ItemStack>();
         private readonly Dictionary<string, Shape> looseFindShapes = new();
+
+        private static Shape?[] GetSmallOpeningShapes(ICoreClientAPI capi, Shape? baseline, bool assembled)
+        {
+            // Build immutable variants on the client thread during initialization;
+            // terrain tesselation must never mutate the shared closed geometry.
+            string key = GetShapeCacheKey(false, assembled) + ":small-pry-release";
+            if (capi.ObjectCache.TryGetValue(key, out var cached) && cached is Shape?[] ready)
+                return ready;
+
+            var shapes = new Shape?[PrySteps + 1];
+            shapes[0] = baseline;
+            if (baseline == null) return shapes;
+            for (int step = 1; step <= PrySteps; step++)
+            {
+                var shape = baseline.Clone();
+                var left = shape.GetElementByName("jaw-left");
+                var right = shape.GetElementByName("jaw-right");
+                if (left == null || right == null) break;
+                double travel = GeodeOpeningLayout.SmallJawReleaseOffset(step, PrySteps);
+                ShiftJaw(left, -travel, 0);
+                ShiftJaw(right, travel, 0);
+                shape.ResolveReferences(capi.Logger, key + "-" + step);
+                shapes[step] = shape;
+            }
+            capi.ObjectCache[key] = shapes;
+            return shapes;
+        }
 
         private void PrepareLooseFindShapes(ICoreClientAPI capi)
         {
@@ -68,7 +97,7 @@ namespace geodecraft.src
             pryStack = geode;
             pryStarted = world.ElapsedMilliseconds;
             var p = player.Entity.Pos;
-            openingFacing = GeodeCrackGeometry.AnchorForDirection(p.X - (Pos.X + 0.5), p.Z - (Pos.Z + 0.5));
+            openingFacing = GeodeOpeningLayout.Facing(TableSide, p.X - (Pos.X + 0.5), p.Z - (Pos.Z + 0.5));
             openingStep = 0;
             MarkDirty(true);
 
@@ -158,7 +187,7 @@ namespace geodecraft.src
                 : "geodecraft:sounds/block/geode-split-solid.ogg";
             Api.World.PlaySoundAt(new AssetLocation(splitSound),
                 Pos, GeodeBaseY + (GeodeSize == 1 ? 2 : 6) / 16.0 - 0.5, null, true, 12, GeodeSize == 1 ? 0.72f : 0.85f);
-            pendingImpactAngle = openingFacing * Math.PI / 180;
+            pendingImpactAngle = SafeOpeningFacing * Math.PI / 180;
             SpawnImpactParticles(geode!, Progress);
             if (player.WorldData.CurrentGameMode == EnumGameMode.Survival)
                 WearTool(Api.World, player, player.InventoryManager.ActiveHotbarSlot, pryTool);
@@ -261,12 +290,10 @@ namespace geodecraft.src
             float h = (size == 1 ? 2 : 6) / 16f;
             float radius = (size == 1 ? 2 : 6) / 16f;
             float fraction = Math.Clamp(step / (float)PrySteps, 0, 1);
-            // Align the hinge to the far side relative to the person prying.
-            // One intact half occupies the rear area; loose rewards occupy a
-            // separate front strip. Align to a cardinal table axis to avoid
-            // a diagonal large half extending into the front strip.
+            // Keep the hinge and displaced half within the jaw-free axis.
+            // Normalize old saved opening angles as well as new interactions.
             bool separated = isOpened && intact == 1 && damage.Count > 0;
-            float facing = separated ? MathF.Round(openingFacing / 90f) * 90f : openingFacing;
+            float facing = SafeOpeningFacing;
             float yaw = (-90f - facing) * MathF.PI / 180f;
             float radians = facing * MathF.PI / 180f;
             float rear = separated ? (size == 1 ? 0.10f : 0.125f) : 0;
@@ -321,7 +348,7 @@ namespace geodecraft.src
                         int row = index / 4, col = index % 4;
                         float forward = size == 1 ? 0.12f + row * 0.13f : 0.33f + row * 0.11f;
                         float side = (col - 1.5f) * (size == 1 ? 0.14f : 0.19f) + row * 0.055f;
-                        float facing = MathF.Round(openingFacing / 90f) * MathF.PI / 2f;
+                        float facing = SafeOpeningFacing * MathF.PI / 180f;
                         x = MathF.Cos(facing) * forward - MathF.Sin(facing) * side;
                         z = MathF.Sin(facing) * forward + MathF.Cos(facing) * side;
                         // The cluster has a wider footprint than loose crystals.

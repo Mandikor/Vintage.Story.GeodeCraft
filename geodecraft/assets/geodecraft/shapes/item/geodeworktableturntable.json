@@ -1,0 +1,1067 @@
+{
+  "editor": {
+    "allAngles": false,
+    "entityTextureMode": false
+  },
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textures": {
+    "brass": "game:block/metal/plate/brass",
+    "brassrim": "game:block/metal/tarnished/brass",
+    "axlewood": "game:block/wood/planks/generic"
+  },
+  "textureSizes": {
+    "brass": [
+      16,
+      16
+    ],
+    "brassrim": [
+      16,
+      16
+    ],
+    "axlewood": [
+      16,
+      16
+    ]
+  },
+  "elements": [
+    {
+      "name": "bearing-bed",
+      "from": [
+        3.2,
+        0.0,
+        3.2
+      ],
+      "to": [
+        12.8,
+        0.35,
+        12.8
+      ],
+      "rotationOrigin": [
+        3.2,
+        0.0,
+        3.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#brassrim",
+          "uv": [
+            1.0,
+            4.25,
+            10.6,
+            4.6
+          ]
+        },
+        "east": {
+          "texture": "#brassrim",
+          "uv": [
+            1.0,
+            4.25,
+            10.6,
+            4.6
+          ]
+        },
+        "south": {
+          "texture": "#brassrim",
+          "uv": [
+            1.0,
+            4.25,
+            10.6,
+            4.6
+          ]
+        },
+        "west": {
+          "texture": "#brassrim",
+          "uv": [
+            1.0,
+            4.25,
+            10.6,
+            4.6
+          ]
+        },
+        "up": {
+          "texture": "#brassrim",
+          "uv": [
+            1.0,
+            1.5,
+            10.6,
+            11.1
+          ]
+        },
+        "down": {
+          "texture": "#brassrim",
+          "uv": [
+            1.0,
+            1.5,
+            10.6,
+            11.1
+          ]
+        }
+      }
+    },
+    {
+      "name": "bearing-shaft",
+      "from": [
+        6.6,
+        0.35,
+        6.6
+      ],
+      "to": [
+        9.4,
+        0.75,
+        9.4
+      ],
+      "rotationOrigin": [
+        6.6,
+        0.35,
+        6.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#axlewood",
+          "uv": [
+            2.25,
+            4.25,
+            5.05,
+            4.65
+          ]
+        },
+        "east": {
+          "texture": "#axlewood",
+          "uv": [
+            2.25,
+            4.25,
+            5.05,
+            4.65
+          ]
+        },
+        "south": {
+          "texture": "#axlewood",
+          "uv": [
+            2.25,
+            4.25,
+            5.05,
+            4.65
+          ]
+        },
+        "west": {
+          "texture": "#axlewood",
+          "uv": [
+            2.25,
+            4.25,
+            5.05,
+            4.65
+          ]
+        },
+        "up": {
+          "texture": "#axlewood",
+          "uv": [
+            2.25,
+            3.5,
+            5.05,
+            6.3
+          ]
+        },
+        "down": {
+          "texture": "#axlewood",
+          "uv": [
+            2.25,
+            3.5,
+            5.05,
+            6.3
+          ]
+        }
+      }
+    },
+    {
+      "name": "turntable",
+      "from": [
+        0.8,
+        0.7,
+        5
+      ],
+      "to": [
+        15.2,
+        1.42,
+        11
+      ],
+      "rotationOrigin": [
+        8,
+        0.7,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#brass",
+          "uv": [
+            0.25,
+            4.0,
+            14.65,
+            4.72
+          ]
+        },
+        "east": {
+          "texture": "#brass",
+          "uv": [
+            1.75,
+            4.0,
+            7.75,
+            4.72
+          ]
+        },
+        "south": {
+          "texture": "#brass",
+          "uv": [
+            0.25,
+            4.0,
+            14.65,
+            4.72
+          ]
+        },
+        "west": {
+          "texture": "#brass",
+          "uv": [
+            1.75,
+            4.0,
+            7.75,
+            4.72
+          ]
+        },
+        "up": {
+          "texture": "#brass",
+          "uv": [
+            0.25,
+            2.75,
+            14.65,
+            8.75
+          ]
+        },
+        "down": {
+          "texture": "#brass",
+          "uv": [
+            0.25,
+            2.75,
+            14.65,
+            8.75
+          ]
+        }
+      },
+      "children": [
+        {
+          "name": "turntable-sector-1",
+          "from": [
+            3.5,
+            0,
+            -4
+          ],
+          "to": [
+            10.9,
+            0.72,
+            -1.8
+          ],
+          "rotationOrigin": [
+            3.5,
+            0,
+            -4
+          ],
+          "faces": {
+            "north": {
+              "texture": "#brass",
+              "uv": [
+                1.5,
+                4.0,
+                8.9,
+                4.72
+              ]
+            },
+            "east": {
+              "texture": "#brass",
+              "uv": [
+                2.5,
+                4.0,
+                4.7,
+                4.72
+              ]
+            },
+            "south": {
+              "texture": "#brass",
+              "uv": [
+                1.5,
+                4.0,
+                8.9,
+                4.72
+              ]
+            },
+            "west": {
+              "texture": "#brass",
+              "uv": [
+                2.5,
+                4.0,
+                4.7,
+                4.72
+              ]
+            },
+            "up": {
+              "texture": "#brass",
+              "uv": [
+                1.5,
+                3.75,
+                8.9,
+                5.95
+              ]
+            },
+            "down": {
+              "texture": "#brass",
+              "uv": [
+                1.5,
+                3.75,
+                8.9,
+                5.95
+              ]
+            }
+          }
+        },
+        {
+          "name": "turntable-sector-2",
+          "from": [
+            1.2,
+            0,
+            -1.8
+          ],
+          "to": [
+            13.2,
+            0.72,
+            0
+          ],
+          "rotationOrigin": [
+            1.2,
+            0,
+            -1.8
+          ],
+          "faces": {
+            "north": {
+              "texture": "#brass",
+              "uv": [
+                0.75,
+                4.0,
+                12.75,
+                4.72
+              ]
+            },
+            "east": {
+              "texture": "#brass",
+              "uv": [
+                2.5,
+                4.0,
+                4.3,
+                4.72
+              ]
+            },
+            "south": {
+              "texture": "#brass",
+              "uv": [
+                0.75,
+                4.0,
+                12.75,
+                4.72
+              ]
+            },
+            "west": {
+              "texture": "#brass",
+              "uv": [
+                2.5,
+                4.0,
+                4.3,
+                4.72
+              ]
+            },
+            "up": {
+              "texture": "#brass",
+              "uv": [
+                0.75,
+                3.75,
+                12.75,
+                5.55
+              ]
+            },
+            "down": {
+              "texture": "#brass",
+              "uv": [
+                0.75,
+                3.75,
+                12.75,
+                5.55
+              ]
+            }
+          }
+        },
+        {
+          "name": "turntable-sector-3",
+          "from": [
+            1.2,
+            0,
+            6
+          ],
+          "to": [
+            13.2,
+            0.72,
+            7.8
+          ],
+          "rotationOrigin": [
+            1.2,
+            0,
+            6
+          ],
+          "faces": {
+            "north": {
+              "texture": "#brass",
+              "uv": [
+                0.75,
+                4.0,
+                12.75,
+                4.72
+              ]
+            },
+            "east": {
+              "texture": "#brass",
+              "uv": [
+                2.5,
+                4.0,
+                4.3,
+                4.72
+              ]
+            },
+            "south": {
+              "texture": "#brass",
+              "uv": [
+                0.75,
+                4.0,
+                12.75,
+                4.72
+              ]
+            },
+            "west": {
+              "texture": "#brass",
+              "uv": [
+                2.5,
+                4.0,
+                4.3,
+                4.72
+              ]
+            },
+            "up": {
+              "texture": "#brass",
+              "uv": [
+                0.75,
+                3.75,
+                12.75,
+                5.55
+              ]
+            },
+            "down": {
+              "texture": "#brass",
+              "uv": [
+                0.75,
+                3.75,
+                12.75,
+                5.55
+              ]
+            }
+          }
+        },
+        {
+          "name": "turntable-sector-4",
+          "from": [
+            3.5,
+            0,
+            7.8
+          ],
+          "to": [
+            10.9,
+            0.72,
+            10
+          ],
+          "rotationOrigin": [
+            3.5,
+            0,
+            7.8
+          ],
+          "faces": {
+            "north": {
+              "texture": "#brass",
+              "uv": [
+                1.5,
+                4.0,
+                8.9,
+                4.72
+              ]
+            },
+            "east": {
+              "texture": "#brass",
+              "uv": [
+                2.5,
+                4.0,
+                4.7,
+                4.72
+              ]
+            },
+            "south": {
+              "texture": "#brass",
+              "uv": [
+                1.5,
+                4.0,
+                8.9,
+                4.72
+              ]
+            },
+            "west": {
+              "texture": "#brass",
+              "uv": [
+                2.5,
+                4.0,
+                4.7,
+                4.72
+              ]
+            },
+            "up": {
+              "texture": "#brass",
+              "uv": [
+                1.5,
+                3.75,
+                8.9,
+                5.95
+              ]
+            },
+            "down": {
+              "texture": "#brass",
+              "uv": [
+                1.5,
+                3.75,
+                8.9,
+                5.95
+              ]
+            }
+          }
+        },
+        {
+          "name": "bronze-rim-front",
+          "from": [
+            3.65,
+            0.04,
+            -3.95
+          ],
+          "to": [
+            10.75,
+            0.62,
+            -3.72
+          ],
+          "rotationOrigin": [
+            3.65,
+            0.04,
+            -3.95
+          ],
+          "faces": {
+            "north": {
+              "texture": "#brassrim",
+              "uv": [
+                1.5,
+                4.0,
+                8.6,
+                4.58
+              ]
+            },
+            "east": {
+              "texture": "#brassrim",
+              "uv": [
+                3.0,
+                4.0,
+                3.23,
+                4.58
+              ]
+            },
+            "south": {
+              "texture": "#brassrim",
+              "uv": [
+                1.5,
+                4.0,
+                8.6,
+                4.58
+              ]
+            },
+            "west": {
+              "texture": "#brassrim",
+              "uv": [
+                3.0,
+                4.0,
+                3.23,
+                4.58
+              ]
+            },
+            "up": {
+              "texture": "#brassrim",
+              "uv": [
+                1.5,
+                4.25,
+                8.6,
+                4.48
+              ]
+            },
+            "down": {
+              "texture": "#brassrim",
+              "uv": [
+                1.5,
+                4.25,
+                8.6,
+                4.48
+              ]
+            }
+          }
+        },
+        {
+          "name": "bronze-rim-rear",
+          "from": [
+            3.65,
+            0.04,
+            9.72
+          ],
+          "to": [
+            10.75,
+            0.62,
+            9.95
+          ],
+          "rotationOrigin": [
+            3.65,
+            0.04,
+            9.72
+          ],
+          "faces": {
+            "north": {
+              "texture": "#brassrim",
+              "uv": [
+                1.5,
+                4.0,
+                8.6,
+                4.58
+              ]
+            },
+            "east": {
+              "texture": "#brassrim",
+              "uv": [
+                3.0,
+                4.0,
+                3.23,
+                4.58
+              ]
+            },
+            "south": {
+              "texture": "#brassrim",
+              "uv": [
+                1.5,
+                4.0,
+                8.6,
+                4.58
+              ]
+            },
+            "west": {
+              "texture": "#brassrim",
+              "uv": [
+                3.0,
+                4.0,
+                3.23,
+                4.58
+              ]
+            },
+            "up": {
+              "texture": "#brassrim",
+              "uv": [
+                1.5,
+                4.25,
+                8.6,
+                4.48
+              ]
+            },
+            "down": {
+              "texture": "#brassrim",
+              "uv": [
+                1.5,
+                4.25,
+                8.6,
+                4.48
+              ]
+            }
+          }
+        },
+        {
+          "name": "bronze-rim-left",
+          "from": [
+            0.02,
+            0.04,
+            0.05
+          ],
+          "to": [
+            0.3,
+            0.62,
+            5.95
+          ],
+          "rotationOrigin": [
+            0.02,
+            0.04,
+            0.05
+          ],
+          "faces": {
+            "north": {
+              "texture": "#brassrim",
+              "uv": [
+                3.0,
+                4.0,
+                3.28,
+                4.58
+              ]
+            },
+            "east": {
+              "texture": "#brassrim",
+              "uv": [
+                1.75,
+                4.0,
+                7.65,
+                4.58
+              ]
+            },
+            "south": {
+              "texture": "#brassrim",
+              "uv": [
+                3.0,
+                4.0,
+                3.28,
+                4.58
+              ]
+            },
+            "west": {
+              "texture": "#brassrim",
+              "uv": [
+                1.75,
+                4.0,
+                7.65,
+                4.58
+              ]
+            },
+            "up": {
+              "texture": "#brassrim",
+              "uv": [
+                3.0,
+                2.75,
+                3.28,
+                8.65
+              ]
+            },
+            "down": {
+              "texture": "#brassrim",
+              "uv": [
+                3.0,
+                2.75,
+                3.28,
+                8.65
+              ]
+            }
+          }
+        },
+        {
+          "name": "bronze-rim-right",
+          "from": [
+            14.1,
+            0.04,
+            0.05
+          ],
+          "to": [
+            14.38,
+            0.62,
+            5.95
+          ],
+          "rotationOrigin": [
+            14.1,
+            0.04,
+            0.05
+          ],
+          "faces": {
+            "north": {
+              "texture": "#brassrim",
+              "uv": [
+                3.0,
+                4.0,
+                3.28,
+                4.58
+              ]
+            },
+            "east": {
+              "texture": "#brassrim",
+              "uv": [
+                1.75,
+                4.0,
+                7.65,
+                4.58
+              ]
+            },
+            "south": {
+              "texture": "#brassrim",
+              "uv": [
+                3.0,
+                4.0,
+                3.28,
+                4.58
+              ]
+            },
+            "west": {
+              "texture": "#brassrim",
+              "uv": [
+                1.75,
+                4.0,
+                7.65,
+                4.58
+              ]
+            },
+            "up": {
+              "texture": "#brassrim",
+              "uv": [
+                3.0,
+                2.75,
+                3.28,
+                8.65
+              ]
+            },
+            "down": {
+              "texture": "#brassrim",
+              "uv": [
+                3.0,
+                2.75,
+                3.28,
+                8.65
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "index-pin-base",
+      "from": [
+        7.2,
+        0.0,
+        0.7
+      ],
+      "to": [
+        8.8,
+        0.45,
+        2
+      ],
+      "rotationOrigin": [
+        7.2,
+        0.0,
+        0.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#brassrim",
+          "uv": [
+            2.5,
+            4.25,
+            4.1,
+            4.7
+          ]
+        },
+        "east": {
+          "texture": "#brassrim",
+          "uv": [
+            2.75,
+            4.25,
+            4.05,
+            4.7
+          ]
+        },
+        "south": {
+          "texture": "#brassrim",
+          "uv": [
+            2.5,
+            4.25,
+            4.1,
+            4.7
+          ]
+        },
+        "west": {
+          "texture": "#brassrim",
+          "uv": [
+            2.75,
+            4.25,
+            4.05,
+            4.7
+          ]
+        },
+        "up": {
+          "texture": "#brassrim",
+          "uv": [
+            2.5,
+            4.0,
+            4.1,
+            5.3
+          ]
+        },
+        "down": {
+          "texture": "#brassrim",
+          "uv": [
+            2.5,
+            4.0,
+            4.1,
+            5.3
+          ]
+        }
+      }
+    },
+    {
+      "name": "index-pin-stem",
+      "from": [
+        7.65,
+        0.45,
+        1.1
+      ],
+      "to": [
+        8.35,
+        1.2,
+        1.8
+      ],
+      "rotationOrigin": [
+        7.65,
+        0.45,
+        1.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#brassrim",
+          "uv": [
+            2.75,
+            4.0,
+            3.45,
+            4.75
+          ]
+        },
+        "east": {
+          "texture": "#brassrim",
+          "uv": [
+            2.75,
+            4.0,
+            3.45,
+            4.75
+          ]
+        },
+        "south": {
+          "texture": "#brassrim",
+          "uv": [
+            2.75,
+            4.0,
+            3.45,
+            4.75
+          ]
+        },
+        "west": {
+          "texture": "#brassrim",
+          "uv": [
+            2.75,
+            4.0,
+            3.45,
+            4.75
+          ]
+        },
+        "up": {
+          "texture": "#brassrim",
+          "uv": [
+            2.75,
+            4.0,
+            3.45,
+            4.7
+          ]
+        },
+        "down": {
+          "texture": "#brassrim",
+          "uv": [
+            2.75,
+            4.0,
+            3.45,
+            4.7
+          ]
+        }
+      }
+    },
+    {
+      "name": "index-pin-grip",
+      "from": [
+        7.2,
+        1.2,
+        0.9
+      ],
+      "to": [
+        8.8,
+        1.65,
+        2
+      ],
+      "rotationOrigin": [
+        7.2,
+        1.2,
+        0.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#axlewood",
+          "uv": [
+            2.5,
+            4.25,
+            4.1,
+            4.7
+          ]
+        },
+        "east": {
+          "texture": "#axlewood",
+          "uv": [
+            2.75,
+            4.25,
+            3.85,
+            4.7
+          ]
+        },
+        "south": {
+          "texture": "#axlewood",
+          "uv": [
+            2.5,
+            4.25,
+            4.1,
+            4.7
+          ]
+        },
+        "west": {
+          "texture": "#axlewood",
+          "uv": [
+            2.75,
+            4.25,
+            3.85,
+            4.7
+          ]
+        },
+        "up": {
+          "texture": "#axlewood",
+          "uv": [
+            2.5,
+            4.0,
+            4.1,
+            5.1
+          ]
+        },
+        "down": {
+          "texture": "#axlewood",
+          "uv": [
+            2.5,
+            4.0,
+            4.1,
+            5.1
+          ]
+        }
+      }
+    }
+  ]
+}

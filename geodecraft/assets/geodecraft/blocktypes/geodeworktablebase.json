@@ -1,0 +1,68 @@
+{
+  "code": "geodeworktablebase",
+  "drawtype": "json",
+  "variantgroups": [
+    {
+      "code": "wood",
+      "states": [
+        "aged",
+        "veryaged"
+      ],
+      "loadFromProperties": "block/wood"
+    }
+  ],
+  "shape": {
+    "base": "geodecraft:block/geodeworktablebase"
+  },
+  "blockmaterial": "Wood",
+  "textures": {
+    "wood": {
+      "base": "game:block/wood/debarked/{wood}"
+    },
+    "plank": {
+      "baseByType": {
+        "*-aged": "game:block/wood/planks/aged/aged1",
+        "*-veryaged": "game:block/wood/planks/aged/veryaged1",
+        "*": "game:block/wood/planks/{wood}1"
+      }
+    },
+    "darkwood": {
+      "baseByType": {
+        "*-aged": "game:block/wood/planks/aged/aged4",
+        "*-veryaged": "game:block/wood/planks/aged/veryaged4",
+        "*": "game:block/wood/planks/{wood}4"
+      }
+    },
+    "bronze": {
+      "base": "game:block/metal/anvil/tinbronze"
+    }
+  },
+  "maxStackSize": 1,
+  "resistance": 2.5,
+  "replaceable": 600,
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "sounds": {
+    "place": "game:block/planks",
+    "hit": "game:block/planks",
+    "break": "game:block/planks",
+    "walk": "game:walk/wood"
+  },
+  "collisionSelectionBoxes": [
+    {
+      "x1": 0.025,
+      "y1": 0,
+      "z1": 0.025,
+      "x2": 0.975,
+      "y2": 0.76875,
+      "z2": 0.975
+    }
+  ],
+  "class": "GeodeCraftLegacyWorktableBase",
+  "placedPriorityInteract": true
+}

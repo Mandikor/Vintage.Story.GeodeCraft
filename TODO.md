@@ -5,12 +5,17 @@
 - [ ] Recheck rotation wrap-around and renderer transitions after removal, reinsertion and chunk reload.
 - [ ] Verify immediate retry after cancelling a pry and check reward collection for loss or duplication before release.
 - [ ] Regression-test damage persistence, both geode sizes, survival tool wear and multiplayer interactions.
-- [ ] Add the worktable's survival crafting recipe and balance the material-dependent splitting resistance.
+- [ ] Balance the material-dependent splitting resistance and survival material costs.
 - [ ] Implement the versioned configuration for original grid-processing recipes; preserve packing, trading and other unaffected recipes.
 - [ ] Extend the mineral processing and practical uses with optional compatible mods.
 - [ ] Validate multiplayer behavior, survival balance, translations and save compatibility before the first public release.
 
 ## Completed
+
+- [x] Three-stage survival worktable construction: wood-specific base, brass turntable with wooden axle, and leather-padded brass clamps; assembly in the world, four-way placement and wood/orientation preservation confirmed in-game.
+- [x] Recover the complete worktable when broken; return separate components from the intermediate stage.
+- [x] Align opening halves and loose finds to the clear front/rear axis; release small-geode jaws smoothly during prying and restore clamping on cancellation.
+- [x] Document the survival recipes and the model-editing constraints.
 
 - [x] Persistent upper/lower damage from careless held strikes, branching cracks, audible feedback, reduced intact-half yield and extra loose finds.
 - [x] Opening one- and two-sided damaged geodes, separating loose finds from surviving halves, and eliminating item-atlas rendering stutter, confirmed in-game.
