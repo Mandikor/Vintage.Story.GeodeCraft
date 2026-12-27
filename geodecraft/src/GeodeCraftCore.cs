@@ -36,6 +36,14 @@ namespace geodecraft.src
                 return;
             }
 
+            // Recipes and collectible definitions are registered by the server
+            // and synchronized by the game. Do not read a client-local switch.
+            if (api.Side != EnumAppSide.Server) return;
+            if (!GeodeCraftConfig.Load(api))
+                OriginalGeodeProcessing.Apply(api);
+            else
+                api.Logger.Notification("[Geode Craft] Original geode processing is enabled by configuration.");
+
             // The fork already uses the new trade-list locations.
             if (api.Side != EnumAppSide.Server || !original ||
                 api.ModLoader.GetMod(OriginalId)?.Info?.Version != "1.2.1")
@@ -44,6 +52,7 @@ namespace geodecraft.src
             }
 
             RepairOriginalTraderPatches(api);
+            OriginalGeodeWorldgen.Apply(api);
         }
 
         private static void RepairOriginalTraderPatches(ICoreAPI api)

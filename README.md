@@ -40,15 +40,31 @@ The models are under geodecraft/assets/geodecraft/shapes/:
 
 Keep common geometry and texture keys consistent across the relevant model files. The code depends on the named turntable, jaw-left and jaw-right elements; the guide rails and jaws must remain children of the turntable, and each leather pad must remain a child of its jaw. The platter pivot is (8, 13, 8), the geode support height is 14.05 model units, small jaws move inward by 4 units and large jaws lift by 2.5 units. Changes to these functional dimensions require corresponding code and collision-box adjustments. Cosmetic changes are safe when these constraints are preserved.
 
+## Configuration
+
+On the first server or single-player world start, Geode Craft creates `ModConfig/GeodeCraft.json` in the active Vintage Story data directory:
+
+```json
+{
+  "ConfigVersion": 1,
+  "EnableOriginalProcessing": false
+}
+```
+
+- `false` (default): disables the original small-geode scoring and opening grid recipes, the large-geode crystal extraction grid recipes, and direct splitting of large geodes with a chisel in the world. Large geodes can still be collected intact using a pickaxe, shovel, or hammer and chisel. Use the Geode Craft worktable to open them.
+- `true`: restores the original processing routes alongside the Geode Craft worktable.
+
+Packing, trading, and unrelated crafting recipes remain available in either mode. Previously cracked small geodes can be inserted into the worktable and continued from half of their required strike progress. The server owns the configuration; restart the game or dedicated server after changing it. The schema is versioned independently of the mod version.
+
 ## Compatibility
 
-Geode Craft currently targets Vintage Story **1.22.8**. It is an add-on for either the original [Geodes and Gemstones](https://mods.vintagestory.at/geodesandgemstones) mod or its community fork. Install one of these base mods, not both. The add-on includes compatibility fixes for the original version without modifying its files.
+Geode Craft currently targets Vintage Story **1.22.8**. It is an add-on for either the original [Geodes and Gemstones](https://mods.vintagestory.at/geodesandgemstones) mod or its community fork. Install one of these base mods, not both. The add-on includes compatibility fixes for the original 1.2.1 release, including trader patches and all 60 world-generation rules (20 for large geodes). Spawn rates are unchanged; the community fork already uses the modern world-generation layout. Geodes generate in newly explored chunks, not retroactively in existing terrain. Neither base mod archive is modified.
 
 ## Roadmap
 
 The newly implemented splitting process opens fully scored geodes to reveal halves, crystal specimens and fragments. Further plans include cleaning, grinding and polishing, an upgradeable workstation, and optional integration with other mineral-related mods.
 
-**Development status:** Geode Craft 0.1.0 is a work in progress. The current worktable, strike mechanics, visual effects and sound effects have been tested in-game. The author has tested geode opening and the corrected mineral textures in-game. Isolated server tests also verified the randomized output and persistence after reload with both supported base mods. The author also confirmed the three survival assembly stages, placement orientation, completed-table recovery, constrained opening direction and smooth small-jaw release in-game.
+**Development status:** Geode Craft 0.1.0 is a work in progress. The current worktable, strike mechanics, visual effects and sound effects have been tested in-game. The author has tested geode opening and the corrected mineral textures in-game. Isolated server tests also verified the randomized output and persistence after reload with both supported base mods. The author also confirmed the three survival assembly stages, placement orientation, completed-table recovery, constrained opening direction and smooth small-jaw release in-game. Both settings of the original-processing switch and restored geode generation with the original base mod have also been confirmed in-game.
 
 See [TODO.md](TODO.md) and [CHANGELOG.md](CHANGELOG.md) for the development progress.
 

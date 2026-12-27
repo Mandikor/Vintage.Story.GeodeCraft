@@ -224,7 +224,8 @@ namespace geodecraft.src
             var code = stack?.Block?.Code;
             if (code == null || code.Domain != "geodesandgemstones") return 0;
             if (code.Path.StartsWith("smallgeode-", StringComparison.Ordinal) &&
-                code.Path.EndsWith("-closed", StringComparison.Ordinal)) return 1;
+                (code.Path.EndsWith("-closed", StringComparison.Ordinal) ||
+                 code.Path.EndsWith("-cracked", StringComparison.Ordinal))) return 1;
             return code.Path.StartsWith("giantgeodeclosed-", StringComparison.Ordinal) ? 2 : 0;
         }
 
@@ -392,6 +393,19 @@ namespace geodecraft.src
 
             var taken = slot.TakeOut(1);
             if (taken == null) return false;
+            if (taken.Block?.Code is AssetLocation code && code.Domain == "geodesandgemstones" &&
+                code.Path.StartsWith("smallgeode-", StringComparison.Ordinal) &&
+                code.Path.EndsWith("-cracked", StringComparison.Ordinal))
+            {
+                // A specimen scored before installing this add-on is still
+                // usable after its original grid-opening recipe is disabled.
+                var progress = GetProgress(taken);
+                taken.Attributes.SetInt(GeodeWorkProgress.StrikeAttribute, Math.Max(progress.Strikes, progress.Total / 2));
+                if (!taken.Attributes.HasAttribute(GeodeCrackGeometry.StartAngleAttribute))
+                    taken.Attributes.SetFloat(GeodeCrackGeometry.StartAngleAttribute, GeodeCrackGeometry.DefaultStart);
+                GeodeYield.Ensure(taken, 1, Api.World.Rand);
+                taken = BlockWorkedGeode.AsWorked(Api.World, taken);
+            }
             geode = taken;
             ResetStrikeHold();
             nextStrikeAllowed = 0;

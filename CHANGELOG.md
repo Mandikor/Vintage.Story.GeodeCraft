@@ -4,6 +4,10 @@
 
 ### Added
 
+- Versioned server-side configuration in ModConfig/GeodeCraft.json (ConfigVersion: 1), with EnableOriginalProcessing disabled by default. Both modes tested in-game.
+- Original processing can be re-enabled with one switch, restoring the 38 grid recipes and direct large-geode chisel splitting. When disabled, collection returns the closed large geode; packing, trading and unrelated recipes are preserved.
+- Previously cracked small geodes can be processed on the worktable starting at half their required strikes.
+
 - Geode worktable prototype with adjustable jaws and a horizontal turntable for small and large geodes.
 - Modular survival construction: 14 wooden base variants, brass turntable with a wooden axle, and leather-padded brass clamp assembly. Craft the components in the grid and install the turntable and clamps in the world.
 - Native four-way placement, preserving the wood and orientation through both assembly stages; retain the original prototype and earlier base codes for existing saves.
@@ -28,6 +32,8 @@
 
 ### Fixed
 
+- Restore all 60 original Geodes and Gemstones 1.2.1 generation rules in the worldgen/blockpatches/ asset layout required by Vintage Story 1.22.8. The original and fork definitions match exactly; no spawn-rate changes or duplicated fork rules.
+
 - Improved third-person strike animation with a more natural arm position and aligned hammer-to-chisel contact.
 - Eliminated the visible flicker at the start of turntable rotation by keeping the mounted geode, jaws and cracks in a continuous renderer.
 - Small-geode interior and mineral-finding UV coordinates now sample the colored center of the original textures instead of the black corners.
@@ -39,10 +45,12 @@
 
 - Vintage Story target: 1.22.8.
 - Support for Geodes and Gemstones and its community fork, with the required compatibility patches for the original mod.
-- The original geode assets and their recipes are unchanged.
+- The original mod archives remain unmodified. At runtime, original processing recipes and large-geode chisel loot are disabled by default and can be restored using the versioned server configuration.
 
 ### Development status
 
 This is a tested work-in-progress, not a public release. Final splitting and randomized output are implemented. The author successfully tested opening geodes in-game and confirmed the corrected small-geode mineral textures. The author confirmed the smooth, resistance-dependent per-strike rotation in-game. The author also confirmed the revised third-person strike animation, flicker-free rotation, cancellation without rewards or chisel wear, and excess rewards dropping to the ground when the inventory is full. The author also confirmed the one- and two-sided damage outcomes, the separated arrangement of surviving halves and loose finds, and the absence of the rendering stutter. Automated checks covered 2,400 crack geometry cases and 100 persistent damage/yield trials. The author successfully tested modular survival crafting and assembly, facing-aware placement, completed-table recovery, opening direction and smooth release of the small-geode clamps. Automated checks also covered 1,800 opening direction cases and 14 jaw travel states for the old and new worktable models.
 
 The current strike, crack, worked-geode state, impact particles and both fracture sounds have been tested in-game. Isolated server tests verified variant conversion, the persistence of progress, 480 geode/filling combinations per supported baseline mod and exact reward persistence after restart.
+
+The configuration was checked against both base mod archives: 38 processing definitions disabled, 18 unrelated recipes preserved, and all six direct chisel drop groups replaced with an intact geode. The author verified the disabled and enabled modes in-game. An isolated new 1.22.8 server world with the original mod produced 42 small and three large naturally generated geodes across 49 spawn chunk columns; the author independently confirmed restored generation in-game.

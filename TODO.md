@@ -5,12 +5,15 @@
 - [ ] Recheck rotation wrap-around and renderer transitions after removal, reinsertion and chunk reload.
 - [ ] Verify immediate retry after cancelling a pry and check reward collection for loss or duplication before release.
 - [ ] Regression-test damage persistence, both geode sizes, survival tool wear and multiplayer interactions.
-- [ ] Balance the material-dependent splitting resistance and survival material costs.
-- [ ] Implement the versioned configuration for original grid-processing recipes; preserve packing, trading and other unaffected recipes.
-- [ ] Extend the mineral processing and practical uses with optional compatible mods.
+- [ ] Balance the material-dependent splitting resistance, survival material costs, and yields.
+- [ ] Design and implement cleaning, grinding and polishing as in-world workstation upgrades; extend mineral uses and optional mod integrations.
 - [ ] Validate multiplayer behavior, survival balance, translations and save compatibility before the first public release.
 
 ## Completed
+
+- [x] Versioned server-owned configuration: disable or re-enable 38 original processing grid recipes and direct large-geode chisel splitting together; preserve other recipes and intact pickup. Both settings confirmed in-game.
+- [x] Accept previously cracked small geodes at the worktable with half-completed strike progress.
+- [x] Restore all 60 original world-generation rules in the modern asset layout while keeping spawn rates unchanged; matches the fork and confirmed natural small and large geode generation in a new world.
 
 - [x] Three-stage survival worktable construction: wood-specific base, brass turntable with wooden axle, and leather-padded brass clamps; assembly in the world, four-way placement and wood/orientation preservation confirmed in-game.
 - [x] Recover the complete worktable when broken; return separate components from the intermediate stage.

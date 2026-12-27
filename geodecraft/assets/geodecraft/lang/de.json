@@ -214,5 +214,8 @@
   "block-geodeworktableassembled-veryaged-west": "Geoden-Arbeitstisch (Sehr altes Holz)",
   "item-geodeworktableclamps": "Messing-Spannvorrichtung",
   "itemdesc-geodeworktableclamps": "Messingbacken mit Lederpolstern und Führungsschienen. Mit Rechtsklick auf dem montierten Drehteller befestigen.",
-  "blockdesc-geodeworktableassembled-*": "Vollständig montierter Arbeitstisch zur Bearbeitung kleiner und großer Geoden."
+  "blockdesc-geodeworktableassembled-*": "Vollständig montierter Arbeitstisch zur Bearbeitung kleiner und großer Geoden.",
+  "handbook-original-closed-disabled": "Nimm die geschlossene Geode auf und bearbeite sie am Geoden-Arbeitstisch. Das direkte Spalten mit dem Meißel ist deaktiviert.",
+  "handbook-original-small-disabled": "Geschlossene und bereits angerissene Geoden lassen sich am Geoden-Arbeitstisch bearbeiten. Das Öffnen im Herstellungsraster ist deaktiviert. Verpackung und Dekoration bleiben verfügbar.",
+  "handbook-original-open-disabled": "Geöffnete Geoden können weiterhin als Dekoration, für Einrichtungsgegenstände oder als Behälter verwendet werden. Die ursprüngliche Kristallgewinnung im Herstellungsraster ist deaktiviert."
 }

@@ -215,5 +215,8 @@
   "block-geodeworktableassembled-veryaged-west": "Geode Worktable (Very aged wood)",
   "item-geodeworktableclamps": "Brass Clamp Assembly",
   "itemdesc-geodeworktableclamps": "Leather-padded brass jaws and guide rails. Right-click a worktable with an installed turntable to fit the clamps.",
-  "blockdesc-geodeworktableassembled-*": "Fully assembled worktable for processing small and large geodes."
+  "blockdesc-geodeworktableassembled-*": "Fully assembled worktable for processing small and large geodes.",
+  "handbook-original-closed-disabled": "Collect the closed geode and process it at a Geode Worktable. Direct splitting with a chisel is disabled.",
+  "handbook-original-small-disabled": "Process closed and previously cracked geodes at a Geode Worktable. Opening in the crafting grid is disabled; wrapping and decoration remain available.",
+  "handbook-original-open-disabled": "Opened geodes remain usable for decoration, furniture and as containers. Original crystal extraction in the crafting grid is disabled."
 }
