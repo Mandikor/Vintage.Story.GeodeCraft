@@ -13,7 +13,7 @@ namespace geodecraft.src
     public sealed class BlockWorkedGeode : Block
     {
         private ICoreAPI? loadedApi;
-        private readonly Dictionary<(int hits, float angle), MultiTextureMeshRef> meshes = new();
+        private readonly Dictionary<(int hits, float angle, GeodeDamage damage), MultiTextureMeshRef> meshes = new();
 
         public int Size => Code.Path.StartsWith("workedgeode-small-", StringComparison.Ordinal) ? 1 : 2;
 
@@ -61,6 +61,10 @@ namespace geodecraft.src
         public static float CrackMidpoint(ItemStack stack)
         {
             var progress = ReadProgress(stack);
+            var damage = GeodeDamage.Read(stack);
+            int latest = Math.Max(damage.UpperStrike, damage.LowerStrike);
+            if (latest > 0 && progress.Total > 0)
+                return ReadAnchor(stack) + 360f * (Math.Min(latest, progress.Strikes) - 0.1f) / progress.Total;
             return ReadAnchor(stack) + (progress.Total == 0 ? 0 : 180f * progress.Strikes / progress.Total);
         }
 
@@ -71,7 +75,7 @@ namespace geodecraft.src
             if (mesh == null) tess.TesselateBlock(block, out mesh);
             if (mesh == null) return null;
             var p = ReadProgress(stack);
-            var crack = GeodeCrackGeometry.Build(block.Size, p.Strikes, p.Total, ReadAnchor(stack));
+            var crack = GeodeCrackGeometry.Build(block.Size, p.Strikes, p.Total, ReadAnchor(stack), GeodeDamage.Read(stack));
             if (crack != null)
             {
                 tess.TesselateShape(block, crack, out var crackMesh);
@@ -86,7 +90,7 @@ namespace geodecraft.src
             base.OnBeforeRender(capi, itemstack, target, ref renderinfo);
             var p = ReadProgress(itemstack);
             if (p.Strikes == 0) return;
-            var key = (p.Strikes, ReadAnchor(itemstack));
+            var key = (p.Strikes, ReadAnchor(itemstack), GeodeDamage.Read(itemstack));
             if (!meshes.TryGetValue(key, out var model) || model.Disposed)
             {
                 // Rotate the whole specimen for an informative icon/hand view.
@@ -119,6 +123,13 @@ namespace geodecraft.src
             var p = ReadProgress(stack);
             dsc.AppendLine(Lang.Get("geodecraft:workedgeode-progress", p.Strikes, p.Total));
             if (p.Complete) dsc.AppendLine(Lang.Get("geodecraft:worktable-complete"));
+            AppendDamage(dsc, stack);
+        }
+
+        internal static void AppendDamage(StringBuilder dsc, ItemStack stack)
+        {
+            int damage = GeodeDamage.Read(stack).Count;
+            if (damage > 0) dsc.AppendLine(Lang.Get("geodecraft:geode-damage-" + damage));
         }
 
         public override bool DoPlaceBlock(IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel, ItemStack byItemStack)

@@ -10,6 +10,7 @@ Geode Craft expands the experience of discovering and processing geodes. Its goa
 - Controlled strikes with a hammer in the right hand and a chisel in the left hand, supported by first- and third-person animations.
 - Material-dependent splitting resistance: harder host rocks require more strikes, with smaller smooth turntable increments after each strike.
 - Visible cracks that grow around the shell as the geode is worked.
+- Careless repeated strikes can damage one or both halves: hold the interaction button to risk an additional fracture, or use individual clicks for controlled work. Damaged halves yield more loose mineral finds instead of intact specimens.
 - Stone chips and dust matching the host rock, accompanied by distinct fracture sounds for solid and hollow interiors.
 - Persistent processing progress, including the hidden interior type. Partially worked geodes retain their cracks when carried, placed, or returned to the worktable.
 - Normal tool durability consumption during survival gameplay.

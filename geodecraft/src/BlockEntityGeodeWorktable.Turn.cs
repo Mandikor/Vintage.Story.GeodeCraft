@@ -52,11 +52,12 @@ namespace geodecraft.src
                     return;
                 }
 
-                if (before.Strikes == after.Strikes) return;
+                if (before.Strikes == after.Strikes && GeodeDamage.Read(previous) == GeodeDamage.Read(stack)) return;
                 try
                 {
                     current.UpdateCrack(CreateCrackMesh(capi, stack!, after));
-                    current.SetAngle(after.Angle, after.Strikes == before.Strikes + 1);
+                    if (before.Strikes != after.Strikes)
+                        current.SetAngle(after.Angle, after.Strikes == before.Strikes + 1);
                     return;
                 }
                 catch (Exception ex)
@@ -126,7 +127,7 @@ namespace geodecraft.src
         private MeshData? CreateCrackMesh(ICoreClientAPI capi, ItemStack stack, GeodeWorkProgress progress)
         {
             float anchor = stack.Attributes.GetFloat(GeodeCrackGeometry.StartAngleAttribute, GeodeCrackGeometry.DefaultStart);
-            var trace = GeodeCrackGeometry.Build(GetGeodeSize(stack), progress.Strikes, progress.Total, anchor);
+            var trace = GeodeCrackGeometry.Build(GetGeodeSize(stack), progress.Strikes, progress.Total, anchor, GeodeDamage.Read(stack));
             if (trace == null) return null;
             capi.Tesselator.TesselateShape(Block, trace, out var mesh);
             mesh?.Translate(0, GeodeBaseY, 0);

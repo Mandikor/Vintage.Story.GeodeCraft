@@ -17,6 +17,9 @@
 - Visible opening halves, persistent natural yield and collectible geode halves, mineral fragments, raw crystals and crystal specimens.
 - Dedicated final splitting sounds for solid and hollow geodes, with longer brittle fracture and falling-chip tails.
 - Stored rewards remain unchanged through world reload; the closed original cannot be recovered or opened twice.
+- Careless follow-up strikes when holding the interaction button create persistent branching fractures in one or both halves, with distinct audible feedback. Controlled single strikes remain unchanged.
+- Damaged geodes yield fewer intact halves and additional loose mineral finds; doubly damaged geodes collapse into fragments without opening an intact lid.
+- Visible loose fragments and crystals on the worktable, separated from any surviving half.
 - German and English worktable and geode interface text.
 
 ### Fixed
@@ -24,6 +27,7 @@
 - Improved third-person strike animation with a more natural arm position and aligned hammer-to-chisel contact.
 - Eliminated the visible flicker at the start of turntable rotation by keeping the mounted geode, jaws and cracks in a continuous renderer.
 - Small-geode interior and mineral-finding UV coordinates now sample the colored center of the original textures instead of the black corners.
+- Loose finds on the worktable use the block texture atlas instead of the item atlas, preventing repeated terrain rendering errors and stuttering.
 
 ### Compatibility
 
@@ -33,6 +37,6 @@
 
 ### Development status
 
-This is a tested work-in-progress, not a public release. Final splitting and randomized output are implemented. The author successfully tested opening geodes in-game and confirmed the corrected small-geode mineral textures. The author confirmed the smooth, resistance-dependent per-strike rotation in-game. The author also confirmed the revised third-person strike animation, flicker-free rotation, cancellation without rewards or chisel wear, and excess rewards dropping to the ground when the inventory is full. The survival worktable recipe is still planned.
+This is a tested work-in-progress, not a public release. Final splitting and randomized output are implemented. The author successfully tested opening geodes in-game and confirmed the corrected small-geode mineral textures. The author confirmed the smooth, resistance-dependent per-strike rotation in-game. The author also confirmed the revised third-person strike animation, flicker-free rotation, cancellation without rewards or chisel wear, and excess rewards dropping to the ground when the inventory is full. The author also confirmed the one- and two-sided damage outcomes, the separated arrangement of surviving halves and loose finds, and the absence of the rendering stutter. Automated checks covered 2,400 crack geometry cases and 100 persistent damage/yield trials. The survival worktable recipe is still planned.
 
 The current strike, crack, worked-geode state, impact particles and both fracture sounds have been tested in-game. Isolated server tests verified variant conversion, the persistence of progress, 480 geode/filling combinations per supported baseline mod and exact reward persistence after restart.

@@ -1,4 +1,6 @@
 {
+  "geode-damage-1": "Zusatzriss: Eine Hälfte beschädigt.",
+  "geode-damage-2": "Zusatzrisse: Beide Hälften beschädigt.",
   "blockdesc-geodeworktable": "Geschlossene Geode einsetzen. Mit Hammer rechts und Meißel links rundum anschlagen. Danach mit Meißel rechts und leerer linker Hand die rechte Maustaste zum Aufhebeln gedrückt halten. Mit leerer Hand entnehmen.",
   "block-geodeworktable": "Geoden-Arbeitstisch (Prototyp)",
   "worktable-empty": "Leer: Mit kleiner oder großer geschlossener Geode rechtsklicken.",

@@ -1,4 +1,6 @@
 {
+  "geode-damage-1": "Careless fracture: one half damaged.",
+  "geode-damage-2": "Careless fractures: both halves damaged.",
   "hello": "hello world!",
   "block-geodeworktable": "Geode Worktable (Prototype)",
   "blockdesc-geodeworktable": "Insert a closed geode. Score it with hammer (right) and chisel (left). Once fully scored, hold right-click with the chisel in your right hand and your left hand empty to pry it open. Collect with an empty hand.",

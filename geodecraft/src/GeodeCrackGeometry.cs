@@ -141,10 +141,42 @@ namespace geodecraft.src
             return result;
         }
 
-        public static Shape? Build(int size, int strikes, int total, float startDegrees)
+        // Start on the existing seam, then follow a real side face.
+        private static void AddBranch(List<Segment> all, int size, int at, int total, float startDegrees, bool upper)
+        {
+            if (at <= 0) return;
+            var trace = Trace(size, at, total, startDegrees);
+            if (trace.Count == 0) return;
+            double start = Norm(startDegrees * Math.PI / 180);
+            Segment chosen = trace[0];
+            double latest = -1;
+            foreach (var s in trace)
+            {
+                double relative = Norm(Angle(Lerp(s.From, s.To, 0.5)) - start);
+                if (relative > latest) { chosen = s; latest = relative; }
+            }
+            Point p = Lerp(chosen.From, chosen.To, 0.5);
+            double y = (chosen.FromY + chosen.ToY) * 0.5;
+            double end = size == 1 ? (upper ? 2.92 : 1.08) : (upper ? 9.8 : 2.2);
+            double[] offsets = { 0.80, 0.22, 0.73, 0.36 };
+            Point prev = p;
+            double prevY = y;
+            for (int i = 0; i < offsets.Length; i++)
+            {
+                Point next = Lerp(chosen.From, chosen.To, offsets[i]);
+                double nextY = y + (end - y) * (i + 1) / offsets.Length;
+                all.Add(new Segment(prev, next, prevY, nextY, chosen.Face));
+                prev = next;
+                prevY = nextY;
+            }
+        }
+
+        public static Shape? Build(int size, int strikes, int total, float startDegrees, GeodeDamage damage = default)
         {
             var segments = Trace(size, strikes, total, startDegrees);
             if (segments.Count == 0) return null;
+            AddBranch(segments, size, Math.Min(strikes, damage.UpperStrike), total, startDegrees, true);
+            AddBranch(segments, size, Math.Min(strikes, damage.LowerStrike), total, startDegrees, false);
             var elements = new List<ShapeElement>(segments.Count * 2);
             foreach (var s in segments)
             {

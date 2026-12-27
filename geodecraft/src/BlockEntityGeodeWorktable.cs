@@ -20,6 +20,46 @@ namespace geodecraft.src
         private Shape?[][] smallShapes = Array.Empty<Shape?[]>();
         private Shape?[][] largeShapes = Array.Empty<Shape?[]>();
         private long nextStrikeAllowed;
+        public const int HeldStrikeDelayMs = GeodeWorkProgress.StrikeDurationMs + 150;
+        private string? strikeHoldOwner;
+        private long strikeHoldStarted, strikeHoldSequence;
+        private bool heldStrikeReserved, holdContactCompleted;
+
+        public bool BeginStrikeHold(IPlayer player)
+        {
+            EndStrikeHold(player);
+            if (geode == null || opened || Prying || !HasStrikeTools(player)) return false;
+            if (Api?.Side == EnumAppSide.Server && Api.World.ElapsedMilliseconds < nextStrikeAllowed) return false;
+            strikeHoldOwner = player.PlayerUID;
+            strikeHoldStarted = Api!.World.ElapsedMilliseconds;
+            heldStrikeReserved = false;
+            holdContactCompleted = Progress.Complete || Api.Side == EnumAppSide.Client;
+            ++strikeHoldSequence;
+            return Progress.Complete || Api.Side == EnumAppSide.Client || TryBeginStrike(player);
+        }
+
+        public bool TryBeginHeldStrike(IPlayer player, float secondsUsed)
+        {
+            if (strikeHoldOwner != player.PlayerUID || heldStrikeReserved || !holdContactCompleted ||
+                secondsUsed < HeldStrikeDelayMs / 1000f ||
+                Api!.World.ElapsedMilliseconds - strikeHoldStarted < HeldStrikeDelayMs ||
+                geode == null || opened || Prying || GeodeDamage.Read(geode).Count >= 2 ||
+                !HasStrikeTools(player)) return false;
+            if (Api.Side == EnumAppSide.Server && !TryBeginStrike(player, damage: true)) return false;
+            heldStrikeReserved = true;
+            return true;
+        }
+
+        public void EndStrikeHold(IPlayer player)
+        {
+            if (strikeHoldOwner == player.PlayerUID) ResetStrikeHold();
+        }
+
+        private void ResetStrikeHold()
+        {
+            strikeHoldOwner = null;
+            ++strikeHoldSequence;
+        }
         private float pendingCrackStart = GeodeCrackGeometry.DefaultStart;
         private double pendingImpactAngle = -Math.PI / 2;
 
@@ -43,9 +83,10 @@ namespace geodecraft.src
 
         // A click reserves one stroke. Only the server commits it, at the
         // contact frame of the already approved 35-frame animation.
-        public bool TryBeginStrike(IPlayer player)
+        private bool TryBeginStrike(IPlayer player, bool damage = false)
         {
-            if (Api?.Side != EnumAppSide.Server || geode == null || opened || Prying || Progress.Complete ||
+            if (Api?.Side != EnumAppSide.Server || geode == null || opened || Prying ||
+                (damage ? Progress.Strikes == 0 || GeodeDamage.Read(geode).Count >= 2 : Progress.Complete) ||
                 GeodeSize == 0 || !HasStrikeTools(player) ||
                 Api.World.ElapsedMilliseconds < nextStrikeAllowed) return false;
 
@@ -54,6 +95,7 @@ namespace geodecraft.src
             var hammer = player.InventoryManager.ActiveHotbarSlot.Itemstack;
             var chisel = player.Entity.LeftHandItemSlot.Itemstack;
             string uid = player.PlayerUID;
+            long sequence = strikeHoldSequence;
             nextStrikeAllowed = world.ElapsedMilliseconds + GeodeWorkProgress.StrikeDurationMs;
             world.RegisterCallback(_ =>
             {
@@ -72,7 +114,9 @@ namespace geodecraft.src
                 pendingImpactAngle = dx * dx + dz * dz > 0.0001 ? Math.Atan2(dz, dx) : -Math.PI / 2;
                 pendingCrackStart = Progress.Strikes == 0
                     ? GeodeCrackGeometry.AnchorForDirection(dx, dz) : GeodeCrackGeometry.DefaultStart;
-                if (CommitStrike() && live.WorldData.CurrentGameMode == EnumGameMode.Survival)
+                if (!CommitStrike(damage)) return;
+                if (!damage && strikeHoldOwner == uid && strikeHoldSequence == sequence) holdContactCompleted = true;
+                if (live.WorldData.CurrentGameMode == EnumGameMode.Survival)
                 {
                     // The native API consumes one point and handles breaking
                     // and inventory synchronization at zero durability.
@@ -92,11 +136,11 @@ namespace geodecraft.src
                 tool.DamageItem(world, player.Entity, slot, 1);
         }
 
-        private bool CommitStrike()
+        private bool CommitStrike(bool damage)
         {
             if (Api?.Side != EnumAppSide.Server || geode == null) return false;
             var progress = Progress;
-            if (progress.Total == 0 || progress.Complete) return false;
+            if (progress.Total == 0 || (damage ? progress.Strikes == 0 || GeodeDamage.Read(geode).Count >= 2 : progress.Complete)) return false;
 
             // Store progress on the original item so removing, breaking the
             // table, saving or moving the geode cannot reset prior work.
@@ -104,7 +148,9 @@ namespace geodecraft.src
             int size = GetGeodeSize(updated);
             var filling = GeodeInterior.Ensure(updated, size, Api.World.Rand);
             GeodeYield.Ensure(updated, size, Api.World.Rand);
-            updated.Attributes.SetInt(GeodeWorkProgress.StrikeAttribute, progress.Advance().Strikes);
+            if (damage)
+                GeodeDamage.Add(updated, progress.Strikes, Api.World.Rand);
+            else updated.Attributes.SetInt(GeodeWorkProgress.StrikeAttribute, progress.Advance().Strikes);
             if (!updated.Attributes.HasAttribute(GeodeCrackGeometry.StartAngleAttribute))
                 updated.Attributes.SetFloat(GeodeCrackGeometry.StartAngleAttribute, pendingCrackStart);
             geode = updated;
@@ -113,7 +159,7 @@ namespace geodecraft.src
                 Pos, GeodeBaseY - 0.5, null, true, 12, 0.65f);
             // Separate fracture layer with a slightly delayed transient in
             // the audio asset; do not replace the ordinary hammer impact.
-            var crackSound = filling == GeodeFilling.Hollow
+            var crackSound = damage ? "game:sounds/block/ceramicbreak.ogg" : filling == GeodeFilling.Hollow
                 ? "geodecraft:sounds/block/geode-crack-hollow.ogg"
                 : "geodecraft:sounds/block/geode-crack-solid.ogg";
             Api.World.PlaySoundAt(new AssetLocation(crackSound), Pos,
@@ -189,6 +235,7 @@ namespace geodecraft.src
             smallShapes = GetResistanceShapes(capi, false, 4);
             largeShapes = GetResistanceShapes(capi, true, 6);
             stationaryTableShape = SelectTablePart(capi, smallShapes[0][0], false);
+            PrepareLooseFindShapes(capi);
             if (geode != null && !opened) UpdateTurn(capi, null, default, initialLoad: true);
         }
 
@@ -339,6 +386,7 @@ namespace geodecraft.src
             var taken = slot.TakeOut(1);
             if (taken == null) return false;
             geode = taken;
+            ResetStrikeHold();
             nextStrikeAllowed = 0;
             slot.MarkDirty();
             MarkDirty(true);
@@ -352,6 +400,7 @@ namespace geodecraft.src
 
             slot.Itemstack = BlockWorkedGeode.AsWorked(Api.World, geode);
             geode = null;
+            ResetStrikeHold();
             slot.MarkDirty();
             MarkDirty(true);
             return true;
@@ -452,6 +501,7 @@ namespace geodecraft.src
                     dsc.AppendLine(Lang.Get("geodecraft:worktable-complete"));
                 else if (p.Total > 0)
                     dsc.AppendLine(Lang.Get("geodecraft:worktable-progress", p.Strikes, p.Total));
+                BlockWorkedGeode.AppendDamage(dsc, geode);
             }
         }
 
@@ -507,7 +557,7 @@ namespace geodecraft.src
                 if (progress.Strikes > 0)
                 {
                     float start = stack.Attributes.GetFloat(GeodeCrackGeometry.StartAngleAttribute, GeodeCrackGeometry.DefaultStart);
-                    var crackShape = GeodeCrackGeometry.Build(size, progress.Strikes, progress.Total, start);
+                    var crackShape = GeodeCrackGeometry.Build(size, progress.Strikes, progress.Total, start, GeodeDamage.Read(stack));
                     if (crackShape != null)
                     {
                         tess.TesselateShape(Block, crackShape, out var crackMesh);

@@ -42,24 +42,8 @@ namespace geodecraft.src
             // the animation contact frame. The persisted progress drives the visible crack; split loot follows later.
             if (!table.Opened && table.GeodeSize > 0 && BlockEntityGeodeWorktable.HasStrikeTools(byPlayer))
             {
-                if (table.Progress.Complete ||
-                    (world.Side == EnumAppSide.Server && !table.TryBeginStrike(byPlayer))) return true;
-                const string animation = "geodecraft-strike";
-                var manager = byPlayer.Entity.AnimManager;
-                if (!manager.IsAnimationActive(animation))
-                {
-                    // The client also plays its generic right-click interaction. Keep
-                    // that overlay out of this custom first-person strike only.
-                    var fp = world.Side == EnumAppSide.Client ? byPlayer.Entity.SelfFpAnimManager : null;
-                    if (fp != null) GeodeStrikeAnimation.Register(fp);
-
-                    manager.ResetAnimation(animation);
-                    if (manager.StartAnimation(animation))
-                    {
-                        fp?.StopSelfAnimation("interactstatic");
-                        world.RegisterCallback(_ => manager.StopAnimation(animation), GeodeWorkProgress.StrikeDurationMs);
-                    }
-                }
+                if (table.BeginStrikeHold(byPlayer) && !table.Progress.Complete)
+                    PlayStrikeAnimation(world, byPlayer);
                 return true;
             }
 
@@ -87,12 +71,15 @@ namespace geodecraft.src
                 return secondsUsed < BlockEntityGeodeWorktable.PryDurationMs / 1000f;
             }
 
-            // Keep the interaction alive while the button is held. This prevents
-            // the engine from treating a held right-click as repeated new clicks.
-            // The one reserved impact still completes after a short click.
+            // Keep the interaction alive while the button is held. Reserve at
+            // most one harmful follow-up strike until the button is released.
             if (blockSel != null && BlockEntityGeodeWorktable.HasStrikeTools(byPlayer) &&
                 world.BlockAccessor.GetBlockEntity(blockSel.Position) is BlockEntityGeodeWorktable table &&
-                table.GeodeSize > 0) return true;
+                table.GeodeSize > 0)
+            {
+                if (table.TryBeginHeldStrike(byPlayer, secondsUsed)) PlayStrikeAnimation(world, byPlayer);
+                return true;
+            }
             return base.OnBlockInteractStep(secondsUsed, world, byPlayer, blockSel);
         }
 
@@ -109,11 +96,29 @@ namespace geodecraft.src
             return base.OnBlockInteractCancel(secondsUsed, world, byPlayer, blockSel, cancelReason);
         }
 
+        private static void PlayStrikeAnimation(IWorldAccessor world, IPlayer byPlayer)
+        {
+            const string animation = "geodecraft-strike";
+            var manager = byPlayer.Entity.AnimManager;
+            if (manager.IsAnimationActive(animation)) return;
+            var fp = world.Side == EnumAppSide.Client ? byPlayer.Entity.SelfFpAnimManager : null;
+            if (fp != null) GeodeStrikeAnimation.Register(fp);
+            manager.ResetAnimation(animation);
+            if (manager.StartAnimation(animation))
+            {
+                fp?.StopSelfAnimation("interactstatic");
+                world.RegisterCallback(_ => manager.StopAnimation(animation), GeodeWorkProgress.StrikeDurationMs);
+            }
+        }
+
         private static void FinishPryInteraction(IWorldAccessor world, IPlayer player, BlockSelection? selection)
         {
             if (selection != null &&
                 world.BlockAccessor.GetBlockEntity(selection.Position) is BlockEntityGeodeWorktable table)
+            {
                 table.EndPry(player);
+                table.EndStrikeHold(player);
+            }
             if (player.Entity.AnimManager.IsAnimationActive(PryAnimation))
                 player.Entity.AnimManager.StopAnimation(PryAnimation);
         }

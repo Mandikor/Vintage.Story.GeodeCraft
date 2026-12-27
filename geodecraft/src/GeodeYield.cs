@@ -69,9 +69,15 @@ namespace geodecraft.src
             if (half == null || mineral == null) return null;
             var a = stack.Attributes;
             var results = new List<ItemStack>();
-            int halves = Math.Clamp(a.GetInt(Halves), 1, 2);
+            var damage = GeodeDamage.Read(stack);
+            int halves = damage.IntactHalves(a.GetInt(Halves));
             for (int i = 0; i < halves; i++) results.Add(new ItemStack(half, 1));
-            if (!Add("fragment", a.GetInt(Fragments)) || !Add("crystal", a.GetInt(Crystals)) || !Add("cluster", a.GetInt(Clusters))) return null;
+            int size = BlockEntityGeodeWorktable.GetGeodeSize(stack);
+            int extraFragments = damage.ExtraFragments(size);
+            int extraCrystals = damage.ExtraCrystals(GeodeInterior.Read(stack));
+            if (!Add("fragment", a.GetInt(Fragments) + extraFragments) ||
+                !Add("crystal", a.GetInt(Crystals) + extraCrystals) ||
+                !Add("cluster", a.GetInt(Clusters))) return null;
             return results;
 
             bool Add(string kind, int count)
@@ -79,7 +85,7 @@ namespace geodecraft.src
                 if (count <= 0) return true;
                 var item = world.GetItem(new AssetLocation("geodecraft", $"geodefind-{kind}-{mineral}"));
                 if (item is not ItemGeodeFind) return false;
-                results.Add(new ItemStack(item, Math.Min(5, count)));
+                results.Add(new ItemStack(item, Math.Min(item.MaxStackSize, count)));
                 return true;
             }
         }

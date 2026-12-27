@@ -22,6 +22,23 @@ namespace geodecraft.src
         private float openingFacing;
         private bool opened;
         private ItemStack[] results = Array.Empty<ItemStack>();
+        private readonly Dictionary<string, Shape> looseFindShapes = new();
+
+        private void PrepareLooseFindShapes(ICoreClientAPI capi)
+        {
+            foreach (string kind in new[] { "fragment", "crystal", "cluster" })
+            {
+                string key = "geodecraft:loose-find-shape-" + kind;
+                if (!capi.ObjectCache.TryGetValue(key, out var cached) || cached is not Shape shape)
+                {
+                    var loaded = Shape.TryGet(capi, new AssetLocation("geodecraft:shapes/item/geode" + kind + ".json"));
+                    if (loaded == null) continue;
+                    loaded.ResolveReferences(capi.Logger, key);
+                    capi.ObjectCache[key] = shape = loaded;
+                }
+                looseFindShapes[kind] = shape;
+            }
+        }
 
         public bool Opened => opened;
         public bool Prying => pryPlayer != null;
@@ -89,7 +106,9 @@ namespace geodecraft.src
             }
 
             long elapsed = Api.World.ElapsedMilliseconds - pryStarted;
-            if (!opened && elapsed >= PryContactMs)
+            // A doubly fractured shell collapses at the split contact; it
+            // never displays two intact halves during the prying motion.
+            if (!opened && elapsed >= PryContactMs && GeodeDamage.Read(geode).Count < 2)
             {
                 int step = Math.Clamp(1 + (int)((elapsed - PryContactMs) * PrySteps / (PrySplitMs - PryContactMs)), 1, PrySteps);
                 if (step != openingStep)
@@ -172,6 +191,7 @@ namespace geodecraft.src
             opened = false;
             openingStep = 0;
             geode = null;
+            ResetStrikeHold();
             MarkDirty(true);
             // Give each stack once, dropping only the remainder if inventory is full.
             foreach (var stack in collected)
@@ -224,6 +244,16 @@ namespace geodecraft.src
         {
             var half = GeodeYield.HalfBlock(capi.World, reference);
             if (half == null) return false;
+            var damage = GeodeDamage.Read(reference);
+            if (!isOpened && damage.Count == 2) return false;
+            var finds = results;
+            int intact = 0;
+            foreach (var s in finds) if (s.Block is BlockGeodeHalf) intact += s.StackSize;
+            if (isOpened && intact == 0)
+            {
+                RenderLooseFinds(pool, tess, half, finds, size, intact);
+                return true;
+            }
             var mesh = capi.TesselatorManager.GetDefaultBlockMesh(half)?.Clone();
             if (mesh == null) tess.TesselateBlock(half, out mesh);
             if (mesh == null) return false;
@@ -232,14 +262,18 @@ namespace geodecraft.src
             float radius = (size == 1 ? 2 : 6) / 16f;
             float fraction = Math.Clamp(step / (float)PrySteps, 0, 1);
             // Align the hinge to the far side relative to the person prying.
-            float yaw = (-90f - openingFacing) * MathF.PI / 180f;
+            // One intact half occupies the rear area; loose rewards occupy a
+            // separate front strip. Align to a cardinal table axis to avoid
+            // a diagonal large half extending into the front strip.
+            bool separated = isOpened && intact == 1 && damage.Count > 0;
+            float facing = separated ? MathF.Round(openingFacing / 90f) * 90f : openingFacing;
+            float yaw = (-90f - facing) * MathF.PI / 180f;
+            float radians = facing * MathF.PI / 180f;
+            float rear = separated ? (size == 1 ? 0.10f : 0.125f) : 0;
             var bottom = mesh.Clone();
             bottom.Rotate(0, yaw, 0);
-            bottom.Translate(0, GeodeBaseY, 0);
-            pool.AddMeshData(bottom);
-
-            int intact = 0;
-            foreach (var s in results) if (s.Block is BlockGeodeHalf) intact += s.StackSize;
+            bottom.Translate(-MathF.Cos(radians) * rear, GeodeBaseY, -MathF.Sin(radians) * rear);
+            if (!isOpened || intact >= 1) pool.AddMeshData(bottom);
             if (!isOpened || intact >= 2)
             {
                 // Both halves start in the original silhouette. Rotate the lid
@@ -251,7 +285,60 @@ namespace geodecraft.src
                 lid.Translate(0, GeodeBaseY + 0.015f * fraction, 0);
                 pool.AddMeshData(lid);
             }
+            if (isOpened && damage.Count > 0)
+                RenderLooseFinds(pool, tess, half, finds, size, intact);
             return true;
+        }
+
+        private void RenderLooseFinds(ITerrainMeshPool pool, ITesselatorAPI tess, Block textureBlock,
+            ItemStack[] finds, int size, int intact)
+        {
+            int index = 0;
+            foreach (var stack in finds)
+            {
+                if (stack.Item is not ItemGeodeFind item ||
+                    !looseFindShapes.TryGetValue(item.Variant["kind"], out var shape)) continue;
+
+                // Terrain meshes must use the BLOCK atlas. Item tesselation uses
+                // the separate item atlas, which the terrain pool rejects and
+                // repeatedly retries. The half block supplies the same mineral
+                // texture codes and the correct shell material on the block atlas.
+                tess.TesselateShape(textureBlock, shape, out var source);
+                if (source == null) continue;
+                int count = Math.Min(stack.StackSize, 4);
+                for (int i = 0; i < count && index < 8; i++, index++)
+                {
+                    var loose = source.Clone();
+                    float angle = index * 2.399963f;
+                    float radius = (size == 1 ? 0.10f : 0.25f) * MathF.Sqrt((index + 1) / 8f);
+                    float scale = (size == 1 ? 0.29f : 0.55f) * (0.85f + 0.1f * (index % 3));
+                    float x = MathF.Cos(angle) * radius;
+                    float z = MathF.Sin(angle) * radius;
+                    if (intact > 0)
+                    {
+                        // Two staggered rows in front of the half, rather than
+                        // a ring crossing its shell and mineral surface.
+                        int row = index / 4, col = index % 4;
+                        float forward = size == 1 ? 0.12f + row * 0.13f : 0.33f + row * 0.11f;
+                        float side = (col - 1.5f) * (size == 1 ? 0.14f : 0.19f) + row * 0.055f;
+                        float facing = MathF.Round(openingFacing / 90f) * MathF.PI / 2f;
+                        x = MathF.Cos(facing) * forward - MathF.Sin(facing) * side;
+                        z = MathF.Sin(facing) * forward + MathF.Cos(facing) * side;
+                        // The cluster has a wider footprint than loose crystals.
+                        scale = item.Variant["kind"] switch
+                        {
+                            "cluster" => 0.17f,
+                            "crystal" => 0.30f,
+                            _ => 0.22f
+                        };
+                        if (size == 1) scale *= 0.9f;
+                    }
+                    loose.Scale(new Vec3f(0.5f, 0, 0.5f), scale, scale, scale);
+                    loose.Rotate(0, angle, 0);
+                    loose.Translate(x, GeodeBaseY, z);
+                    pool.AddMeshData(loose);
+                }
+            }
         }
     }
 }
