@@ -21,6 +21,8 @@
 
 ### Fixed
 
+- Improved third-person strike animation with a more natural arm position and aligned hammer-to-chisel contact.
+- Eliminated the visible flicker at the start of turntable rotation by keeping the mounted geode, jaws and cracks in a continuous renderer.
 - Small-geode interior and mineral-finding UV coordinates now sample the colored center of the original textures instead of the black corners.
 
 ### Compatibility
@@ -31,6 +33,6 @@
 
 ### Development status
 
-This is a tested work-in-progress, not a public release. Final splitting and randomized output are implemented. The author successfully tested opening geodes in-game and confirmed the corrected small-geode mineral textures. The author confirmed the smooth, resistance-dependent per-strike rotation in-game. The survival worktable recipe is still planned.
+This is a tested work-in-progress, not a public release. Final splitting and randomized output are implemented. The author successfully tested opening geodes in-game and confirmed the corrected small-geode mineral textures. The author confirmed the smooth, resistance-dependent per-strike rotation in-game. The author also confirmed the revised third-person strike animation, flicker-free rotation, cancellation without rewards or chisel wear, and excess rewards dropping to the ground when the inventory is full. The survival worktable recipe is still planned.
 
 The current strike, crack, worked-geode state, impact particles and both fracture sounds have been tested in-game. Isolated server tests verified variant conversion, the persistence of progress, 480 geode/filling combinations per supported baseline mod and exact reward persistence after restart.

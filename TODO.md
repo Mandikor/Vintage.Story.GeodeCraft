@@ -2,8 +2,8 @@
 
 ## Next steps
 
-- [ ] Verify material-dependent smooth turntable increments after every strike, including the final wrap-around.
-- [ ] Verify early cancellation, third-person gameplay and full-inventory reward collection before release.
+- [ ] Recheck rotation wrap-around and renderer transitions after removal, reinsertion and chunk reload.
+- [ ] Verify immediate retry after cancelling a pry and check reward collection for loss or duplication before release.
 - [ ] Add a cost for careless repeated strikes; retain useful fragments when a geode is damaged.
 - [ ] Add the worktable's survival crafting recipe and balance the material-dependent splitting resistance.
 - [ ] Implement the versioned configuration for original grid-processing recipes; preserve packing, trading and other unaffected recipes.
@@ -12,6 +12,10 @@
 
 ## Completed
 
+- [x] Improved third-person strike posture and hammer-to-chisel contact, confirmed in-game.
+- [x] Fixed rotation-start flicker; third-person prying and collection observed in-game.
+- [x] Cancelled prying returns the geode to its closed state without rewards or chisel wear.
+- [x] Excess rewards drop to the ground with a full inventory.
 - [x] Smooth turntable animation tested in-game.
 
 - [x] In-world geode opening, persistent randomized output, and corrected small-geode mineral textures tested in-game.

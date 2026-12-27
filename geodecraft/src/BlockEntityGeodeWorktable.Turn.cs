@@ -23,22 +23,51 @@ namespace geodecraft.src
             return shape;
         }
 
-        // Only a synchronized, newly committed strike triggers a turn.
-        // Initial chunk loads, reinsertion and duplicate updates stay static.
-        private void UpdateTurn(ICoreClientAPI capi, ItemStack? previous, GeodeWorkProgress before)
+        // Keep the entire moving assembly in the same renderer while a closed
+        // geode is mounted. A strike changes only its angle and crack mesh.
+        // Switching terrain meshes on every impact can expose a blank frame
+        // or a lighting discontinuity during the asynchronous chunk rebuild.
+        private void UpdateTurn(ICoreClientAPI capi, ItemStack? previous, GeodeWorkProgress before, bool initialLoad = false)
         {
-            var after = Progress;
-            bool same = previous != null && geode != null && previous.Id == geode.Id &&
-                GetGeodeSize(previous) == GeodeSize && before.Total == after.Total;
+            var stack = geode;
+            var after = GetProgress(stack);
+            bool mounted = stationaryTableShape != null && stack?.Block != null &&
+                after.Total > 0 && !opened && openingStep == 0;
+            bool same = previous != null && stack != null && previous.Id == stack.Id &&
+                GetGeodeSize(previous) == GetGeodeSize(stack) && before.Total == after.Total;
+
             if (turnRenderer is TurnRenderer current)
             {
-                if (same && before.Strikes == after.Strikes && !opened && openingStep == 0) return;
-                FinishTurn(capi, current);
-                return;
+                if (current.Retiring)
+                {
+                    // The pending terrain callback owns the hand-off. A new
+                    // state (e.g. canceled opening) is handled after it.
+                    capi.World.BlockAccessor.MarkBlockDirty(Pos);
+                    return;
+                }
+
+                if (!mounted || !same)
+                {
+                    FinishTurn(capi, current);
+                    return;
+                }
+
+                if (before.Strikes == after.Strikes) return;
+                try
+                {
+                    current.UpdateCrack(CreateCrackMesh(capi, stack!, after));
+                    current.SetAngle(after.Angle, after.Strikes == before.Strikes + 1);
+                    return;
+                }
+                catch (Exception ex)
+                {
+                    capi.Logger.Warning("[Geode Craft] Could not update rotating geode: {0}", ex.Message);
+                    FinishTurn(capi, current);
+                    return;
+                }
             }
 
-            if (stationaryTableShape == null || !same || opened || openingStep != 0 ||
-                after.Total == 0 || after.Strikes != before.Strikes + 1)
+            if (!mounted)
             {
                 capi.World.BlockAccessor.MarkBlockDirty(Pos);
                 return;
@@ -46,22 +75,22 @@ namespace geodecraft.src
 
             try
             {
-                var parts = CreateTurnMeshes(capi, geode!, after);
+                var parts = CreateTurnMeshes(capi, stack!, after);
                 if (parts == null)
                 {
                     capi.World.BlockAccessor.MarkBlockDirty(Pos);
                     return;
                 }
 
-                // Unwrapped end angle keeps the final turn moving forward,
-                // e.g. 270 -> 360 rather than backwards to zero.
-                var renderer = new TurnRenderer(capi, Pos.Copy(), parts, before.Angle,
-                    before.Angle + after.TurnStepDegrees,
-                    r => FinishTurn(capi, r));
+                // Switch once on mounting/loading, not at every strike.
+                var renderer = new TurnRenderer(capi, Pos.Copy(), parts, after.Angle);
                 turnRenderer = renderer;
                 hideMovingParts = true;
-                // Switch to the GPU renderer only once the terrain mesh no
-                // longer contains the platter; never draw both copies.
+                if (initialLoad)
+                {
+                    renderer.Begin();
+                    return;
+                }
                 capi.World.BlockAccessor.MarkBlockDirty(Pos, () =>
                 {
                     if (ReferenceEquals(turnRenderer, renderer) && hideMovingParts)
@@ -71,7 +100,7 @@ namespace geodecraft.src
             catch (Exception ex)
             {
                 DisposeTurn();
-                capi.Logger.Warning("[Geode Craft] Turntable animation unavailable: {0}", ex.Message);
+                capi.Logger.Warning("[Geode Craft] Turntable renderer unavailable: {0}", ex.Message);
                 capi.World.BlockAccessor.MarkBlockDirty(Pos);
             }
         }
@@ -89,30 +118,36 @@ namespace geodecraft.src
             if (platter == null || item == null) return null;
             item.Translate(0, GeodeBaseY, 0);
             var meshes = new List<MeshData> { platter, item };
-
-            float start = stack.Attributes.GetFloat(GeodeCrackGeometry.StartAngleAttribute, GeodeCrackGeometry.DefaultStart);
-            var trace = GeodeCrackGeometry.Build(size, progress.Strikes, progress.Total, start);
-            if (trace != null)
-            {
-                tess.TesselateShape(Block, trace, out var crack);
-                if (crack != null)
-                {
-                    crack.Translate(0, GeodeBaseY, 0);
-                    meshes.Add(crack);
-                }
-            }
+            var crack = CreateCrackMesh(capi, stack, progress);
+            if (crack != null) meshes.Add(crack);
             return meshes;
+        }
+
+        private MeshData? CreateCrackMesh(ICoreClientAPI capi, ItemStack stack, GeodeWorkProgress progress)
+        {
+            float anchor = stack.Attributes.GetFloat(GeodeCrackGeometry.StartAngleAttribute, GeodeCrackGeometry.DefaultStart);
+            var trace = GeodeCrackGeometry.Build(GetGeodeSize(stack), progress.Strikes, progress.Total, anchor);
+            if (trace == null) return null;
+            capi.Tesselator.TesselateShape(Block, trace, out var mesh);
+            mesh?.Translate(0, GeodeBaseY, 0);
+            return mesh;
         }
 
         private void FinishTurn(ICoreClientAPI capi, TurnRenderer renderer)
         {
-            if (!ReferenceEquals(turnRenderer, renderer)) return;
+            if (!ReferenceEquals(turnRenderer, renderer) || renderer.Retiring) return;
             hideMovingParts = false;
-            renderer.FinishImmediately();
-            // The renderer holds the final angle until the static mesh is back.
+            renderer.Retire();
+            // The stationary/half models replace the last closed scene when
+            // the geode is taken or opened. Keep that scene until they exist.
             capi.World.BlockAccessor.MarkBlockDirty(Pos, () =>
             {
-                if (ReferenceEquals(turnRenderer, renderer)) DisposeTurn();
+                if (!ReferenceEquals(turnRenderer, renderer)) return;
+                DisposeTurn();
+                // A canceled pry or a new geode may have arrived in the
+                // meantime. Re-establish the renderer using its current state.
+                if (geode?.Block != null && !opened && openingStep == 0)
+                    UpdateTurn(capi, null, default);
             });
         }
 
@@ -144,22 +179,20 @@ namespace geodecraft.src
             private readonly List<MultiTextureMeshRef> meshes = new();
             private readonly Matrixf model = new();
             private readonly Matrixf shadow = new();
-            private readonly float from, to;
-            private readonly Action<TurnRenderer> onFinished;
-            private long start = -1;
-            private bool finishing, disposed;
+            private float from, to;
+            private long start;
+            private bool visible, disposed;
+            public bool Retiring { get; private set; }
 
             public double RenderOrder => 0.5;
             public int RenderRange => 32;
 
-            public TurnRenderer(ICoreClientAPI capi, BlockPos pos, List<MeshData> data,
-                float from, float to, Action<TurnRenderer> onFinished)
+            public TurnRenderer(ICoreClientAPI capi, BlockPos pos, List<MeshData> data, float angle)
             {
                 this.capi = capi;
                 this.pos = pos;
-                this.from = from;
-                this.to = to;
-                this.onFinished = onFinished;
+                from = to = angle;
+                start = capi.World.ElapsedMilliseconds;
                 try
                 {
                     foreach (var mesh in data) meshes.Add(capi.Render.UploadMultiTextureMesh(mesh));
@@ -176,20 +209,60 @@ namespace geodecraft.src
 
             public void Begin()
             {
-                if (!disposed && !finishing && start < 0) start = capi.World.ElapsedMilliseconds;
+                if (!disposed && !Retiring) visible = true;
             }
 
-            public void FinishImmediately() => finishing = true;
+            public void UpdateCrack(MeshData? data)
+            {
+                // Upload before replacing the old trace. The platter, jaws
+                // and shell keep their GPU buffers for the entire session.
+                var replacement = data == null ? null : capi.Render.UploadMultiTextureMesh(data);
+                if (meshes.Count > 2)
+                {
+                    var previous = meshes[2];
+                    if (replacement != null) meshes[2] = replacement;
+                    else meshes.RemoveAt(2);
+                    previous.Dispose();
+                }
+                else if (replacement != null) meshes.Add(replacement);
+            }
+
+            private float AngleAt(long now)
+            {
+                float t = Math.Clamp((now - start) / (float)DurationMs, 0f, 1f);
+                return from + (to - from) * (t * t * (3f - 2f * t));
+            }
+
+            public void SetAngle(float angle, bool animate)
+            {
+                var now = capi.World.ElapsedMilliseconds;
+                if (animate)
+                {
+                    from = AngleAt(now) % 360f;
+                    // Keep the final 270 -> 360 or 345 -> 360 turn forward.
+                    float delta = (angle - from + 360f) % 360f;
+                    to = from + delta;
+                }
+                else from = to = angle;
+                start = now;
+            }
+
+            public void Retire()
+            {
+                Retiring = true;
+                from = to;
+            }
 
             public void OnRenderFrame(float deltaTime, EnumRenderStage stage)
             {
-                if (disposed || start < 0 || capi.World.Player?.Entity == null) return;
-                float t = finishing ? 1f : Math.Clamp((capi.World.ElapsedMilliseconds - start) / (float)DurationMs, 0f, 1f);
-                // Smooth acceleration and deceleration; all three meshes share
-                // a single transform and pivot, with no intermediate retessellation.
-                float eased = t * t * (3f - 2f * t);
-                float angle = from + (to - from) * eased;
-                var camera = capi.World.Player.Entity.CameraPos;
+                var player = capi.World.Player;
+                if (disposed || !visible || player?.Entity == null || player.Entity.Pos.Dimension != pos.dimension) return;
+                var camera = player.Entity.CameraPos;
+                int viewDistance = Math.Max(player.WorldData.LastApprovedViewDistance, player.WorldData.DesiredViewDistance);
+                int range = viewDistance + 32;
+                if (viewDistance > 0 && (Math.Abs(pos.X - camera.X) > range || Math.Abs(pos.Z - camera.Z) > range)) return;
+
+                float angle = AngleAt(capi.World.ElapsedMilliseconds);
                 var render = capi.Render;
                 model.Identity().Translate(pos.X - camera.X, pos.Y - camera.Y, pos.Z - camera.Z)
                     .Translate(0.5f, 0, 0.5f).RotateYDeg(angle).Translate(-0.5f, 0, -0.5f);
@@ -202,11 +275,6 @@ namespace geodecraft.src
                     shader.ProjectionMatrix = render.CurrentProjectionMatrix;
                     foreach (var mesh in meshes) render.RenderMultiTextureMesh(mesh, "tex", 0);
                     shader.Stop();
-                    if (t >= 1f && !finishing)
-                    {
-                        finishing = true;
-                        capi.Event.EnqueueMainThreadTask(() => onFinished(this), "geodecraft-turn-finished");
-                    }
                 }
                 else
                 {

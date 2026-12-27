@@ -189,6 +189,7 @@ namespace geodecraft.src
             smallShapes = GetResistanceShapes(capi, false, 4);
             largeShapes = GetResistanceShapes(capi, true, 6);
             stationaryTableShape = SelectTablePart(capi, smallShapes[0][0], false);
+            if (geode != null && !opened) UpdateTurn(capi, null, default, initialLoad: true);
         }
 
         private static Shape?[][] GetResistanceShapes(ICoreClientAPI capi, bool large, int basePositions)
