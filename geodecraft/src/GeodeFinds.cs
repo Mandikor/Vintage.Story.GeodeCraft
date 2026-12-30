@@ -1,3 +1,4 @@
+using System.Text;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Vintagestory.API.MathTools;
@@ -11,6 +12,25 @@ namespace geodecraft.src
             Lang.Get("geodecraft:filling-" + Variant["filling"]),
             Lang.Get("geodecraft:mineral-" + Variant["type"]),
             Lang.Get("game:block-rock-" + Variant["rock"]));
+
+        // Only intact, hollow large specimens share the geometry and cavity
+        // of the original liquid container. Match the precise original rock
+        // and mineral; never convert a solid or small specimen.
+        public static AssetLocation? OriginalHalfCode(Block? block)
+        {
+            if (block is not BlockGeodeHalf || block.Code?.Domain != "geodecraft" ||
+                block.Variant["size"] != "large" || block.Variant["filling"] != "hollow") return null;
+            string? rock = block.Variant["rock"], mineral = block.Variant["type"];
+            if (string.IsNullOrEmpty(rock) || string.IsNullOrEmpty(mineral)) return null;
+            return new AssetLocation("geodesandgemstones", $"giantgeodeopentop-{rock}-{mineral}");
+        }
+
+        public override void GetHeldItemInfo(ItemSlot inSlot, StringBuilder dsc, IWorldAccessor world, bool withDebugInfo)
+        {
+            base.GetHeldItemInfo(inSlot, dsc, world, withDebugInfo);
+            if (OriginalHalfCode(this) != null)
+                dsc.AppendLine(Lang.Get("geodecraft:half-convert-help"));
+        }
 
         public override string GetHeldItemName(ItemStack itemStack) => DisplayName();
         public override string GetPlacedBlockName(IWorldAccessor world, BlockPos pos) => DisplayName();

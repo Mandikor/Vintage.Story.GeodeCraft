@@ -1,4 +1,9 @@
 {
+  "game:tabname-geodecraft": "Geode Craft",
+  "game:tabname-geodesandgemstones": "Geodes and Gemstones",
+  "handbook-furniture-recipes": "Furniture made from this geode",
+  "handbook-furniture-variants": "Other rock variants",
+  "half-convert-help": "Sneak + right-click an empty geode worktable: convert into the original open geode (10-litre container).",
   "block-geodeworktablebase-birch": "Geode Worktable Base (Birch)",
   "block-geodeworktablebase-oak": "Geode Worktable Base (Oak)",
   "block-geodeworktablebase-maple": "Geode Worktable Base (Maple)",

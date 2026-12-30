@@ -16,6 +16,15 @@ namespace geodecraft.src
             var slot = byPlayer.InventoryManager.ActiveHotbarSlot;
             if (table == null || slot == null) return false;
 
+            // Explicit sneak-right-click avoids converting a specimen during
+            // ordinary placement. Both worktable variants prioritize this
+            // block interaction over held-block placement while sneaking.
+            if (byPlayer.Entity.Controls.Sneak && BlockGeodeHalf.OriginalHalfCode(slot.Itemstack?.Block) != null)
+            {
+                if (world.Side == EnumAppSide.Server) table.TryConvertHalf(byPlayer, slot);
+                return true;
+            }
+
             if (table.Opened && slot.Empty)
             {
                 if (world.Side == EnumAppSide.Server) table.CollectResults(byPlayer, slot);

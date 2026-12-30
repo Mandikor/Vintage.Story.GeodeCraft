@@ -28,6 +28,16 @@ The four-way orientation and wood variant are preserved during assembly. Breakin
 
 The completed table is ready for geodes: insert a small or large closed geode, strike with hammer and offhand chisel, then put the hammer away and pry open the scored geode with the right-hand chisel. Collect the results with an empty hand.
 
+## Original geode products
+
+An intact, large **hollow** Geode Craft half can be exchanged for the corresponding original open geode. Hold the half and sneak-right-click an empty, fully assembled worktable. The conversion consumes exactly one half and preserves its rock and mineral type. The original open geode is a 10-litre liquid container and can be used in the original table, chair and display recipes, even with original processing disabled. Small and solid halves cannot be converted.
+
+With the original open geode selected, open the survival handbook to see its matching furniture recipes. Display recipes cycle through compatible woods, and furniture pages include rotating rock-variant previews with matching ingredients and outputs. All original geode detail pages are available without filling the search list with duplicate furniture entries.
+
+## Creative inventory
+
+Two dedicated tabs are added alongside the existing creative categories: **Geodes and Gemstones** (either supported base mod) and **Geode Craft**. They include all collectible families and material variants, with a single canonical orientation for directional blocks. New block and item definitions in these domains are added automatically. Previously hidden processing states remain hidden from the survival handbook.
+
 ## Model editing
 
 The models are under geodecraft/assets/geodecraft/shapes/:
@@ -58,13 +68,13 @@ Packing, trading, and unrelated crafting recipes remain available in either mode
 
 ## Compatibility
 
-Geode Craft currently targets Vintage Story **1.22.8**. It is an add-on for either the original [Geodes and Gemstones](https://mods.vintagestory.at/geodesandgemstones) mod or its community fork. Install one of these base mods, not both. The add-on includes compatibility fixes for the original 1.2.1 release, including trader patches and all 60 world-generation rules (20 for large geodes). Spawn rates are unchanged; the community fork already uses the modern world-generation layout. Geodes generate in newly explored chunks, not retroactively in existing terrain. Neither base mod archive is modified.
+Geode Craft currently targets Vintage Story **1.22.8**. It is an add-on for either the original [Geodes and Gemstones](https://mods.vintagestory.at/geodesandgemstones) mod or its community fork. Install one of these base mods, not both. The add-on includes compatibility fixes for the original 1.2.1 release, including trader patches and all 60 world-generation rules (20 for large geodes). Spawn rates are unchanged; the community fork already uses the modern world-generation layout. Geodes generate in newly explored chunks, not retroactively in existing terrain. Both base mods also receive the missing rotten display-stand wood texture correction. Neither base mod archive is modified.
 
 ## Roadmap
 
 The newly implemented splitting process opens fully scored geodes to reveal halves, crystal specimens and fragments. Further plans include cleaning, grinding and polishing, an upgradeable workstation, and optional integration with other mineral-related mods.
 
-**Development status:** Geode Craft 0.1.0 is a work in progress. The current worktable, strike mechanics, visual effects and sound effects have been tested in-game. The author has tested geode opening and the corrected mineral textures in-game. Isolated server tests also verified the randomized output and persistence after reload with both supported base mods. The author also confirmed the three survival assembly stages, placement orientation, completed-table recovery, constrained opening direction and smooth small-jaw release in-game. Both settings of the original-processing switch and restored geode generation with the original base mod have also been confirmed in-game.
+**Development status:** Geode Craft 0.1.0 is a work in progress. The current worktable, strike mechanics, visual effects and sound effects have been tested in-game. The author has tested geode opening and the corrected mineral textures in-game. Isolated server tests also verified the randomized output and persistence after reload with both supported base mods. The author also confirmed the three survival assembly stages, placement orientation, completed-table recovery, constrained opening direction and smooth small-jaw release in-game. Both settings of the original-processing switch and restored geode generation with the original base mod have also been confirmed in-game. The author verified the original half conversion, liquid storage, furniture crafting with andesite, granite, limestone, bauxite and sandstone, handbook previews, the creative tabs, upright mineral-find icons and the repaired rotten display-stand texture. Isolated registry checks covered 120 convertible half types, 1,920 original furniture recipes, 2,787 base-mod creative entries and 794 Geode Craft creative entries per supported base mod.
 
 See [TODO.md](TODO.md) and [CHANGELOG.md](CHANGELOG.md) for the development progress.
 

@@ -36,6 +36,12 @@ namespace geodecraft.src
                 return;
             }
 
+            RepairOriginalDisplayWoodTexture(api);
+            OriginalGeodeHandbook.Apply(api);
+            GeodeCreativeInventory.Apply(api, GeodeCreativeInventory.OriginalTab);
+            GeodeCreativeInventory.Apply(api, GeodeCreativeInventory.CraftTab);
+            GeodeCreativeInventory.ConfigureTabOrder(api);
+
             // Recipes and collectible definitions are registered by the server
             // and synchronized by the game. Do not read a client-local switch.
             if (api.Side != EnumAppSide.Server) return;
@@ -53,6 +59,43 @@ namespace geodecraft.src
 
             RepairOriginalTraderPatches(api);
             OriginalGeodeWorldgen.Apply(api);
+        }
+
+        // Both baseline mods use the wood variant code as the texture name.
+        // Vanilla calls this particular debarked wood texture "veryrotten".
+        // Keep all other wood and mineral textures intact.
+        private static void RepairOriginalDisplayWoodTexture(ICoreAPI api)
+        {
+            var asset = api.Assets.TryGet(new AssetLocation(
+                "geodesandgemstones:blocktypes/furniture/giantgeodeopendisplay.json"));
+            if (asset == null) return;
+            try
+            {
+                var block = JObject.Parse(asset.ToText());
+                if (block["texturesByType"] is not JObject textures) return;
+                int repaired = 0;
+                foreach (var group in textures.Properties())
+                {
+                    if (group.Value["standwood"] is not JObject stand ||
+                        (string?)stand["base"] != "game:block/wood/debarked/{wood}" ||
+                        stand["baseByType"] != null) continue;
+                    stand.Remove("base");
+                    stand["baseByType"] = new JObject
+                    {
+                        ["*-veryagedrotten-*"] = "game:block/wood/debarked/veryrotten",
+                        ["*"] = "game:block/wood/debarked/{wood}"
+                    };
+                    repaired++;
+                }
+                if (repaired == 0) return;
+                asset.Data = Encoding.UTF8.GetBytes(block.ToString(Formatting.None));
+                asset.IsPatched = true;
+                api.Logger.Notification("[Geode Craft] Corrected the rotten display-stand texture for {0} mineral groups.", repaired);
+            }
+            catch (JsonException ex)
+            {
+                api.Logger.Warning("[Geode Craft] Could not correct original display-stand textures: " + ex.Message);
+            }
         }
 
         private static void RepairOriginalTraderPatches(ICoreAPI api)

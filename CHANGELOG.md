@@ -4,6 +4,10 @@
 
 ### Added
 
+- Sneak-right-click an empty assembled worktable with a large intact hollow half to convert one specimen into the corresponding original 10-litre liquid container, preserving its rock and mineral. Original furniture recipes remain usable even when legacy processing is disabled.
+- Full original geode handbook access, including non-andesite detail pages, matching furniture recipes and rotating rock/wood previews. Redundant furniture search entries are suppressed while direct detail links remain available.
+- Dedicated automatically populated Geodes and Gemstones and Geode Craft creative tabs, preserving all existing categories and one canonical orientation per directional block.
+
 - Versioned server-side configuration in ModConfig/GeodeCraft.json (ConfigVersion: 1), with EnableOriginalProcessing disabled by default. Both modes tested in-game.
 - Original processing can be re-enabled with one switch, restoring the 38 grid recipes and direct large-geode chisel splitting. When disabled, collection returns the closed large geode; packing, trading and unrelated recipes are preserved.
 - Previously cracked small geodes can be processed on the worktable starting at half their required strikes.
@@ -32,6 +36,9 @@
 
 ### Fixed
 
+- Correct the GUI-only rotation of fragment, crystal and cluster finds for all five minerals, matching the native item convention; ground and worktable rendering stay unchanged.
+- Correct the original and fork display-stand texture path for very aged and rotten wood from `debarked/veryagedrotten` to the existing `debarked/veryrotten` texture, preserving all other wood and mineral textures.
+
 - Restore all 60 original Geodes and Gemstones 1.2.1 generation rules in the worldgen/blockpatches/ asset layout required by Vintage Story 1.22.8. The original and fork definitions match exactly; no spawn-rate changes or duplicated fork rules.
 
 - Improved third-person strike animation with a more natural arm position and aligned hammer-to-chisel contact.
@@ -54,3 +61,5 @@ This is a tested work-in-progress, not a public release. Final splitting and ran
 The current strike, crack, worked-geode state, impact particles and both fracture sounds have been tested in-game. Isolated server tests verified variant conversion, the persistence of progress, 480 geode/filling combinations per supported baseline mod and exact reward persistence after restart.
 
 The configuration was checked against both base mod archives: 38 processing definitions disabled, 18 unrelated recipes preserved, and all six direct chisel drop groups replaced with an intact geode. The author verified the disabled and enabled modes in-game. An isolated new 1.22.8 server world with the original mod produced 42 small and three large naturally generated geodes across 49 spawn chunk columns; the author independently confirmed restored generation in-game.
+
+The author confirmed the one-for-one original half conversion, the 10-litre liquid container and furniture crafting with andesite, granite, limestone, bauxite and sandstone. Non-andesite handbook details and rotating recipe previews are confirmed in the client. Registry checks against each supported base mod verified 120 original half pages, 1,920 furniture recipe variants, 2,787 base-mod creative entries and 794 Geode Craft creative entries with no duplicate tab memberships. The author confirmed both creative tabs, corrected mineral-find inventory orientation and the repaired rotten-wood display stands in-game.

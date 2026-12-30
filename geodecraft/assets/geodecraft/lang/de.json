@@ -1,4 +1,9 @@
 {
+  "game:tabname-geodecraft": "Geode Craft",
+  "game:tabname-geodesandgemstones": "Geodes and Gemstones",
+  "handbook-furniture-recipes": "Möbel aus dieser Geode",
+  "handbook-furniture-variants": "Weitere Gesteinsvarianten",
+  "half-convert-help": "Schleichen + Rechtsklick auf einen freien Geoden-Arbeitstisch: in die offene Originalgeode (10-Liter-Gefäß) umwandeln.",
   "block-geodeworktablebase-birch": "Geoden-Arbeitstischgestell (Birke)",
   "block-geodeworktablebase-oak": "Geoden-Arbeitstischgestell (Eiche)",
   "block-geodeworktablebase-maple": "Geoden-Arbeitstischgestell (Ahorn)",

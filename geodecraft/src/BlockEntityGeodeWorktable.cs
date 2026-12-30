@@ -383,6 +383,36 @@ namespace geodecraft.src
             }
             // Children are relative to the parent and follow automatically.
         }
+        public bool TryConvertHalf(IPlayer player, ItemSlot slot)
+        {
+            if (Api?.Side != EnumAppSide.Server || geode != null || opened || Prying || slot.Empty ||
+                player.Entity?.Alive != true || player.Entity.Pos.Dimension != Pos.dimension ||
+                !ReferenceEquals(player.InventoryManager.ActiveHotbarSlot, slot) ||
+                !player.Entity.Controls.Sneak ||
+                Api.World.BlockAccessor.GetBlockEntity(Pos) != this ||
+                !Api.World.Claims.TryAccess(player, Pos, EnumBlockAccessFlags.Use) ||
+                Api.World.BlockAccessor.GetBlock(Pos.UpCopy()).BlockId != 0) return false;
+
+            var position = player.Entity.Pos;
+            double dx = position.X - (Pos.X + 0.5), dy = position.Y - (Pos.Y + 1), dz = position.Z - (Pos.Z + 0.5);
+            if (dx * dx + dy * dy + dz * dz > 36) return false;
+
+            var targetCode = BlockGeodeHalf.OriginalHalfCode(slot.Itemstack?.Block);
+            if (targetCode == null) return false;
+            var target = Api.World.GetBlock(targetCode);
+            if (target == null || target.BlockId == 0) return false;
+
+            // Resolve the original collectible before consuming anything.
+            // Exactly one intact half is exchanged for one empty container.
+            var output = new ItemStack(target, 1);
+            if (slot.TakeOut(1) == null) return false;
+            if (slot.Empty) slot.Itemstack = output;
+            else if (!player.InventoryManager.TryGiveItemstack(output, true) && output.StackSize > 0)
+                Api.World.SpawnItemEntity(output, Pos.ToVec3d().Add(0.5, 1, 0.5));
+            slot.MarkDirty();
+            return true;
+        }
+
         public bool TryInsert(ItemSlot slot)
         {
             if (Api?.Side != EnumAppSide.Server || geode != null || opened || Prying || slot.Empty ||
@@ -513,7 +543,11 @@ namespace geodecraft.src
                 return;
             }
             if (geode?.Collectible == null)
+            {
                 dsc.AppendLine(Lang.Get("geodecraft:worktable-empty"));
+                if (BlockGeodeHalf.OriginalHalfCode(forPlayer.InventoryManager.ActiveHotbarSlot?.Itemstack?.Block) != null)
+                    dsc.AppendLine(Lang.Get("geodecraft:half-convert-help"));
+            }
             else
             {
                 dsc.AppendLine(Lang.Get("geodecraft:worktable-occupied", geode.GetName()));

@@ -2,14 +2,20 @@
 
 ## Next steps
 
+- [ ] Design and implement cleaning, grinding and polishing as in-world workstation upgrades; extend mineral uses and optional mod integrations.
+
 - [ ] Recheck rotation wrap-around and renderer transitions after removal, reinsertion and chunk reload.
 - [ ] Verify immediate retry after cancelling a pry and check reward collection for loss or duplication before release.
 - [ ] Regression-test damage persistence, both geode sizes, survival tool wear and multiplayer interactions.
 - [ ] Balance the material-dependent splitting resistance, survival material costs, and yields.
-- [ ] Design and implement cleaning, grinding and polishing as in-world workstation upgrades; extend mineral uses and optional mod integrations.
 - [ ] Validate multiplayer behavior, survival balance, translations and save compatibility before the first public release.
 
 ## Completed
+
+- [x] One-for-one conversion of intact large hollow halves into matching original 10-litre containers at the empty worktable; liquid storage and original furniture crafting confirmed in-game.
+- [x] Restore original handbook details for all rock variants; show matching furniture recipes and cycling rock/wood previews without duplicate furniture search entries. Non-andesite recipes tested in-game.
+- [x] Dedicated automatically populated creative tabs for both supported base mods and Geode Craft; preserve existing tabs, avoid duplicate orientations and keep hidden processing states out of the survival handbook.
+- [x] Correct upside-down mineral-find inventory previews and the missing very aged and rotten display-stand texture in both base mods. Visual corrections confirmed in-game.
 
 - [x] Versioned server-owned configuration: disable or re-enable 38 original processing grid recipes and direct large-geode chisel splitting together; preserve other recipes and intact pickup. Both settings confirmed in-game.
 - [x] Accept previously cracked small geodes at the worktable with half-completed strike progress.
