@@ -39,9 +39,4 @@ namespace geodecraft.src
             return true;
         }
     }
-    public class BlockGeodeWorktableMounted : BlockGeodeWorktableBase
-    {
-        protected override string ComponentCode => "geodeworktableclamps";
-        protected override string NextStageCode => "geodeworktableassembled";
-    }
 }

@@ -50,10 +50,4 @@ namespace geodecraft.src
             return true;
         }
     }
-
-    public sealed class ItemGeodeFind : Item
-    {
-        public override string GetHeldItemName(ItemStack itemStack) =>
-            Lang.Get("geodecraft:find-" + Variant["kind"], Lang.Get("geodecraft:mineral-" + Variant["type"]));
-    }
 }

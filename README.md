@@ -38,6 +38,23 @@ With the original open geode selected, open the survival handbook to see its mat
 
 Two dedicated tabs are added alongside the existing creative categories: **Geodes and Gemstones** (either supported base mod) and **Geode Craft**. They include all collectible families and material variants, with a single canonical orientation for directional blocks. New block and item definitions in these domains are added automatically. Previously hidden processing states remain hidden from the survival handbook.
 
+## Source layout
+
+The C# source in `geodecraft/src/` is organized by responsibility, following the [Vanilla Survival](https://github.com/anegostudios/vssurvivalmod) and [Vanilla Essentials](https://github.com/anegostudios/vsessentialsmod) source layout:
+
+- `GeodeCraftCore.cs`: mod entry point, class registration and compatibility initialization.
+- `Block/`: worktable assembly blocks, worked geodes and geode halves.
+- `BlockEntity/`: persistent worktable and geode state; the worktable's pry and rotation partial classes stay together here.
+- `Item/`: loose mineral finds.
+- `Config/`: versioned server configuration.
+- `Gui/`: client-side handbook recipe presentation.
+- `Systems/Animation/`: player strike and pry animations.
+- `Systems/GeodeWorking/`: processing state, damage, interior, crack geometry, opening layout and yield calculations.
+- `Systems/Compatibility/`: original processing, handbook and world-generation compatibility.
+- `Systems/GeodeCreativeInventory.cs`: creative inventory categorization.
+
+Namespaces, registered class names, asset codes and save data are unchanged by this layout.
+
 ## Model editing
 
 The models are under geodecraft/assets/geodecraft/shapes/:
