@@ -4,6 +4,16 @@
 
 ### Added
 
+- Separate modular two-block finishing station with 14 wood variants, four-way native multiblock placement, existing worktable and brass platter as components, and a craftable drive/pressure-arm assembly.
+- Vanilla-inspired bucket, raised water reservoir, segmented copper chute, swivel axle, hand crank and future rear mechanical axle; evenly rounded turntable model shared across both stations and the standalone component.
+- Three abrasive-sheet recipes (sand/coarse, crushed quartz/medium and powdered flint/fine) using parchment and hot pitch glue; four matching sheets create one interchangeable pad, stackable up to eight. Quartz-family fragments can be crushed into crushed quartz.
+- Optional Toolsmith integration: use its existing coarse paper recipe, craft Geode Craft coarse pads with Toolsmith paper, and convert Geode Craft sheets to Toolsmith paper without a duplicated basic recipe.
+- Mount and remove grinding pads and both specimen sizes in the world. Animated swiveling pressure arm and rotating screw lower the leather pad to the correct specimen height; small halves receive a fitted insert. Persist mounted pads, halves and clamp state.
+- A 10-litre reservoir accepts fresh, salt and hot water from native liquid containers. A manually operated tap consumes 0.025 litres per second while open, with changing water level, lever position and flowing droplets.
+- Hold right-click with an empty hand on the crank to operate the platter. Smooth acceleration and coast, 2:1 gearing, rotating abrasive and fixed specimen; interlocks prevent manipulations while moving.
+- Host-rock-colored wet abrasion particles and fine spray differentiated by grit. Positional native sound layers for crank, abrasive contact and water, mixed by grit and speed with smooth transitions. All four mono sound layers verified as playing in the client.
+- English and German instructional text and tooltips for finishing-station interactions.
+
 - Sneak-right-click an empty assembled worktable with a large intact hollow half to convert one specimen into the corresponding original 10-litre liquid container, preserving its rock and mineral. Original furniture recipes remain usable even when legacy processing is disabled.
 - Full original geode handbook access, including non-andesite detail pages, matching furniture recipes and rotating rock/wood previews. Redundant furniture search entries are suppressed while direct detail links remain available.
 - Dedicated automatically populated Geodes and Gemstones and Geode Craft creative tabs, preserving all existing categories and one canonical orientation per directional block.
@@ -36,6 +46,8 @@
 
 ### Fixed
 
+- Flush-mounted abrasive surfaces without the previous floating appearance; elongated outward-facing crank grip and matching interaction hitbox.
+
 - Correct the GUI-only rotation of fragment, crystal and cluster finds for all five minerals, matching the native item convention; ground and worktable rendering stay unchanged.
 - Correct the original and fork display-stand texture path for very aged and rotten wood from `debarked/veryagedrotten` to the existing `debarked/veryrotten` texture, preserving all other wood and mineral textures.
 
@@ -63,3 +75,5 @@ The current strike, crack, worked-geode state, impact particles and both fractur
 The configuration was checked against both base mod archives: 38 processing definitions disabled, 18 unrelated recipes preserved, and all six direct chisel drop groups replaced with an intact geode. The author verified the disabled and enabled modes in-game. An isolated new 1.22.8 server world with the original mod produced 42 small and three large naturally generated geodes across 49 spawn chunk columns; the author independently confirmed restored generation in-game.
 
 The author confirmed the one-for-one original half conversion, the 10-litre liquid container and furniture crafting with andesite, granite, limestone, bauxite and sandstone. Non-andesite handbook details and rotating recipe previews are confirmed in the client. Registry checks against each supported base mod verified 120 original half pages, 1,920 furniture recipe variants, 2,787 base-mod creative entries and 794 Geode Craft creative entries with no duplicate tab memberships. The author confirmed both creative tabs, corrected mineral-find inventory orientation and the repaired rotten-wood display stands in-game.
+
+The author successfully assembled and operated the separate finishing station, crafted all three abrasive grades, verified flush pad mounting, both clamp sizes, the multiple reservoir container types, the tap and visible water flow, the hand crank, the wet-abrasion effects and final audio balance. The main project builds without warnings or errors. Isolated native server tests verified 56 station variants and four-direction assembly/removal, pad state and attribute persistence, 16 clamp/specimen tests, the three water types, 10-litre capacity and exact simulated drain timing, continuous crank phase, coast, clamp interlocks and wet abrasion gates. Optional Toolsmith recipes were checked with an isolated fixture, not the actual mod. The station currently simulates the physical workflow and audiovisual feedback; per-specimen finishing progress, surface changes, pad wear, polishing and mechanical power remain future development.

@@ -123,5 +123,39 @@
       "z": 0
     },
     "scale": 1
+  },
+  "crushingPropsByType": {
+    "*-fragment-quartz": {
+      "crushedStack": {
+        "type": "item",
+        "code": "game:crushed-quartz",
+        "stacksize": 1
+      },
+      "hardnessTier": 2
+    },
+    "*-fragment-amethyst": {
+      "crushedStack": {
+        "type": "item",
+        "code": "game:crushed-quartz",
+        "stacksize": 1
+      },
+      "hardnessTier": 2
+    },
+    "*-fragment-rosequartz": {
+      "crushedStack": {
+        "type": "item",
+        "code": "game:crushed-quartz",
+        "stacksize": 1
+      },
+      "hardnessTier": 2
+    },
+    "*-fragment-smokyquartz": {
+      "crushedStack": {
+        "type": "item",
+        "code": "game:crushed-quartz",
+        "stacksize": 1
+      },
+      "hardnessTier": 2
+    }
   }
 }

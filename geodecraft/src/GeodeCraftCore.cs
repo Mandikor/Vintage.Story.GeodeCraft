@@ -16,6 +16,8 @@ namespace geodecraft.src
         public override void Start(ICoreAPI api)
         {
             api.RegisterBlockClass("GeodeCraftWorktable", typeof(BlockGeodeWorktable));
+            api.RegisterBlockClass("GeodeCraftFinishingTable", typeof(BlockGeodeFinishingTable));
+            api.RegisterBlockEntityClass("GeodeCraftFinishingTableEntity", typeof(BlockEntityGeodeFinishingTable));
             api.RegisterBlockClass("GeodeCraftWorktableBase", typeof(BlockGeodeWorktableBase));
             api.RegisterBlockClass("GeodeCraftWorktableMounted", typeof(BlockGeodeWorktableMounted));
             api.RegisterBlockClass("GeodeCraftLegacyWorktableBase", typeof(BlockLegacyGeodeWorktableBase));
@@ -45,6 +47,7 @@ namespace geodecraft.src
             // Recipes and collectible definitions are registered by the server
             // and synchronized by the game. Do not read a client-local switch.
             if (api.Side != EnumAppSide.Server) return;
+            ToolsmithAbrasives.Apply(api);
             if (!GeodeCraftConfig.Load(api))
                 OriginalGeodeProcessing.Apply(api);
             else

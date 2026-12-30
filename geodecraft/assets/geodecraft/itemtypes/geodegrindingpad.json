@@ -1,0 +1,76 @@
+{
+  "code": "geodegrindingpad",
+  "variantgroups": [
+    {
+      "code": "grade",
+      "states": [
+        "sand",
+        "quartz",
+        "flint"
+      ]
+    }
+  ],
+  "shape": {
+    "base": "geodecraft:item/geodegrindingpad"
+  },
+  "texturesByType": {
+    "*-sand": {
+      "paper": {
+        "base": "game:block/wood/crate/label-empty"
+      },
+      "abrasive": {
+        "base": "game:block/stone/rock/sandstone1"
+      }
+    },
+    "*-quartz": {
+      "paper": {
+        "base": "game:block/wood/crate/label-empty"
+      },
+      "abrasive": {
+        "base": "game:block/stone/rock/whitemarble1"
+      }
+    },
+    "*-flint": {
+      "paper": {
+        "base": "game:block/wood/crate/label-empty"
+      },
+      "abrasive": {
+        "base": "game:item/resource/crushed/lime"
+      }
+    }
+  },
+  "creativeinventory": {
+    "geodecraft": [
+      "*"
+    ]
+  },
+  "maxstacksize": 8,
+  "attributes": {
+    "handbook": {
+      "groupBy": [
+        "geodegrindingpad-*"
+      ]
+    },
+    "displaycaseable": true,
+    "shelvable": true
+  },
+  "guiTransform": {
+    "rotation": {
+      "x": 150,
+      "y": -38,
+      "z": 0
+    },
+    "scale": 1.2,
+    "origin": {
+      "x": 0.5,
+      "y": 0.05,
+      "z": 0.5
+    }
+  },
+  "groundTransform": {
+    "scale": 1
+  },
+  "tpHandTransform": {
+    "scale": 0.65
+  }
+}

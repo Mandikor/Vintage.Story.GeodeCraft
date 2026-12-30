@@ -1,0 +1,171 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textures": {
+    "brassrim": "game:block/metal/tarnished/brass",
+    "pad-flint": "game:item/resource/crushed/lime"
+  },
+  "elements": [
+    {
+      "name": "small-flat-insert-carrier",
+      "from": [
+        5.0,
+        13.72,
+        5.0
+      ],
+      "to": [
+        11.0,
+        15.75,
+        11.0
+      ],
+      "rotationOrigin": [
+        5.0,
+        13.72,
+        5.0
+      ],
+      "faces": {
+        "north": {
+          "autoUv": false,
+          "uv": [
+            0,
+            0,
+            5.999999999999999,
+            1.7300000000000002
+          ],
+          "texture": "#brassrim"
+        },
+        "south": {
+          "autoUv": false,
+          "uv": [
+            0,
+            0,
+            5.999999999999999,
+            1.7300000000000002
+          ],
+          "texture": "#brassrim"
+        },
+        "east": {
+          "autoUv": false,
+          "uv": [
+            0,
+            0,
+            6,
+            1.7300000000000002
+          ],
+          "texture": "#brassrim"
+        },
+        "west": {
+          "autoUv": false,
+          "uv": [
+            0,
+            0,
+            6,
+            1.7300000000000002
+          ],
+          "texture": "#brassrim"
+        },
+        "up": {
+          "autoUv": false,
+          "uv": [
+            0,
+            0,
+            5.999999999999999,
+            6
+          ],
+          "texture": "#brassrim"
+        },
+        "down": {
+          "autoUv": false,
+          "uv": [
+            0,
+            0,
+            5.999999999999999,
+            6
+          ],
+          "texture": "#brassrim"
+        }
+      }
+    },
+    {
+      "name": "small-flat-insert-abrasive",
+      "from": [
+        5.0,
+        15.75,
+        5.0
+      ],
+      "to": [
+        11.0,
+        15.9,
+        11.0
+      ],
+      "rotationOrigin": [
+        5.0,
+        15.75,
+        5.0
+      ],
+      "faces": {
+        "north": {
+          "autoUv": false,
+          "uv": [
+            0,
+            0,
+            5.999999999999999,
+            0.44999999999999973
+          ],
+          "texture": "#pad-flint"
+        },
+        "south": {
+          "autoUv": false,
+          "uv": [
+            0,
+            0,
+            5.999999999999999,
+            0.44999999999999973
+          ],
+          "texture": "#pad-flint"
+        },
+        "east": {
+          "autoUv": false,
+          "uv": [
+            0,
+            0,
+            6,
+            0.44999999999999973
+          ],
+          "texture": "#pad-flint"
+        },
+        "west": {
+          "autoUv": false,
+          "uv": [
+            0,
+            0,
+            6,
+            0.44999999999999973
+          ],
+          "texture": "#pad-flint"
+        },
+        "up": {
+          "autoUv": false,
+          "uv": [
+            0,
+            0,
+            5.999999999999999,
+            6
+          ],
+          "texture": "#pad-flint"
+        },
+        "down": {
+          "autoUv": false,
+          "uv": [
+            0,
+            0,
+            5.999999999999999,
+            6
+          ],
+          "texture": "#pad-flint",
+          "enabled": false
+        }
+      }
+    }
+  ]
+}

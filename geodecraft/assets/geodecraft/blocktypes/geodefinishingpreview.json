@@ -1,0 +1,928 @@
+{
+  "code": "geodefinishingpreview",
+  "drawtype": "json",
+  "blockmaterial": "Wood",
+  "variantgroups": [
+    {
+      "code": "state",
+      "states": [
+        "empty",
+        "loaded",
+        "small"
+      ]
+    },
+    {
+      "code": "side",
+      "loadFromProperties": "abstract/horizontalorientation"
+    }
+  ],
+  "creativeinventory": {
+    "geodecraft": [
+      "*-north"
+    ]
+  },
+  "textures": {
+    "wood": {
+      "base": "game:block/wood/debarked/oak"
+    },
+    "plank": {
+      "base": "game:block/wood/planks/oak1"
+    },
+    "darkwood": {
+      "base": "game:block/wood/planks/oak4"
+    },
+    "bronze": {
+      "base": "game:block/metal/anvil/tinbronze"
+    },
+    "brass": {
+      "base": "game:block/metal/plate/brass"
+    },
+    "brassrim": {
+      "base": "game:block/metal/tarnished/brass"
+    },
+    "axlewood": {
+      "base": "game:block/wood/planks/generic"
+    },
+    "leather": {
+      "base": "game:block/leather/plain"
+    },
+    "abrasive": {
+      "base": "game:block/stone/rock/sandstone1"
+    },
+    "water": {
+      "base": "game:block/liquid/water"
+    },
+    "geodeouter": {
+      "base": "game:block/stone/rock/granite1"
+    },
+    "crystalcolor": {
+      "base": "game:block/stone/mineral/amethyst"
+    },
+    "crystalcolorsolid": {
+      "baseByType": {
+        "*-small-*": "geodesandgemstones:block/smallgeodes/crystaltypes/amethyst",
+        "*": "geodesandgemstones:block/giantgeodes/crystaltypes/amethyst"
+      }
+    },
+    "bucket-string": {
+      "base": "game:block/cloth/burlap/string"
+    },
+    "bucket-blackbronze2": {
+      "base": "game:block/metal/sheet/blackbronze2"
+    },
+    "bucket-sides": {
+      "base": "game:block/wood/bucket/sides"
+    },
+    "bucket-charred": {
+      "base": "game:block/wood/charred"
+    },
+    "bucket-aged": {
+      "base": "game:block/wood/debarked/aged"
+    },
+    "copperchute": {
+      "base": "game:block/metal/sheet/copper1"
+    }
+  },
+  "maxStackSize": 1,
+  "resistance": 2.5,
+  "replaceable": 600,
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "sideao": {
+    "all": false
+  },
+  "sounds": {
+    "hit": "game:block/planks",
+    "break": "game:block/planks",
+    "walk": "game:walk/wood",
+    "place": "game:block/planks"
+  },
+  "attributes": {
+    "handbook": {
+      "exclude": true
+    }
+  },
+  "guiTransform": {
+    "origin": {
+      "z": 0.5,
+      "y": 0.65,
+      "x": 1
+    },
+    "scale": 0.45,
+    "rotation": {
+      "z": 0,
+      "y": 30,
+      "x": -30
+    }
+  },
+  "shapeByType": {
+    "*-empty-north": {
+      "rotateY": 0,
+      "base": "geodecraft:block/geodefinishingpreview-empty"
+    },
+    "*-loaded-north": {
+      "rotateY": 0,
+      "base": "geodecraft:block/geodefinishingpreview-loaded"
+    },
+    "*-empty-east": {
+      "rotateY": 270,
+      "base": "geodecraft:block/geodefinishingpreview-empty"
+    },
+    "*-loaded-east": {
+      "rotateY": 270,
+      "base": "geodecraft:block/geodefinishingpreview-loaded"
+    },
+    "*-empty-south": {
+      "rotateY": 180,
+      "base": "geodecraft:block/geodefinishingpreview-empty"
+    },
+    "*-loaded-south": {
+      "rotateY": 180,
+      "base": "geodecraft:block/geodefinishingpreview-loaded"
+    },
+    "*-empty-west": {
+      "rotateY": 90,
+      "base": "geodecraft:block/geodefinishingpreview-empty"
+    },
+    "*-loaded-west": {
+      "rotateY": 90,
+      "base": "geodecraft:block/geodefinishingpreview-loaded"
+    },
+    "*-small-north": {
+      "base": "geodecraft:block/geodefinishingpreview-small",
+      "rotateY": 0
+    },
+    "*-small-east": {
+      "base": "geodecraft:block/geodefinishingpreview-small",
+      "rotateY": 270
+    },
+    "*-small-south": {
+      "base": "geodecraft:block/geodefinishingpreview-small",
+      "rotateY": 180
+    },
+    "*-small-west": {
+      "base": "geodecraft:block/geodefinishingpreview-small",
+      "rotateY": 90
+    }
+  },
+  "collisionSelectionBoxesByType": {
+    "*-empty-north": [
+      {
+        "x1": 0.025,
+        "y1": 0,
+        "z1": 0.025,
+        "x2": 1.975,
+        "y2": 0.77,
+        "z2": 0.975
+      },
+      {
+        "x1": 0.05,
+        "y1": 0.77,
+        "z1": 0.05,
+        "x2": 0.95,
+        "y2": 1,
+        "z2": 0.95
+      },
+      {
+        "x1": 1.07,
+        "y1": 0.77,
+        "z1": 0.39,
+        "x2": 1.29,
+        "y2": 1.64,
+        "z2": 0.61
+      },
+      {
+        "x1": 1.52,
+        "y1": 0.77,
+        "z1": 0.075,
+        "x2": 1.98,
+        "y2": 1.49,
+        "z2": 0.5
+      },
+      {
+        "x1": 1.045,
+        "y1": 0.77,
+        "z1": 0.04,
+        "x2": 1.97,
+        "y2": 0.83,
+        "z2": 0.97
+      },
+      {
+        "x1": 1.09,
+        "y1": 1.43,
+        "z1": 0.39,
+        "x2": 1.92,
+        "y2": 1.68,
+        "z2": 0.61
+      }
+    ],
+    "*-loaded-north": [
+      {
+        "x1": 0.025,
+        "y1": 0,
+        "z1": 0.025,
+        "x2": 1.975,
+        "y2": 0.77,
+        "z2": 0.975
+      },
+      {
+        "x1": 0.05,
+        "y1": 0.77,
+        "z1": 0.05,
+        "x2": 0.95,
+        "y2": 1,
+        "z2": 0.95
+      },
+      {
+        "x1": 1.07,
+        "y1": 0.77,
+        "z1": 0.39,
+        "x2": 1.29,
+        "y2": 1.64,
+        "z2": 0.61
+      },
+      {
+        "x1": 1.52,
+        "y1": 0.77,
+        "z1": 0.075,
+        "x2": 1.98,
+        "y2": 1.49,
+        "z2": 0.5
+      },
+      {
+        "x1": 1.045,
+        "y1": 0.77,
+        "z1": 0.04,
+        "x2": 1.97,
+        "y2": 0.83,
+        "z2": 0.97
+      },
+      {
+        "x1": 0.12,
+        "y1": 0.99,
+        "z1": 0.12,
+        "x2": 0.88,
+        "y2": 1.38,
+        "z2": 0.88
+      },
+      {
+        "x1": 0.43,
+        "y1": 1.37,
+        "z1": 0.39,
+        "x2": 1.25,
+        "y2": 1.68,
+        "z2": 0.61
+      }
+    ],
+    "*-empty-east": [
+      {
+        "x1": 0.025,
+        "y1": 0,
+        "z1": 0.025,
+        "x2": 0.975,
+        "y2": 0.77,
+        "z2": 1.975
+      },
+      {
+        "x1": 0.05,
+        "y1": 0.77,
+        "z1": 0.05,
+        "x2": 0.95,
+        "y2": 1,
+        "z2": 0.95
+      },
+      {
+        "x1": 0.39,
+        "y1": 0.77,
+        "z1": 1.07,
+        "x2": 0.61,
+        "y2": 1.64,
+        "z2": 1.29
+      },
+      {
+        "x1": 0.5,
+        "y1": 0.77,
+        "z1": 1.52,
+        "x2": 0.925,
+        "y2": 1.49,
+        "z2": 1.98
+      },
+      {
+        "x1": 0.03,
+        "y1": 0.77,
+        "z1": 1.045,
+        "x2": 0.96,
+        "y2": 0.83,
+        "z2": 1.97
+      },
+      {
+        "x1": 0.39,
+        "y1": 1.43,
+        "z1": 1.09,
+        "x2": 0.61,
+        "y2": 1.68,
+        "z2": 1.92
+      }
+    ],
+    "*-loaded-east": [
+      {
+        "x1": 0.025,
+        "y1": 0,
+        "z1": 0.025,
+        "x2": 0.975,
+        "y2": 0.77,
+        "z2": 1.975
+      },
+      {
+        "x1": 0.05,
+        "y1": 0.77,
+        "z1": 0.05,
+        "x2": 0.95,
+        "y2": 1,
+        "z2": 0.95
+      },
+      {
+        "x1": 0.39,
+        "y1": 0.77,
+        "z1": 1.07,
+        "x2": 0.61,
+        "y2": 1.64,
+        "z2": 1.29
+      },
+      {
+        "x1": 0.5,
+        "y1": 0.77,
+        "z1": 1.52,
+        "x2": 0.925,
+        "y2": 1.49,
+        "z2": 1.98
+      },
+      {
+        "x1": 0.03,
+        "y1": 0.77,
+        "z1": 1.045,
+        "x2": 0.96,
+        "y2": 0.83,
+        "z2": 1.97
+      },
+      {
+        "x1": 0.12,
+        "y1": 0.99,
+        "z1": 0.12,
+        "x2": 0.88,
+        "y2": 1.38,
+        "z2": 0.88
+      },
+      {
+        "x1": 0.39,
+        "y1": 1.37,
+        "z1": 0.43,
+        "x2": 0.61,
+        "y2": 1.68,
+        "z2": 1.25
+      }
+    ],
+    "*-empty-south": [
+      {
+        "x1": -0.975,
+        "y1": 0,
+        "z1": 0.025,
+        "x2": 0.975,
+        "y2": 0.77,
+        "z2": 0.975
+      },
+      {
+        "x1": 0.05,
+        "y1": 0.77,
+        "z1": 0.05,
+        "x2": 0.95,
+        "y2": 1,
+        "z2": 0.95
+      },
+      {
+        "x1": -0.29,
+        "y1": 0.77,
+        "z1": 0.39,
+        "x2": -0.07,
+        "y2": 1.64,
+        "z2": 0.61
+      },
+      {
+        "x1": -0.98,
+        "y1": 0.77,
+        "z1": 0.5,
+        "x2": -0.52,
+        "y2": 1.49,
+        "z2": 0.925
+      },
+      {
+        "x1": -0.97,
+        "y1": 0.77,
+        "z1": 0.03,
+        "x2": -0.045,
+        "y2": 0.83,
+        "z2": 0.96
+      },
+      {
+        "x1": -0.92,
+        "y1": 1.43,
+        "z1": 0.39,
+        "x2": -0.09,
+        "y2": 1.68,
+        "z2": 0.61
+      }
+    ],
+    "*-loaded-south": [
+      {
+        "x1": -0.975,
+        "y1": 0,
+        "z1": 0.025,
+        "x2": 0.975,
+        "y2": 0.77,
+        "z2": 0.975
+      },
+      {
+        "x1": 0.05,
+        "y1": 0.77,
+        "z1": 0.05,
+        "x2": 0.95,
+        "y2": 1,
+        "z2": 0.95
+      },
+      {
+        "x1": -0.29,
+        "y1": 0.77,
+        "z1": 0.39,
+        "x2": -0.07,
+        "y2": 1.64,
+        "z2": 0.61
+      },
+      {
+        "x1": -0.98,
+        "y1": 0.77,
+        "z1": 0.5,
+        "x2": -0.52,
+        "y2": 1.49,
+        "z2": 0.925
+      },
+      {
+        "x1": -0.97,
+        "y1": 0.77,
+        "z1": 0.03,
+        "x2": -0.045,
+        "y2": 0.83,
+        "z2": 0.96
+      },
+      {
+        "x1": 0.12,
+        "y1": 0.99,
+        "z1": 0.12,
+        "x2": 0.88,
+        "y2": 1.38,
+        "z2": 0.88
+      },
+      {
+        "x1": -0.25,
+        "y1": 1.37,
+        "z1": 0.39,
+        "x2": 0.57,
+        "y2": 1.68,
+        "z2": 0.61
+      }
+    ],
+    "*-empty-west": [
+      {
+        "x1": 0.025,
+        "y1": 0,
+        "z1": -0.975,
+        "x2": 0.975,
+        "y2": 0.77,
+        "z2": 0.975
+      },
+      {
+        "x1": 0.05,
+        "y1": 0.77,
+        "z1": 0.05,
+        "x2": 0.95,
+        "y2": 1,
+        "z2": 0.95
+      },
+      {
+        "x1": 0.39,
+        "y1": 0.77,
+        "z1": -0.29,
+        "x2": 0.61,
+        "y2": 1.64,
+        "z2": -0.07
+      },
+      {
+        "x1": 0.075,
+        "y1": 0.77,
+        "z1": -0.98,
+        "x2": 0.5,
+        "y2": 1.49,
+        "z2": -0.52
+      },
+      {
+        "x1": 0.04,
+        "y1": 0.77,
+        "z1": -0.97,
+        "x2": 0.97,
+        "y2": 0.83,
+        "z2": -0.045
+      },
+      {
+        "x1": 0.39,
+        "y1": 1.43,
+        "z1": -0.92,
+        "x2": 0.61,
+        "y2": 1.68,
+        "z2": -0.09
+      }
+    ],
+    "*-loaded-west": [
+      {
+        "x1": 0.025,
+        "y1": 0,
+        "z1": -0.975,
+        "x2": 0.975,
+        "y2": 0.77,
+        "z2": 0.975
+      },
+      {
+        "x1": 0.05,
+        "y1": 0.77,
+        "z1": 0.05,
+        "x2": 0.95,
+        "y2": 1,
+        "z2": 0.95
+      },
+      {
+        "x1": 0.39,
+        "y1": 0.77,
+        "z1": -0.29,
+        "x2": 0.61,
+        "y2": 1.64,
+        "z2": -0.07
+      },
+      {
+        "x1": 0.075,
+        "y1": 0.77,
+        "z1": -0.98,
+        "x2": 0.5,
+        "y2": 1.49,
+        "z2": -0.52
+      },
+      {
+        "x1": 0.04,
+        "y1": 0.77,
+        "z1": -0.97,
+        "x2": 0.97,
+        "y2": 0.83,
+        "z2": -0.045
+      },
+      {
+        "x1": 0.12,
+        "y1": 0.99,
+        "z1": 0.12,
+        "x2": 0.88,
+        "y2": 1.38,
+        "z2": 0.88
+      },
+      {
+        "x1": 0.39,
+        "y1": 1.37,
+        "z1": -0.25,
+        "x2": 0.61,
+        "y2": 1.68,
+        "z2": 0.57
+      }
+    ],
+    "*-small-north": [
+      {
+        "x1": 0.025,
+        "y1": 0,
+        "z1": 0.025,
+        "x2": 1.975,
+        "y2": 0.77,
+        "z2": 0.975
+      },
+      {
+        "x1": 0.05,
+        "y1": 0.77,
+        "z1": 0.05,
+        "x2": 0.95,
+        "y2": 1,
+        "z2": 0.95
+      },
+      {
+        "x1": 1.07,
+        "y1": 0.77,
+        "z1": 0.39,
+        "x2": 1.29,
+        "y2": 1.64,
+        "z2": 0.61
+      },
+      {
+        "x1": 1.52,
+        "y1": 0.77,
+        "z1": 0.075,
+        "x2": 1.98,
+        "y2": 1.49,
+        "z2": 0.5
+      },
+      {
+        "x1": 1.045,
+        "y1": 0.77,
+        "z1": 0.04,
+        "x2": 1.97,
+        "y2": 0.83,
+        "z2": 0.97
+      },
+      {
+        "x1": 0.375,
+        "y1": 0.99375,
+        "z1": 0.375,
+        "x2": 0.625,
+        "y2": 1.12,
+        "z2": 0.625
+      },
+      {
+        "x1": 0.43,
+        "y1": 1.37,
+        "z1": 0.39,
+        "x2": 1.25,
+        "y2": 1.68,
+        "z2": 0.61
+      },
+      {
+        "x1": 0.43,
+        "y1": 1.12,
+        "z1": 0.43,
+        "x2": 0.57,
+        "y2": 1.5,
+        "z2": 0.57
+      }
+    ],
+    "*-small-east": [
+      {
+        "x1": 0.025,
+        "y1": 0,
+        "z1": 0.025,
+        "x2": 0.975,
+        "y2": 0.77,
+        "z2": 1.975
+      },
+      {
+        "x1": 0.05,
+        "y1": 0.77,
+        "z1": 0.05,
+        "x2": 0.95,
+        "y2": 1,
+        "z2": 0.95
+      },
+      {
+        "x1": 0.39,
+        "y1": 0.77,
+        "z1": 1.07,
+        "x2": 0.61,
+        "y2": 1.64,
+        "z2": 1.29
+      },
+      {
+        "x1": 0.5,
+        "y1": 0.77,
+        "z1": 1.52,
+        "x2": 0.925,
+        "y2": 1.49,
+        "z2": 1.98
+      },
+      {
+        "x1": 0.03,
+        "y1": 0.77,
+        "z1": 1.045,
+        "x2": 0.96,
+        "y2": 0.83,
+        "z2": 1.97
+      },
+      {
+        "x1": 0.375,
+        "y1": 0.99375,
+        "z1": 0.375,
+        "x2": 0.625,
+        "y2": 1.12,
+        "z2": 0.625
+      },
+      {
+        "x1": 0.39,
+        "y1": 1.37,
+        "z1": 0.43,
+        "x2": 0.61,
+        "y2": 1.68,
+        "z2": 1.25
+      },
+      {
+        "x1": 0.43,
+        "y1": 1.12,
+        "z1": 0.43,
+        "x2": 0.57,
+        "y2": 1.5,
+        "z2": 0.57
+      }
+    ],
+    "*-small-south": [
+      {
+        "x1": -0.975,
+        "y1": 0,
+        "z1": 0.025,
+        "x2": 0.975,
+        "y2": 0.77,
+        "z2": 0.975
+      },
+      {
+        "x1": 0.05,
+        "y1": 0.77,
+        "z1": 0.05,
+        "x2": 0.95,
+        "y2": 1,
+        "z2": 0.95
+      },
+      {
+        "x1": -0.29,
+        "y1": 0.77,
+        "z1": 0.39,
+        "x2": -0.07,
+        "y2": 1.64,
+        "z2": 0.61
+      },
+      {
+        "x1": -0.98,
+        "y1": 0.77,
+        "z1": 0.5,
+        "x2": -0.52,
+        "y2": 1.49,
+        "z2": 0.925
+      },
+      {
+        "x1": -0.97,
+        "y1": 0.77,
+        "z1": 0.03,
+        "x2": -0.045,
+        "y2": 0.83,
+        "z2": 0.96
+      },
+      {
+        "x1": 0.375,
+        "y1": 0.99375,
+        "z1": 0.375,
+        "x2": 0.625,
+        "y2": 1.12,
+        "z2": 0.625
+      },
+      {
+        "x1": -0.25,
+        "y1": 1.37,
+        "z1": 0.39,
+        "x2": 0.57,
+        "y2": 1.68,
+        "z2": 0.61
+      },
+      {
+        "x1": 0.43,
+        "y1": 1.12,
+        "z1": 0.43,
+        "x2": 0.57,
+        "y2": 1.5,
+        "z2": 0.57
+      }
+    ],
+    "*-small-west": [
+      {
+        "x1": 0.025,
+        "y1": 0,
+        "z1": -0.975,
+        "x2": 0.975,
+        "y2": 0.77,
+        "z2": 0.975
+      },
+      {
+        "x1": 0.05,
+        "y1": 0.77,
+        "z1": 0.05,
+        "x2": 0.95,
+        "y2": 1,
+        "z2": 0.95
+      },
+      {
+        "x1": 0.39,
+        "y1": 0.77,
+        "z1": -0.29,
+        "x2": 0.61,
+        "y2": 1.64,
+        "z2": -0.07
+      },
+      {
+        "x1": 0.075,
+        "y1": 0.77,
+        "z1": -0.98,
+        "x2": 0.5,
+        "y2": 1.49,
+        "z2": -0.52
+      },
+      {
+        "x1": 0.04,
+        "y1": 0.77,
+        "z1": -0.97,
+        "x2": 0.97,
+        "y2": 0.83,
+        "z2": -0.045
+      },
+      {
+        "x1": 0.375,
+        "y1": 0.99375,
+        "z1": 0.375,
+        "x2": 0.625,
+        "y2": 1.12,
+        "z2": 0.625
+      },
+      {
+        "x1": 0.39,
+        "y1": 1.37,
+        "z1": -0.25,
+        "x2": 0.61,
+        "y2": 1.68,
+        "z2": 0.57
+      },
+      {
+        "x1": 0.43,
+        "y1": 1.12,
+        "z1": 0.43,
+        "x2": 0.57,
+        "y2": 1.5,
+        "z2": 0.57
+      }
+    ]
+  },
+  "behaviors": [
+    {
+      "properties": {
+        "dropBlockFace": "north"
+      },
+      "name": "HorizontalOrientable"
+    },
+    {
+      "propertiesByType": {
+        "*-north": {
+          "sizez": 1,
+          "sizex": 2,
+          "offsetHitboxes": true,
+          "cposition": {
+            "z": 0,
+            "y": 0,
+            "x": 0
+          },
+          "sizey": 2
+        },
+        "*-east": {
+          "sizez": 2,
+          "sizex": 1,
+          "offsetHitboxes": true,
+          "cposition": {
+            "z": 0,
+            "y": 0,
+            "x": 0
+          },
+          "sizey": 2
+        },
+        "*-south": {
+          "sizez": 1,
+          "sizex": 2,
+          "offsetHitboxes": true,
+          "cposition": {
+            "z": 0,
+            "y": 0,
+            "x": 1
+          },
+          "sizey": 2
+        },
+        "*-west": {
+          "sizez": 2,
+          "sizex": 1,
+          "offsetHitboxes": true,
+          "cposition": {
+            "z": 1,
+            "y": 0,
+            "x": 0
+          },
+          "sizey": 2
+        }
+      },
+      "name": "Multiblock"
+    }
+  ]
+}

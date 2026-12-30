@@ -1,0 +1,170 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textures": {
+    "paper": "game:block/wood/crate/label-empty",
+    "abrasive": "game:block/stone/rock/sandstone1"
+  },
+  "elements": [
+    {
+      "name": "parchment",
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        0.18,
+        13
+      ],
+      "rotationOrigin": [
+        3,
+        0,
+        3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#paper",
+          "uv": [
+            0,
+            0,
+            10,
+            0.18
+          ],
+          "autoUv": false
+        },
+        "south": {
+          "texture": "#paper",
+          "uv": [
+            0,
+            0,
+            10,
+            0.18
+          ],
+          "autoUv": false
+        },
+        "east": {
+          "texture": "#paper",
+          "uv": [
+            0,
+            0,
+            10,
+            0.18
+          ],
+          "autoUv": false
+        },
+        "west": {
+          "texture": "#paper",
+          "uv": [
+            0,
+            0,
+            10,
+            0.18
+          ],
+          "autoUv": false
+        },
+        "up": {
+          "texture": "#paper",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "autoUv": false
+        },
+        "down": {
+          "texture": "#paper",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "autoUv": false
+        }
+      }
+    },
+    {
+      "name": "abrasive-coating",
+      "from": [
+        3.15,
+        0.18,
+        3.15
+      ],
+      "to": [
+        12.85,
+        0.3,
+        12.85
+      ],
+      "rotationOrigin": [
+        3.15,
+        0.18,
+        3.15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#abrasive",
+          "uv": [
+            0,
+            0,
+            9.7,
+            0.12
+          ],
+          "autoUv": false
+        },
+        "south": {
+          "texture": "#abrasive",
+          "uv": [
+            0,
+            0,
+            9.7,
+            0.12
+          ],
+          "autoUv": false
+        },
+        "east": {
+          "texture": "#abrasive",
+          "uv": [
+            0,
+            0,
+            9.7,
+            0.12
+          ],
+          "autoUv": false
+        },
+        "west": {
+          "texture": "#abrasive",
+          "uv": [
+            0,
+            0,
+            9.7,
+            0.12
+          ],
+          "autoUv": false
+        },
+        "up": {
+          "texture": "#abrasive",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "autoUv": false
+        },
+        "down": {
+          "texture": "#paper",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "autoUv": false
+        }
+      }
+    }
+  ]
+}

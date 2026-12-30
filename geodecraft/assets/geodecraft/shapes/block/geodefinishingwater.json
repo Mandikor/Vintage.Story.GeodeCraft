@@ -1,0 +1,331 @@
+{
+  "editor": {
+    "allAngles": false,
+    "entityTextureMode": false
+  },
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textures": {
+    "water": "game:block/liquid/water"
+  },
+  "textureSizes": {
+    "wood": [
+      16,
+      16
+    ],
+    "plank": [
+      16,
+      16
+    ],
+    "darkwood": [
+      16,
+      16
+    ],
+    "bronze": [
+      16,
+      16
+    ],
+    "leather": [
+      16,
+      16
+    ],
+    "stone": [
+      16,
+      16
+    ],
+    "brass": [
+      16,
+      16
+    ],
+    "brassrim": [
+      16,
+      16
+    ],
+    "axlewood": [
+      16,
+      16
+    ],
+    "abrasive": [
+      16,
+      16
+    ],
+    "water": [
+      16,
+      16
+    ],
+    "geodeouter": [
+      16,
+      16
+    ],
+    "crystalcolor": [
+      16,
+      16
+    ],
+    "crystalcolorsolid": [
+      16,
+      16
+    ],
+    "bucket-string": [
+      16,
+      16
+    ],
+    "bucket-blackbronze2": [
+      16,
+      16
+    ],
+    "bucket-sides": [
+      16,
+      16
+    ],
+    "bucket-charred": [
+      16,
+      16
+    ],
+    "bucket-aged": [
+      16,
+      16
+    ]
+  },
+  "elements": [
+    {
+      "name": "reservoir-water-middle",
+      "from": [
+        25.6,
+        21.2,
+        3.55
+      ],
+      "to": [
+        30.25,
+        21.3,
+        5.6
+      ],
+      "rotationOrigin": [
+        25.6,
+        21.2,
+        3.55
+      ],
+      "faces": {
+        "north": {
+          "texture": "#water",
+          "autoUv": false,
+          "uv": [
+            0,
+            0,
+            4.649999999999999,
+            0.10000000000000142
+          ]
+        },
+        "south": {
+          "texture": "#water",
+          "autoUv": false,
+          "uv": [
+            0,
+            0,
+            4.649999999999999,
+            0.10000000000000142
+          ]
+        },
+        "east": {
+          "texture": "#water",
+          "autoUv": false,
+          "uv": [
+            0,
+            0,
+            2.05,
+            0.10000000000000142
+          ]
+        },
+        "west": {
+          "texture": "#water",
+          "autoUv": false,
+          "uv": [
+            0,
+            0,
+            2.05,
+            0.10000000000000142
+          ]
+        },
+        "up": {
+          "texture": "#water",
+          "autoUv": false,
+          "uv": [
+            0,
+            0,
+            4.649999999999999,
+            2.05
+          ]
+        },
+        "down": {
+          "texture": "#water",
+          "autoUv": false,
+          "uv": [
+            0,
+            0,
+            4.649999999999999,
+            2.05
+          ]
+        }
+      }
+    },
+    {
+      "name": "reservoir-water-front",
+      "from": [
+        26.05,
+        21.2,
+        2.4
+      ],
+      "to": [
+        29.8,
+        21.3,
+        3.55
+      ],
+      "rotationOrigin": [
+        26.05,
+        21.2,
+        2.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#water",
+          "autoUv": false,
+          "uv": [
+            0,
+            0,
+            3.75,
+            0.10000000000000142
+          ]
+        },
+        "south": {
+          "texture": "#water",
+          "autoUv": false,
+          "uv": [
+            0,
+            0,
+            3.75,
+            0.10000000000000142
+          ]
+        },
+        "east": {
+          "texture": "#water",
+          "autoUv": false,
+          "uv": [
+            0,
+            0,
+            1.15,
+            0.10000000000000142
+          ]
+        },
+        "west": {
+          "texture": "#water",
+          "autoUv": false,
+          "uv": [
+            0,
+            0,
+            1.15,
+            0.10000000000000142
+          ]
+        },
+        "up": {
+          "texture": "#water",
+          "autoUv": false,
+          "uv": [
+            0,
+            0,
+            3.75,
+            1.15
+          ]
+        },
+        "down": {
+          "texture": "#water",
+          "autoUv": false,
+          "uv": [
+            0,
+            0,
+            3.75,
+            1.15
+          ]
+        }
+      }
+    },
+    {
+      "name": "reservoir-water-back",
+      "from": [
+        26.05,
+        21.2,
+        5.6
+      ],
+      "to": [
+        29.8,
+        21.3,
+        6.75
+      ],
+      "rotationOrigin": [
+        26.05,
+        21.2,
+        5.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#water",
+          "autoUv": false,
+          "uv": [
+            0,
+            0,
+            3.75,
+            0.10000000000000142
+          ]
+        },
+        "south": {
+          "texture": "#water",
+          "autoUv": false,
+          "uv": [
+            0,
+            0,
+            3.75,
+            0.10000000000000142
+          ]
+        },
+        "east": {
+          "texture": "#water",
+          "autoUv": false,
+          "uv": [
+            0,
+            0,
+            1.1500000000000004,
+            0.10000000000000142
+          ]
+        },
+        "west": {
+          "texture": "#water",
+          "autoUv": false,
+          "uv": [
+            0,
+            0,
+            1.1500000000000004,
+            0.10000000000000142
+          ]
+        },
+        "up": {
+          "texture": "#water",
+          "autoUv": false,
+          "uv": [
+            0,
+            0,
+            3.75,
+            1.1500000000000004
+          ]
+        },
+        "down": {
+          "texture": "#water",
+          "autoUv": false,
+          "uv": [
+            0,
+            0,
+            3.75,
+            1.1500000000000004
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -2869,652 +2869,885 @@
         13,
         8
       ],
-      "faces": {
-        "north": {
-          "texture": "#darkwood",
-          "uv": [
-            0.25,
-            4.0,
-            14.65,
-            4.72
-          ]
-        },
-        "east": {
-          "texture": "#darkwood",
-          "uv": [
-            1.75,
-            4.0,
-            7.75,
-            4.72
-          ]
-        },
-        "south": {
-          "texture": "#darkwood",
-          "uv": [
-            0.25,
-            4.0,
-            14.65,
-            4.72
-          ]
-        },
-        "west": {
-          "texture": "#darkwood",
-          "uv": [
-            1.75,
-            4.0,
-            7.75,
-            4.72
-          ]
-        },
-        "up": {
-          "texture": "#darkwood",
-          "uv": [
-            0.25,
-            2.75,
-            14.65,
-            8.75
-          ]
-        },
-        "down": {
-          "texture": "#darkwood",
-          "uv": [
-            0.25,
-            2.75,
-            14.65,
-            8.75
-          ]
-        }
-      },
+      "faces": {},
       "children": [
         {
-          "name": "turntable-sector-1",
+          "name": "turntable-round-0-0",
           "from": [
-            3.5,
-            0,
-            -4
+            5.04,
+            0.0,
+            -4.0
           ],
           "to": [
-            10.9,
+            9.36,
             0.72,
-            -1.8
+            -3.3
           ],
           "rotationOrigin": [
-            3.5,
-            0,
-            -4
+            5.04,
+            0.0,
+            -4.0
           ],
           "faces": {
-            "north": {
-              "texture": "#darkwood",
-              "uv": [
-                1.5,
-                4.0,
-                8.9,
-                4.72
-              ]
-            },
-            "east": {
-              "texture": "#darkwood",
-              "uv": [
-                2.5,
-                4.0,
-                4.7,
-                4.72
-              ]
-            },
-            "south": {
-              "texture": "#darkwood",
-              "uv": [
-                1.5,
-                4.0,
-                8.9,
-                4.72
-              ]
-            },
-            "west": {
-              "texture": "#darkwood",
-              "uv": [
-                2.5,
-                4.0,
-                4.7,
-                4.72
-              ]
-            },
             "up": {
               "texture": "#darkwood",
               "uv": [
-                1.5,
-                3.75,
-                8.9,
-                5.95
-              ]
+                5.84,
+                1.0,
+                10.16,
+                1.7
+              ],
+              "autoUv": false
             },
             "down": {
               "texture": "#darkwood",
               "uv": [
-                1.5,
-                3.75,
-                8.9,
-                5.95
-              ]
+                5.84,
+                1.0,
+                10.16,
+                1.7
+              ],
+              "autoUv": false
+            },
+            "north": {
+              "texture": "#bronze",
+              "uv": [
+                5.84,
+                4,
+                10.16,
+                4.72
+              ],
+              "autoUv": false
+            },
+            "south": {
+              "texture": "#bronze",
+              "uv": [
+                5.84,
+                4,
+                10.16,
+                4.72
+              ],
+              "autoUv": false
+            },
+            "east": {
+              "texture": "#bronze",
+              "uv": [
+                1.0,
+                4,
+                1.7,
+                4.72
+              ],
+              "autoUv": false
+            },
+            "west": {
+              "texture": "#bronze",
+              "uv": [
+                1.0,
+                4,
+                1.7,
+                4.72
+              ],
+              "autoUv": false
             }
           }
         },
         {
-          "name": "turntable-sector-2",
+          "name": "turntable-round-1-0",
           "from": [
-            1.2,
-            0,
-            -1.8
+            3.6,
+            0.0,
+            -3.3
           ],
           "to": [
-            13.2,
+            10.8,
             0.72,
-            0
+            -2.6
           ],
           "rotationOrigin": [
-            1.2,
-            0,
-            -1.8
+            3.6,
+            0.0,
+            -3.3
           ],
           "faces": {
-            "north": {
-              "texture": "#darkwood",
-              "uv": [
-                0.75,
-                4.0,
-                12.75,
-                4.72
-              ]
-            },
-            "east": {
-              "texture": "#darkwood",
-              "uv": [
-                2.5,
-                4.0,
-                4.3,
-                4.72
-              ]
-            },
-            "south": {
-              "texture": "#darkwood",
-              "uv": [
-                0.75,
-                4.0,
-                12.75,
-                4.72
-              ]
-            },
-            "west": {
-              "texture": "#darkwood",
-              "uv": [
-                2.5,
-                4.0,
-                4.3,
-                4.72
-              ]
-            },
             "up": {
               "texture": "#darkwood",
               "uv": [
-                0.75,
-                3.75,
-                12.75,
-                5.55
-              ]
+                4.4,
+                1.7,
+                11.6,
+                2.4
+              ],
+              "autoUv": false
             },
             "down": {
               "texture": "#darkwood",
               "uv": [
-                0.75,
-                3.75,
-                12.75,
-                5.55
-              ]
+                4.4,
+                1.7,
+                11.6,
+                2.4
+              ],
+              "autoUv": false
+            },
+            "north": {
+              "texture": "#bronze",
+              "uv": [
+                4.4,
+                4,
+                11.6,
+                4.72
+              ],
+              "autoUv": false
+            },
+            "south": {
+              "texture": "#bronze",
+              "uv": [
+                4.4,
+                4,
+                11.6,
+                4.72
+              ],
+              "autoUv": false
+            },
+            "east": {
+              "texture": "#bronze",
+              "uv": [
+                1.7,
+                4,
+                2.4,
+                4.72
+              ],
+              "autoUv": false
+            },
+            "west": {
+              "texture": "#bronze",
+              "uv": [
+                1.7,
+                4,
+                2.4,
+                4.72
+              ],
+              "autoUv": false
             }
           }
         },
         {
-          "name": "turntable-sector-3",
+          "name": "turntable-round-2-0",
           "from": [
-            1.2,
-            0,
-            6
+            2.16,
+            0.0,
+            -2.6
           ],
           "to": [
-            13.2,
+            12.24,
             0.72,
-            7.8
+            -1.9
           ],
           "rotationOrigin": [
-            1.2,
-            0,
-            6
+            2.16,
+            0.0,
+            -2.6
           ],
           "faces": {
-            "north": {
-              "texture": "#darkwood",
-              "uv": [
-                0.75,
-                4.0,
-                12.75,
-                4.72
-              ]
-            },
-            "east": {
-              "texture": "#darkwood",
-              "uv": [
-                2.5,
-                4.0,
-                4.3,
-                4.72
-              ]
-            },
-            "south": {
-              "texture": "#darkwood",
-              "uv": [
-                0.75,
-                4.0,
-                12.75,
-                4.72
-              ]
-            },
-            "west": {
-              "texture": "#darkwood",
-              "uv": [
-                2.5,
-                4.0,
-                4.3,
-                4.72
-              ]
-            },
             "up": {
               "texture": "#darkwood",
               "uv": [
-                0.75,
-                3.75,
-                12.75,
-                5.55
-              ]
+                2.96,
+                2.4,
+                13.04,
+                3.1
+              ],
+              "autoUv": false
             },
             "down": {
               "texture": "#darkwood",
               "uv": [
-                0.75,
-                3.75,
-                12.75,
-                5.55
-              ]
+                2.96,
+                2.4,
+                13.04,
+                3.1
+              ],
+              "autoUv": false
+            },
+            "north": {
+              "texture": "#bronze",
+              "uv": [
+                2.96,
+                4,
+                13.04,
+                4.72
+              ],
+              "autoUv": false
+            },
+            "south": {
+              "texture": "#bronze",
+              "uv": [
+                2.96,
+                4,
+                13.04,
+                4.72
+              ],
+              "autoUv": false
+            },
+            "east": {
+              "texture": "#bronze",
+              "uv": [
+                2.4,
+                4,
+                3.1,
+                4.72
+              ],
+              "autoUv": false
+            },
+            "west": {
+              "texture": "#bronze",
+              "uv": [
+                2.4,
+                4,
+                3.1,
+                4.72
+              ],
+              "autoUv": false
             }
           }
         },
         {
-          "name": "turntable-sector-4",
+          "name": "turntable-round-3-0",
           "from": [
-            3.5,
-            0,
-            7.8
+            1.44,
+            0.0,
+            -1.9
           ],
           "to": [
-            10.9,
+            12.96,
             0.72,
-            10
+            -0.5
           ],
           "rotationOrigin": [
-            3.5,
-            0,
-            7.8
+            1.44,
+            0.0,
+            -1.9
           ],
           "faces": {
-            "north": {
-              "texture": "#darkwood",
-              "uv": [
-                1.5,
-                4.0,
-                8.9,
-                4.72
-              ]
-            },
-            "east": {
-              "texture": "#darkwood",
-              "uv": [
-                2.5,
-                4.0,
-                4.7,
-                4.72
-              ]
-            },
-            "south": {
-              "texture": "#darkwood",
-              "uv": [
-                1.5,
-                4.0,
-                8.9,
-                4.72
-              ]
-            },
-            "west": {
-              "texture": "#darkwood",
-              "uv": [
-                2.5,
-                4.0,
-                4.7,
-                4.72
-              ]
-            },
             "up": {
               "texture": "#darkwood",
               "uv": [
-                1.5,
-                3.75,
-                8.9,
-                5.95
-              ]
+                2.24,
+                3.1,
+                13.76,
+                4.5
+              ],
+              "autoUv": false
             },
             "down": {
               "texture": "#darkwood",
               "uv": [
-                1.5,
-                3.75,
-                8.9,
-                5.95
-              ]
+                2.24,
+                3.1,
+                13.76,
+                4.5
+              ],
+              "autoUv": false
+            },
+            "north": {
+              "texture": "#bronze",
+              "uv": [
+                2.24,
+                4,
+                13.76,
+                4.72
+              ],
+              "autoUv": false
+            },
+            "south": {
+              "texture": "#bronze",
+              "uv": [
+                2.24,
+                4,
+                13.76,
+                4.72
+              ],
+              "autoUv": false
+            },
+            "east": {
+              "texture": "#bronze",
+              "uv": [
+                3.1,
+                4,
+                4.5,
+                4.72
+              ],
+              "autoUv": false
+            },
+            "west": {
+              "texture": "#bronze",
+              "uv": [
+                3.1,
+                4,
+                4.5,
+                4.72
+              ],
+              "autoUv": false
             }
           }
         },
         {
-          "name": "bronze-rim-front",
+          "name": "turntable-round-5-0",
           "from": [
-            3.65,
-            0.04,
-            -3.95
+            0.72,
+            0.0,
+            -0.5
           ],
           "to": [
-            10.75,
-            0.62,
-            -3.72
+            13.68,
+            0.72,
+            0.9
           ],
           "rotationOrigin": [
-            3.65,
-            0.04,
-            -3.95
+            0.72,
+            0.0,
+            -0.5
           ],
           "faces": {
+            "up": {
+              "texture": "#darkwood",
+              "uv": [
+                1.52,
+                4.5,
+                14.48,
+                5.9
+              ],
+              "autoUv": false
+            },
+            "down": {
+              "texture": "#darkwood",
+              "uv": [
+                1.52,
+                4.5,
+                14.48,
+                5.9
+              ],
+              "autoUv": false
+            },
             "north": {
               "texture": "#bronze",
               "uv": [
-                1.5,
-                4.0,
-                8.6,
-                4.58
-              ]
-            },
-            "east": {
-              "texture": "#bronze",
-              "uv": [
-                3.0,
-                4.0,
-                3.23,
-                4.58
-              ]
+                1.52,
+                4,
+                14.48,
+                4.72
+              ],
+              "autoUv": false
             },
             "south": {
               "texture": "#bronze",
               "uv": [
-                1.5,
-                4.0,
-                8.6,
-                4.58
-              ]
+                1.52,
+                4,
+                14.48,
+                4.72
+              ],
+              "autoUv": false
+            },
+            "east": {
+              "texture": "#bronze",
+              "uv": [
+                4.5,
+                4,
+                5.9,
+                4.72
+              ],
+              "autoUv": false
             },
             "west": {
               "texture": "#bronze",
               "uv": [
-                3.0,
-                4.0,
-                3.23,
-                4.58
-              ]
-            },
-            "up": {
-              "texture": "#bronze",
-              "uv": [
-                1.5,
-                4.25,
-                8.6,
-                4.48
-              ]
-            },
-            "down": {
-              "texture": "#bronze",
-              "uv": [
-                1.5,
-                4.25,
-                8.6,
-                4.48
-              ]
+                4.5,
+                4,
+                5.9,
+                4.72
+              ],
+              "autoUv": false
             }
           }
         },
         {
-          "name": "bronze-rim-rear",
+          "name": "turntable-round-7-0",
           "from": [
-            3.65,
-            0.04,
-            9.72
+            0.0,
+            0.0,
+            0.9
           ],
           "to": [
-            10.75,
-            0.62,
-            9.95
+            14.4,
+            0.72,
+            5.1
           ],
           "rotationOrigin": [
-            3.65,
-            0.04,
-            9.72
+            0.0,
+            0.0,
+            0.9
           ],
           "faces": {
+            "up": {
+              "texture": "#darkwood",
+              "uv": [
+                0.8,
+                5.9,
+                15.2,
+                10.1
+              ],
+              "autoUv": false
+            },
+            "down": {
+              "texture": "#darkwood",
+              "uv": [
+                0.8,
+                5.9,
+                15.2,
+                10.1
+              ],
+              "autoUv": false
+            },
             "north": {
               "texture": "#bronze",
               "uv": [
-                1.5,
-                4.0,
-                8.6,
-                4.58
-              ]
-            },
-            "east": {
-              "texture": "#bronze",
-              "uv": [
-                3.0,
-                4.0,
-                3.23,
-                4.58
-              ]
+                0.8,
+                4,
+                15.2,
+                4.72
+              ],
+              "autoUv": false
             },
             "south": {
               "texture": "#bronze",
               "uv": [
-                1.5,
-                4.0,
-                8.6,
-                4.58
-              ]
+                0.8,
+                4,
+                15.2,
+                4.72
+              ],
+              "autoUv": false
+            },
+            "east": {
+              "texture": "#bronze",
+              "uv": [
+                5.9,
+                4,
+                10.1,
+                4.72
+              ],
+              "autoUv": false
             },
             "west": {
               "texture": "#bronze",
               "uv": [
-                3.0,
-                4.0,
-                3.23,
-                4.58
-              ]
-            },
-            "up": {
-              "texture": "#bronze",
-              "uv": [
-                1.5,
-                4.25,
-                8.6,
-                4.48
-              ]
-            },
-            "down": {
-              "texture": "#bronze",
-              "uv": [
-                1.5,
-                4.25,
-                8.6,
-                4.48
-              ]
+                5.9,
+                4,
+                10.1,
+                4.72
+              ],
+              "autoUv": false
             }
           }
         },
         {
-          "name": "bronze-rim-left",
+          "name": "turntable-round-13-0",
           "from": [
-            0.02,
-            0.04,
-            0.05
+            0.72,
+            0.0,
+            5.1
           ],
           "to": [
-            0.3,
-            0.62,
-            5.95
+            13.68,
+            0.72,
+            6.5
           ],
           "rotationOrigin": [
-            0.02,
-            0.04,
-            0.05
+            0.72,
+            0.0,
+            5.1
           ],
           "faces": {
+            "up": {
+              "texture": "#darkwood",
+              "uv": [
+                1.52,
+                10.1,
+                14.48,
+                11.5
+              ],
+              "autoUv": false
+            },
+            "down": {
+              "texture": "#darkwood",
+              "uv": [
+                1.52,
+                10.1,
+                14.48,
+                11.5
+              ],
+              "autoUv": false
+            },
             "north": {
               "texture": "#bronze",
               "uv": [
-                3.0,
-                4.0,
-                3.28,
-                4.58
-              ]
-            },
-            "east": {
-              "texture": "#bronze",
-              "uv": [
-                1.75,
-                4.0,
-                7.65,
-                4.58
-              ]
+                1.52,
+                4,
+                14.48,
+                4.72
+              ],
+              "autoUv": false
             },
             "south": {
               "texture": "#bronze",
               "uv": [
-                3.0,
-                4.0,
-                3.28,
-                4.58
-              ]
+                1.52,
+                4,
+                14.48,
+                4.72
+              ],
+              "autoUv": false
+            },
+            "east": {
+              "texture": "#bronze",
+              "uv": [
+                10.1,
+                4,
+                11.5,
+                4.72
+              ],
+              "autoUv": false
             },
             "west": {
               "texture": "#bronze",
               "uv": [
-                1.75,
-                4.0,
-                7.65,
-                4.58
-              ]
-            },
-            "up": {
-              "texture": "#bronze",
-              "uv": [
-                3.0,
-                2.75,
-                3.28,
-                8.65
-              ]
-            },
-            "down": {
-              "texture": "#bronze",
-              "uv": [
-                3.0,
-                2.75,
-                3.28,
-                8.65
-              ]
+                10.1,
+                4,
+                11.5,
+                4.72
+              ],
+              "autoUv": false
             }
           }
         },
         {
-          "name": "bronze-rim-right",
+          "name": "turntable-round-15-0",
           "from": [
-            14.1,
-            0.04,
-            0.05
+            1.44,
+            0.0,
+            6.5
           ],
           "to": [
-            14.38,
-            0.62,
-            5.95
+            12.96,
+            0.72,
+            7.9
           ],
           "rotationOrigin": [
-            14.1,
-            0.04,
-            0.05
+            1.44,
+            0.0,
+            6.5
           ],
           "faces": {
+            "up": {
+              "texture": "#darkwood",
+              "uv": [
+                2.24,
+                11.5,
+                13.76,
+                12.9
+              ],
+              "autoUv": false
+            },
+            "down": {
+              "texture": "#darkwood",
+              "uv": [
+                2.24,
+                11.5,
+                13.76,
+                12.9
+              ],
+              "autoUv": false
+            },
             "north": {
               "texture": "#bronze",
               "uv": [
-                3.0,
-                4.0,
-                3.28,
-                4.58
-              ]
-            },
-            "east": {
-              "texture": "#bronze",
-              "uv": [
-                1.75,
-                4.0,
-                7.65,
-                4.58
-              ]
+                2.24,
+                4,
+                13.76,
+                4.72
+              ],
+              "autoUv": false
             },
             "south": {
               "texture": "#bronze",
               "uv": [
-                3.0,
-                4.0,
-                3.28,
-                4.58
-              ]
+                2.24,
+                4,
+                13.76,
+                4.72
+              ],
+              "autoUv": false
+            },
+            "east": {
+              "texture": "#bronze",
+              "uv": [
+                11.5,
+                4,
+                12.9,
+                4.72
+              ],
+              "autoUv": false
             },
             "west": {
               "texture": "#bronze",
               "uv": [
-                1.75,
-                4.0,
-                7.65,
-                4.58
-              ]
-            },
+                11.5,
+                4,
+                12.9,
+                4.72
+              ],
+              "autoUv": false
+            }
+          }
+        },
+        {
+          "name": "turntable-round-17-0",
+          "from": [
+            2.16,
+            0.0,
+            7.9
+          ],
+          "to": [
+            12.24,
+            0.72,
+            8.6
+          ],
+          "rotationOrigin": [
+            2.16,
+            0.0,
+            7.9
+          ],
+          "faces": {
             "up": {
-              "texture": "#bronze",
+              "texture": "#darkwood",
               "uv": [
-                3.0,
-                2.75,
-                3.28,
-                8.65
-              ]
+                2.96,
+                12.9,
+                13.04,
+                13.6
+              ],
+              "autoUv": false
             },
             "down": {
+              "texture": "#darkwood",
+              "uv": [
+                2.96,
+                12.9,
+                13.04,
+                13.6
+              ],
+              "autoUv": false
+            },
+            "north": {
               "texture": "#bronze",
               "uv": [
-                3.0,
-                2.75,
-                3.28,
-                8.65
-              ]
+                2.96,
+                4,
+                13.04,
+                4.72
+              ],
+              "autoUv": false
+            },
+            "south": {
+              "texture": "#bronze",
+              "uv": [
+                2.96,
+                4,
+                13.04,
+                4.72
+              ],
+              "autoUv": false
+            },
+            "east": {
+              "texture": "#bronze",
+              "uv": [
+                12.9,
+                4,
+                13.6,
+                4.72
+              ],
+              "autoUv": false
+            },
+            "west": {
+              "texture": "#bronze",
+              "uv": [
+                12.9,
+                4,
+                13.6,
+                4.72
+              ],
+              "autoUv": false
+            }
+          }
+        },
+        {
+          "name": "turntable-round-18-0",
+          "from": [
+            3.6,
+            0.0,
+            8.6
+          ],
+          "to": [
+            10.8,
+            0.72,
+            9.3
+          ],
+          "rotationOrigin": [
+            3.6,
+            0.0,
+            8.6
+          ],
+          "faces": {
+            "up": {
+              "texture": "#darkwood",
+              "uv": [
+                4.4,
+                13.6,
+                11.6,
+                14.3
+              ],
+              "autoUv": false
+            },
+            "down": {
+              "texture": "#darkwood",
+              "uv": [
+                4.4,
+                13.6,
+                11.6,
+                14.3
+              ],
+              "autoUv": false
+            },
+            "north": {
+              "texture": "#bronze",
+              "uv": [
+                4.4,
+                4,
+                11.6,
+                4.72
+              ],
+              "autoUv": false
+            },
+            "south": {
+              "texture": "#bronze",
+              "uv": [
+                4.4,
+                4,
+                11.6,
+                4.72
+              ],
+              "autoUv": false
+            },
+            "east": {
+              "texture": "#bronze",
+              "uv": [
+                13.6,
+                4,
+                14.3,
+                4.72
+              ],
+              "autoUv": false
+            },
+            "west": {
+              "texture": "#bronze",
+              "uv": [
+                13.6,
+                4,
+                14.3,
+                4.72
+              ],
+              "autoUv": false
+            }
+          }
+        },
+        {
+          "name": "turntable-round-19-0",
+          "from": [
+            5.04,
+            0.0,
+            9.3
+          ],
+          "to": [
+            9.36,
+            0.72,
+            10.0
+          ],
+          "rotationOrigin": [
+            5.04,
+            0.0,
+            9.3
+          ],
+          "faces": {
+            "up": {
+              "texture": "#darkwood",
+              "uv": [
+                5.84,
+                14.3,
+                10.16,
+                15.0
+              ],
+              "autoUv": false
+            },
+            "down": {
+              "texture": "#darkwood",
+              "uv": [
+                5.84,
+                14.3,
+                10.16,
+                15.0
+              ],
+              "autoUv": false
+            },
+            "north": {
+              "texture": "#bronze",
+              "uv": [
+                5.84,
+                4,
+                10.16,
+                4.72
+              ],
+              "autoUv": false
+            },
+            "south": {
+              "texture": "#bronze",
+              "uv": [
+                5.84,
+                4,
+                10.16,
+                4.72
+              ],
+              "autoUv": false
+            },
+            "east": {
+              "texture": "#bronze",
+              "uv": [
+                14.3,
+                4,
+                15.0,
+                4.72
+              ],
+              "autoUv": false
+            },
+            "west": {
+              "texture": "#bronze",
+              "uv": [
+                14.3,
+                4,
+                15.0,
+                4.72
+              ],
+              "autoUv": false
             }
           }
         },
@@ -4635,17 +4868,17 @@
         {
           "name": "grip-left",
           "from": [
-            4.2,
+            5.15,
             0.23,
             -4
           ],
           "to": [
-            4.8,
+            5.75,
             1.03,
             -3.38
           ],
           "rotationOrigin": [
-            4.2,
+            5.15,
             0.23,
             -4
           ],
@@ -4709,17 +4942,17 @@
         {
           "name": "grip-right",
           "from": [
-            9.6,
+            8.65,
             0.23,
             -4
           ],
           "to": [
-            10.2,
+            9.25,
             1.03,
             -3.38
           ],
           "rotationOrigin": [
-            9.6,
+            8.65,
             0.23,
             -4
           ],

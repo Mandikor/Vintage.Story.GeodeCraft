@@ -15,6 +15,7 @@ Geode Craft expands the experience of discovering and processing geodes. Its goa
 - Persistent processing progress, including the hidden interior type. Partially worked geodes retain their cracks when carried, placed, or returned to the worktable.
 - Normal tool durability consumption during survival gameplay.
 - A dedicated chisel-only pry-open action that reveals the geode interior and yields persistent randomized halves, crystals, specimens and fragments. The halves open along the clear front/rear axis of the table, and the small-geode jaws release during opening.
+- A separate two-block finishing station, with replaceable abrasive pads, animated pressure arm, 10-litre water reservoir, manual tap and hand-cranked rotary platter. The prototype supports wet-grinding effects and preparation; surface changes and pad wear are still in development.
 
 ## Building the worktable in Survival
 
@@ -27,6 +28,24 @@ Craft three components and assemble them in the world:
 The four-way orientation and wood variant are preserved during assembly. Breaking the intermediate table returns its base and turntable separately; breaking the completed table returns the entire worktable. Replacing the complete table allows a new orientation.
 
 The completed table is ready for geodes: insert a small or large closed geode, strike with hammer and offhand chisel, then put the hammer away and pry open the scored geode with the right-hand chisel. Collect the results with an empty hand.
+
+## Building and operating the finishing station
+
+The finishing station is separate from the splitting worktable, so both can remain installed in the same workshop.
+
+1. Place a wooden worktable base and install a brass turntable. Place another base of the same wood and orientation immediately to its right, with both blocks clear above.
+2. Craft a finishing assembly using four wooden boards, one brass ingot, one leather, two wooden axles, four brass nails and strips, one wooden bucket and one straight copper chute. Install it by right-clicking the mounted turntable. The native multiblock station occupies two adjacent blocks and their upper space.
+3. Craft sandpaper from sand (coarse), crushed quartz (medium) or powdered flint (fine), one parchment and 0.5 litres of hot pitch glue in a bucket, fired bowl or jug. Each recipe produces four sheets. Arrange four sheets of the same grade in a 2x2 grid to produce one grinding pad. Unused pads stack up to eight. Quartz-family mineral fragments can also be crushed into crushed quartz.
+4. Right-click the platter with a grinding pad and then with a small or large geode half. Right-click the swivel arm with an empty hand to swing it into place and lower its leather-padded pressure head. Right-click again to release; remove the geode before removing the pad.
+5. Right-click the reservoir with a water-filled liquid container. Fresh water, salt water and hot water are treated equally and can be mixed; capacity is 10 litres. Right-click the tap with an empty hand to open or close it. Water consumption is 0.025 litres per second (1.5 litres per minute) while the tap is open in a loaded station, even if the platter is stationary. The water level, tap position and discharge are visible.
+6. Hold the right mouse button on the front crank with an empty hand. The crank and platter accelerate smoothly, with 2:1 gearing, and coast briefly on release. The clamped specimen stays stationary while the abrasive turns underneath. The drive can turn without water, but colored wet-abrasion particles require a mounted pad, clamped specimen and flowing water. Interlocks prevent unclamping or removing components while the drive is moving.
+7. Coarse pads produce larger rock-colored particles, medium pads smaller particles, and fine pads predominantly fine wet spray. Native positional sound layers reproduce the wooden crank, water and abrasive contact; the blend varies with grit and speed and fades as the drive stops.
+
+The station and its mounting recipe, all three pad grades, clamp motion for both specimen sizes, water handling, crank animation, particles and sounds have been tested in-game. Water and mounted components persist with the station; a held crank interaction does not resume automatically after reloading. The existing static preview blocks are development aids, not functional stations.
+
+**Not yet implemented:** actual abrasive progress, changes to the cut face, pad wear, a separate polishing pad or mechanical power connection. The rear axle is currently visual only.
+
+With Toolsmith installed, its standard sandpaper replaces the duplicate coarse-sheet recipe and can be used to craft coarse pads. Geode Craft's quartz and flint sheets remain craftable and all three Geode Craft sheets can be converted to Toolsmith paper. This optional compatibility was verified using an isolated recipe fixture; real-mod gameplay validation remains pending.
 
 ## Original geode products
 
@@ -44,13 +63,14 @@ The C# source in `geodecraft/src/` is organized by responsibility, following the
 
 - `GeodeCraftCore.cs`: mod entry point, class registration and compatibility initialization.
 - `Block/`: worktable assembly blocks, worked geodes and geode halves.
-- `BlockEntity/`: persistent worktable and geode state; the worktable's pry and rotation partial classes stay together here.
+- `BlockEntity/`: persistent worktable and geode state, including partial classes for finishing-station clamping, water, hand drive, rendering and audio.
 - `Item/`: loose mineral finds.
 - `Config/`: versioned server configuration.
 - `Gui/`: client-side handbook recipe presentation.
 - `Systems/Animation/`: player strike and pry animations.
 - `Systems/GeodeWorking/`: processing state, damage, interior, crack geometry, opening layout and yield calculations.
-- `Systems/Compatibility/`: original processing, handbook and world-generation compatibility.
+- `Systems/Compatibility/`: original processing, handbook, world-generation and optional Toolsmith abrasive compatibility.
+- `Systems/Finishing/`: two-block station layout, pressure-arm motion and continuous drive motion.
 - `Systems/GeodeCreativeInventory.cs`: creative inventory categorization.
 
 Namespaces, registered class names, asset codes and save data are unchanged by this layout.
@@ -66,6 +86,8 @@ The models are under geodecraft/assets/geodecraft/shapes/:
 - block/geodeworktable.json: original prototype, retained for existing saves.
 
 Keep common geometry and texture keys consistent across the relevant model files. The code depends on the named turntable, jaw-left and jaw-right elements; the guide rails and jaws must remain children of the turntable, and each leather pad must remain a child of its jaw. The platter pivot is (8, 13, 8), the geode support height is 14.05 model units, small jaws move inward by 4 units and large jaws lift by 2.5 units. Changes to these functional dimensions require corresponding code and collision-box adjustments. Cosmetic changes are safe when these constraints are preserved.
+
+The finishing station uses `block/geodefinishingtable.json`, with three static `geodefinishingpreview-*.json` shapes for development previews and separate mounted-pad, small-insert and reservoir-water shapes. The rotary platter and its pad carrier must remain under `turntable` (pivot 8, 13, 8). The abrasive surface is at 15.9 model units; the crank rotates around (24, 8, 16.1), and the swivel arm around (18.8, 24.6, 8). Keep the `crank`, `crank-shaft`, `drive-rear-axle-*`, `swivel-arm`, `pressure-*` and `water-tap-lever` names and hierarchy synchronized with their renderers. Position or size changes may also require interaction hitbox adjustments.
 
 ## Configuration
 
@@ -89,9 +111,11 @@ Geode Craft currently targets Vintage Story **1.22.8**. It is an add-on for eith
 
 ## Roadmap
 
-The newly implemented splitting process opens fully scored geodes to reveal halves, crystal specimens and fragments. Further plans include cleaning, grinding and polishing, an upgradeable workstation, and optional integration with other mineral-related mods.
+The next milestone is persistent, material-dependent finishing progress (untreated, coarse-ground, medium-ground, fine-ground and polished), visible changes to the cut face and abrasive wear. A separate leather or felt polishing pad, cleaning, mechanical power, and additional mineral-related mod integrations are planned. The finishing state and current step progress should be stored per specimen, keeping existing material variant codes instead of multiplying registered blocks.
 
 **Development status:** Geode Craft 0.1.0 is a work in progress. The current worktable, strike mechanics, visual effects and sound effects have been tested in-game. The author has tested geode opening and the corrected mineral textures in-game. Isolated server tests also verified the randomized output and persistence after reload with both supported base mods. The author also confirmed the three survival assembly stages, placement orientation, completed-table recovery, constrained opening direction and smooth small-jaw release in-game. Both settings of the original-processing switch and restored geode generation with the original base mod have also been confirmed in-game. The author verified the original half conversion, liquid storage, furniture crafting with andesite, granite, limestone, bauxite and sandstone, handbook previews, the creative tabs, upright mineral-find icons and the repaired rotten display-stand texture. Isolated registry checks covered 120 convertible half types, 1,920 original furniture recipes, 2,787 base-mod creative entries and 794 Geode Craft creative entries per supported base mod.
+
+The finishing-station prototype has also passed manual client tests; isolated 1.22.8 server checks covered 56 wood/orientation variants, native assembly and recovery in four directions, pad and specimen persistence, clamp interlocks, three water types, capacity, flow, crank motion and wet-abrasion conditions. The author verified the final audiovisual behavior in-game. Multiplayer and the actual Toolsmith integration remain to be tested.
 
 See [TODO.md](TODO.md) and [CHANGELOG.md](CHANGELOG.md) for the development progress.
 

@@ -1,0 +1,50 @@
+[
+  {
+    "ingredientPattern": "PP,PP",
+    "ingredients": {
+      "P": {
+        "type": "item",
+        "code": "geodecraft:geodesandpaper-sand"
+      }
+    },
+    "width": 2,
+    "height": 2,
+    "output": {
+      "type": "item",
+      "code": "geodecraft:geodegrindingpad-sand",
+      "quantity": 1
+    }
+  },
+  {
+    "ingredientPattern": "PP,PP",
+    "ingredients": {
+      "P": {
+        "type": "item",
+        "code": "geodecraft:geodesandpaper-quartz"
+      }
+    },
+    "width": 2,
+    "height": 2,
+    "output": {
+      "type": "item",
+      "code": "geodecraft:geodegrindingpad-quartz",
+      "quantity": 1
+    }
+  },
+  {
+    "ingredientPattern": "PP,PP",
+    "ingredients": {
+      "P": {
+        "type": "item",
+        "code": "geodecraft:geodesandpaper-flint"
+      }
+    },
+    "width": 2,
+    "height": 2,
+    "output": {
+      "type": "item",
+      "code": "geodecraft:geodegrindingpad-flint",
+      "quantity": 1
+    }
+  }
+]

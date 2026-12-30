@@ -2,7 +2,15 @@
 
 ## Next steps
 
-- [ ] Design and implement cleaning, grinding and polishing as in-world workstation upgrades; extend mineral uses and optional mod integrations.
+- [ ] Implement per-specimen finishing state and progress without new block variants: untreated, coarse-ground, medium-ground, fine-ground, polished; 0-100% progress within the current stage.
+- [ ] Persist finishing attributes across inventory, held items, placement, pickup, worktable removal and reload; ensure worn or differently finished specimens cannot lose state when stacking.
+- [ ] Make coarse (sand), medium (quartz), and fine (flint) stages sequential, requiring compatible abrasive, clamped specimen, turning platter and water. Balance duration against specimen size and host-rock hardness.
+- [ ] Implement size- and rock-dependent abrasive wear and pad replacement, preserving wear upon removal and reinsertion.
+- [ ] Cache visual meshes/textures for the five surface states; level the cut face and progressively improve its appearance without damaging the natural interior crystals. Work only on the rim of hollow halves and the full cut surface of solid halves. Reflect the result in inventory, in-hand and world rendering.
+- [ ] Design the separate leather or felt polishing pad, polishing compound and final polished appearance.
+- [ ] Integrate actual Vanilla mechanical drive at the rear axle, with optional automatic water feed in a later upgrade.
+- [ ] Validate the actual Toolsmith integration in-game; extend cleaning, mineral uses and optional mod integrations.
+- [ ] Remove development-only finishing preview blocks when their save compatibility and release handling are decided.
 
 - [ ] Recheck rotation wrap-around and renderer transitions after removal, reinsertion and chunk reload.
 - [ ] Verify immediate retry after cancelling a pry and check reward collection for loss or duplication before release.
@@ -11,6 +19,15 @@
 - [ ] Validate multiplayer behavior, survival balance, translations and save compatibility before the first public release.
 
 ## Completed
+
+- [x] Separate two-block finishing station with fourteen wood variants, four-way orientation, modular survival assembly and native multiblock removal.
+- [x] Round, balanced platter geometry shared by the splitting station, standalone turntable and finishing station; client-confirmed.
+- [x] Craftable sand, crushed-quartz and powdered-flint abrasives, four sheets per pad, pad stack size eight; optional Toolsmith recipe integration tested with an isolated fixture.
+- [x] Direct mounting and removal of abrasive pads and small/large specimens; stationary geode with animated, size-adjusted swivel pressure arm, screw and leather pad.
+- [x] 10-litre reservoir with ordinary, salt and hot water, native containers, visible fill level, manual tap and continuous 0.025 L/s flow; client-confirmed.
+- [x] Hand-cranked platter and matching crank rotation (2:1), smooth acceleration and coast, outward-facing grip, interlocks and continuous rendering.
+- [x] Rock-colored wet grinding effects with distinct particle sizes and fine spray for each abrasive grade; speed-/grade-dependent native positional audio, water flow sound and adjusted mix, confirmed in-game.
+- [x] Isolated server regression checks in all four orientations for assembly/recovery, pad placement and state, pressure arm, water, crank motion and wet-abrasion gating.
 
 - [x] One-for-one conversion of intact large hollow halves into matching original 10-litre containers at the empty worktable; liquid storage and original furniture crafting confirmed in-game.
 - [x] Restore original handbook details for all rock variants; show matching furniture recipes and cycling rock/wood previews without duplicate furniture search entries. Non-andesite recipes tested in-game.

@@ -1,0 +1,47 @@
+{
+  "ingredientPattern": "BIL,ANA,WC_",
+  "ingredients": {
+    "B": {
+      "type": "item",
+      "code": "game:plank-*",
+      "quantity": 4
+    },
+    "I": {
+      "type": "item",
+      "code": "game:ingot-brass",
+      "quantity": 1
+    },
+    "L": {
+      "type": "item",
+      "code": "game:leather-normal-*",
+      "quantity": 1
+    },
+    "A": {
+      "type": "block",
+      "code": "game:woodenaxle-ud",
+      "quantity": 1
+    },
+    "N": {
+      "type": "item",
+      "code": "game:metalnailsandstrips-brass",
+      "quantity": 4
+    },
+    "W": {
+      "type": "block",
+      "code": "game:woodbucket",
+      "quantity": 1
+    },
+    "C": {
+      "type": "block",
+      "code": "game:chute-straight-ns",
+      "quantity": 1
+    }
+  },
+  "width": 3,
+  "height": 3,
+  "output": {
+    "type": "item",
+    "code": "geodecraft:geodefinishingassembly",
+    "quantity": 1
+  }
+}

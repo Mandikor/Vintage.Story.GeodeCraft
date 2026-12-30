@@ -1,0 +1,54 @@
+{
+  "code": "geodefinishingassembly",
+  "shape": {
+    "base": "geodecraft:item/geodefinishingassembly"
+  },
+  "textures": {
+    "wood": {
+      "base": "game:block/wood/debarked/oak"
+    },
+    "darkwood": {
+      "base": "game:block/wood/planks/oak4"
+    },
+    "brass": {
+      "base": "game:block/metal/plate/brass"
+    },
+    "brassrim": {
+      "base": "game:block/metal/tarnished/brass"
+    },
+    "leather": {
+      "base": "game:block/leather/plain"
+    },
+    "bronze": {
+      "base": "game:block/metal/anvil/tinbronze"
+    },
+    "axlewood": {
+      "base": "game:block/wood/planks/generic"
+    }
+  },
+  "maxstacksize": 8,
+  "creativeinventory": {
+    "geodecraft": [
+      "*"
+    ]
+  },
+  "guiTransform": {
+    "scale": 1.1,
+    "rotation": {
+      "z": 0,
+      "x": 150,
+      "y": -38
+    },
+    "origin": {
+      "z": 0.5,
+      "x": 0.5,
+      "y": 0.35
+    }
+  },
+  "groundTransform": {
+    "scale": 1
+  },
+  "tpHandTransform": {
+    "scale": 0.65
+  }
+}
