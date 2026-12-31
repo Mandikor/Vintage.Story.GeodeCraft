@@ -37,7 +37,7 @@ public sealed partial class BlockEntityGeodeFinishingTable
             var inserts = new Dictionary<string, MeshData>();
             foreach (var (grade, shape) in padShapes) pads[grade] = Mesh(shape.Clone());
             foreach (var (grade, shape) in insertShapes) inserts[grade] = Mesh(shape.Clone());
-            if (pads.Count != 3 || inserts.Count != 3) throw new InvalidOperationException("Missing abrasive meshes");
+            if (pads.Count != 4 || inserts.Count != 4) throw new InvalidOperationException("Missing abrasive meshes");
             renderer = new DriveRenderer(capi, this, platterMesh, crankMesh, pads, inserts);
             // Remove rotating elements only once, and only when a fully
             // initialized renderer can draw the entire set without flicker.

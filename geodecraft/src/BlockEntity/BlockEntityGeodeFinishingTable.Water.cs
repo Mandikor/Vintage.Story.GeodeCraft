@@ -109,6 +109,9 @@ public sealed partial class BlockEntityGeodeFinishingTable
         long elapsed = Math.Max(0, now - waterTickAt);
         waterTickAt = now;
         if (!WaterFlowing || elapsed == 0) return;
+        // Work only during the part of this interval when water was available.
+        if (WetGrinding && Api?.Side == EnumAppSide.Server)
+            GeodePadWear.Work(pad, half, Math.Min(elapsed / 1000.0, waterLitres / WaterFlowLitresPerSecond));
         int previousLevel = WaterLevel;
         waterLitres = Math.Max(0, waterLitres - elapsed * WaterFlowLitresPerSecond / 1000.0);
         if (waterLitres < 1e-8) waterLitres = 0;

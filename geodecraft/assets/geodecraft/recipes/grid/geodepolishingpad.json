@@ -1,0 +1,10 @@
+{
+  "ingredientPattern": "P,L",
+  "ingredients": {
+    "P": { "type": "item", "code": "game:powder-iron-oxide" },
+    "L": { "type": "item", "code": "game:leather-normal-*" }
+  },
+  "width": 1,
+  "height": 2,
+  "output": { "type": "item", "code": "geodecraft:geodegrindingpad-polish", "quantity": 1 }
+}

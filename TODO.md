@@ -2,12 +2,8 @@
 
 ## Next steps
 
-- [ ] Implement per-specimen finishing state and progress without new block variants: untreated, coarse-ground, medium-ground, fine-ground, polished; 0-100% progress within the current stage.
-- [ ] Persist finishing attributes across inventory, held items, placement, pickup, worktable removal and reload; ensure worn or differently finished specimens cannot lose state when stacking.
-- [ ] Make coarse (sand), medium (quartz), and fine (flint) stages sequential, requiring compatible abrasive, clamped specimen, turning platter and water. Balance duration against specimen size and host-rock hardness.
-- [ ] Implement size- and rock-dependent abrasive wear and pad replacement, preserving wear upon removal and reinsertion.
 - [ ] Cache visual meshes/textures for the five surface states; level the cut face and progressively improve its appearance without damaging the natural interior crystals. Work only on the rim of hollow halves and the full cut surface of solid halves. Reflect the result in inventory, in-hand and world rendering.
-- [ ] Design the separate leather or felt polishing pad, polishing compound and final polished appearance.
+- [ ] Review grinding duration, abrasive lifetime and polishing costs during survival balance testing.
 - [ ] Integrate actual Vanilla mechanical drive at the rear axle, with optional automatic water feed in a later upgrade.
 - [ ] Validate the actual Toolsmith integration in-game; extend cleaning, mineral uses and optional mod integrations.
 - [ ] Remove development-only finishing preview blocks when their save compatibility and release handling are decided.
@@ -19,6 +15,13 @@
 - [ ] Validate multiplayer behavior, survival balance, translations and save compatibility before the first public release.
 
 ## Completed
+
+- [x] Persistent per-specimen finishing state and progress: untreated, coarse-ground, medium-ground, fine-ground and polished, using the existing 480 specimen block variants. State survives removal, placement, pickup and reinsertion.
+- [x] Sequential wet-contact processing with coarse sand, medium quartz, fine flint and leather/iron-oxide polishing pads. All four grades and progress retention confirmed in-game.
+- [x] Material-dependent pad wear; precise accounting stops at pass completion, pad exhaustion or dry running. Fresh pads stack to eight; partly used pads preserve durability and cannot merge.
+- [x] Destroy exhausted pads on deliberate removal (with a tearing sound), or when dismantling the station; return usable pads unchanged. Wear and disposal confirmed in-game.
+- [x] Dynamic red-yellow-green percentage colors for pad condition and pass progress, including completed-pass 100% feedback; client-confirmed.
+- [x] Native server checks for 480 specimen variants, four sequential passes, partial wet time, placement/pickup, all four pad grades, wear and exhausted-pad removal.
 
 - [x] Separate two-block finishing station with fourteen wood variants, four-way orientation, modular survival assembly and native multiblock removal.
 - [x] Round, balanced platter geometry shared by the splitting station, standalone turntable and finishing station; client-confirmed.

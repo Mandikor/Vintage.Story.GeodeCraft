@@ -89,6 +89,9 @@
     },
     "water": {
       "base": "game:block/liquid/water"
+    },
+    "pad-polish": {
+      "base": "game:block/leather/red"
     }
   },
   "maxStackSize": 1,

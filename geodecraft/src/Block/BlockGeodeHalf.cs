@@ -28,6 +28,7 @@ namespace geodecraft.src
         public override void GetHeldItemInfo(ItemSlot inSlot, StringBuilder dsc, IWorldAccessor world, bool withDebugInfo)
         {
             base.GetHeldItemInfo(inSlot, dsc, world, withDebugInfo);
+            GeodeFinishProgress.AppendInfo(dsc, inSlot.Itemstack);
             if (OriginalHalfCode(this) != null)
                 dsc.AppendLine(Lang.Get("geodecraft:half-convert-help"));
         }
@@ -35,6 +36,13 @@ namespace geodecraft.src
         public override string GetHeldItemName(ItemStack itemStack) => DisplayName();
         public override string GetPlacedBlockName(IWorldAccessor world, BlockPos pos) => DisplayName();
 
+        private ItemStack StoredStack(IWorldAccessor world, BlockPos pos) =>
+            (world.BlockAccessor.GetBlockEntity(pos) as BlockEntityGeodeHalf)?.GetStack() ?? new ItemStack(this);
+
+        public override ItemStack[] GetDrops(IWorldAccessor world, BlockPos pos, IPlayer byPlayer, float multiplier = 1f) =>
+            new[] { StoredStack(world, pos) };
+
+        public override ItemStack OnPickBlock(IWorldAccessor world, BlockPos pos) => StoredStack(world, pos);
         public override bool OnBlockInteractStart(IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel)
         {
             var slot = byPlayer.InventoryManager.ActiveHotbarSlot;
@@ -43,8 +51,9 @@ namespace geodecraft.src
                 return base.OnBlockInteractStart(world, byPlayer, blockSel);
             if (world.Side == EnumAppSide.Server && world.BlockAccessor.GetBlock(blockSel.Position).BlockId == BlockId)
             {
+                var recovered = StoredStack(world, blockSel.Position);
                 world.BlockAccessor.SetBlock(0, blockSel.Position);
-                slot.Itemstack = new ItemStack(this, 1);
+                slot.Itemstack = recovered;
                 slot.MarkDirty();
             }
             return true;

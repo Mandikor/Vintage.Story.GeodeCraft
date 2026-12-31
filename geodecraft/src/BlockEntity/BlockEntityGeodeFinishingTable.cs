@@ -22,7 +22,7 @@ public sealed partial class BlockEntityGeodeFinishingTable : BlockEntity
         var code = stack?.Item?.Code;
         if (code?.Domain != "geodecraft" || !code.Path.StartsWith(PadPrefix, StringComparison.Ordinal)) return null;
         string grade = code.Path[PadPrefix.Length..];
-        return grade is "sand" or "quartz" or "flint" ? grade : null;
+        return grade is "sand" or "quartz" or "flint" or "polish" ? grade : null;
     }
 
     public override void Initialize(ICoreAPI api)
@@ -31,7 +31,7 @@ public sealed partial class BlockEntityGeodeFinishingTable : BlockEntity
         InitializeWater(api);
         InitializeDrive(api);
         if (api is not ICoreClientAPI capi) return;
-        foreach (string grade in new[] { "sand", "quartz", "flint" })
+        foreach (string grade in new[] { "sand", "quartz", "flint", "polish" })
         {
             string key = "geodecraft:mounted-grinding-pad-" + grade;
             if (!capi.ObjectCache.TryGetValue(key, out var cached) || cached is not Shape shape)
@@ -67,7 +67,11 @@ public sealed partial class BlockEntityGeodeFinishingTable : BlockEntity
             Api.World.BlockAccessor.GetBlockEntity(Pos) != this) return false;
         var taken = pad;
         pad = null;
-        slot.Itemstack = taken;
+        // A completely worn pad remains visible until deliberately removed.
+        // Pulling it off destroys the spent backing instead of making trash.
+        if (GeodePadWear.IsUsable(taken)) slot.Itemstack = taken;
+        else Api.World.PlaySoundAt(new AssetLocation("game:sounds/effect/clothrip.ogg"),
+            Pos, 0.5, null, true, 12, 1.7f);
         slot.MarkDirty();
         MarkDirty(true);
         return true;
@@ -116,7 +120,7 @@ public sealed partial class BlockEntityGeodeFinishingTable : BlockEntity
         {
             var drop = pad;
             pad = null;
-            if (drop.Collectible != null) Api.World.SpawnItemEntity(drop, Pos.ToVec3d().Add(0.5, 1, 0.5));
+            if (drop.Collectible != null && GeodePadWear.IsUsable(drop)) Api.World.SpawnItemEntity(drop, Pos.ToVec3d().Add(0.5, 1, 0.5));
         }
         DropHalf();
         base.OnBlockBroken(byPlayer);
@@ -136,6 +140,7 @@ public sealed partial class BlockEntityGeodeFinishingTable : BlockEntity
         else
         {
             dsc.AppendLine(Lang.Get("geodecraft:finishing-pad-mounted", mounted!.GetName()));
+            GeodePadWear.AppendInfo(dsc, mounted);
             if (!HasHalf)
             {
                 dsc.AppendLine(Lang.Get("geodecraft:finishing-pad-remove"));
@@ -144,6 +149,7 @@ public sealed partial class BlockEntityGeodeFinishingTable : BlockEntity
             else
             {
                 dsc.AppendLine(Lang.Get("geodecraft:finishing-half-mounted", half!.GetName()));
+                GeodeFinishProgress.AppendInfo(dsc, half, PadGrade(pad));
                 dsc.AppendLine(Lang.Get(clamped ? "geodecraft:finishing-arm-unlock" : "geodecraft:finishing-arm-lock"));
                 if (!clamped) dsc.AppendLine(Lang.Get("geodecraft:finishing-half-remove"));
             }

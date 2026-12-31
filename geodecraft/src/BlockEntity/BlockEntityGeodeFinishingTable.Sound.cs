@@ -97,7 +97,7 @@ public sealed partial class BlockEntityGeodeFinishingTable
         }
         float speed = Math.Clamp((float)(driveMotion.Sample(capi.World.ElapsedMilliseconds).speed /
             FinishingDriveMotion.CrankDegreesPerMs), 0f, 1f);
-        bool contact = HasPad && HasHalf && Clamped && WaterFlowing;
+        bool contact = AbrasiveContact;
         string? grade = PadGrade(pad);
         // Coarse sand is dominated by the heavy gritty stone-on-stone loop,
         // quartz blends it with the smoother turning wheel, and fine flint
@@ -107,6 +107,7 @@ public sealed partial class BlockEntityGeodeFinishingTable
             "sand" => (1.00f, 0.22f),
             "quartz" => (0.65f, 0.54f),
             "flint" => (0.16f, 0.86f),
+            "polish" => (0f, 0.57f),
             _ => (0f, 0f)
         };
         float load = contact ? speed * (SmallHalf ? 0.85f : 1f) : 0f;

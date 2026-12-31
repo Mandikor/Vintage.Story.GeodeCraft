@@ -1,12 +1,15 @@
 {
   "code": "geodegrindingpad",
+  "class": "GeodeCraftGrindingPad",
+  "durability": 100,
   "variantgroups": [
     {
       "code": "grade",
       "states": [
         "sand",
         "quartz",
-        "flint"
+        "flint",
+        "polish"
       ]
     }
   ],
@@ -36,6 +39,14 @@
       },
       "abrasive": {
         "base": "game:item/resource/crushed/lime"
+      }
+    },
+    "*-polish": {
+      "paper": {
+        "base": "game:block/leather/plain"
+      },
+      "abrasive": {
+        "base": "game:block/leather/red"
       }
     }
   },

@@ -19,7 +19,8 @@ public sealed partial class BlockEntityGeodeFinishingTable
     public bool DriveRunning => driveRunning;
     public bool CanTurn => !Busy && (!HasHalf || Clamped);
     public bool DriveBusy => driveRunning || (Api?.Side == EnumAppSide.Server && Api.World.ElapsedMilliseconds < coastUntil);
-    public bool WetGrinding => driveRunning && HasPad && HasHalf && Clamped && WaterFlowing;
+    public bool WetGrinding => driveRunning && AbrasiveContact;
+    private bool AbrasiveContact => GeodePadWear.IsUsable(pad) && HasHalf && Clamped && WaterFlowing && GeodeFinishProgress.CanWork(half, PadGrade(pad));
 
     private void InitializeDrive(ICoreAPI api)
     {
@@ -85,6 +86,7 @@ public sealed partial class BlockEntityGeodeFinishingTable
     private void SetCrankRunning(bool running)
     {
         if (driveRunning == running || Api == null) return;
+        UpdateWater(Api.World.ElapsedMilliseconds);
         driveRunning = running;
         if (!running) coastUntil = Api.World.ElapsedMilliseconds + FinishingDriveMotion.CoastMs;
         MarkDirty(false);
@@ -119,8 +121,8 @@ public sealed partial class BlockEntityGeodeFinishingTable
         string? rock = half?.Block?.Variant?["rock"];
         var material = rock == null ? null : capi.World.GetBlock(new AssetLocation("game", "rock-" + rock));
         if (material == null || material.BlockId == 0) material = half?.Block;
-        int flakes = grade == "sand" ? 5 : grade == "quartz" ? 3 : 1;
-        int slurry = grade == "sand" ? 2 : grade == "quartz" ? 4 : 7;
+        int flakes = grade == "polish" ? 0 : grade == "sand" ? 5 : grade == "quartz" ? 3 : 1;
+        int slurry = grade == "polish" ? 3 : grade == "sand" ? 2 : grade == "quartz" ? 4 : 7;
         float chipSize = grade == "sand" ? 0.20f : grade == "quartz" ? 0.12f : 0.075f;
         double radius = SmallHalf ? 0.14 : 0.36;
         for (int i = 0; i < 2; i++)
@@ -139,7 +141,7 @@ public sealed partial class BlockEntityGeodeFinishingTable
                 ColorByBlock = material, Bounciness = 0.05f,
                 SizeEvolve = EvolvingNatFloat.create(EnumTransformFunction.LINEAR, -0.14f)
             };
-            capi.World.SpawnParticles(chips);
+            if (flakes > 0) capi.World.SpawnParticles(chips);
             var mist = new SimpleParticleProperties(slurry, slurry + 1, ColorUtil.ToRgba(190, 160, 155, 145),
                 min, max, new Vec3f(vx - 0.15f, 0.12f, vz - 0.15f),
                 new Vec3f(vx + 0.15f, 0.45f, vz + 0.15f), 0.32f, 0.55f,

@@ -1,6 +1,7 @@
 {
   "code": "geodehalf",
   "class": "GeodeCraftHalf",
+  "entityClass": "GeodeCraftHalfEntity",
   "drawtype": "json",
   "blockmaterial": "Stone",
   "variantgroups": [
