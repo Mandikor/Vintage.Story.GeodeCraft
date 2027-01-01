@@ -1,0 +1,45 @@
+[
+  {
+    "ingredientPattern": "NIP,_L_,BCB",
+    "ingredients": {
+      "B": {"type":"item","code":"game:plank-*","name":"wood","allowedVariants":["birch","oak","maple","pine","acacia","kapok","baldcypress","larch","redwood","ebony","walnut","purpleheart","aged","veryaged"],"quantity":1},
+      "L": {"type":"block","code":"game:debarkedlog-{wood}-ud","quantity":1},
+      "N": {"type":"item","code":"game:metalnailsandstrips-brass","quantity":4},
+      "I": {"type":"item","code":"game:ingot-brass","quantity":1},
+      "P": {"type":"item","code":"game:leather-normal-*","quantity":1},
+      "C": {"type":"item","code":"game:plank-{wood}","quantity":2}
+    },
+    "allowedVariants": {"wood":["birch","oak","maple","pine","acacia","kapok","baldcypress","larch","redwood","ebony","walnut","purpleheart","aged","veryaged"]},
+    "width": 3,
+    "height": 3,
+    "output": {"type":"block","code":"geodecraft:geodedisplaystand-column-{wood}-north","quantity":1}
+  },
+  {
+    "ingredientPattern": "NIP,BLB,B_B",
+    "ingredients": {
+      "B": {"type":"item","code":"game:plank-*","name":"wood","allowedVariants":["birch","oak","maple","pine","acacia","kapok","baldcypress","larch","redwood","ebony","walnut","purpleheart","aged","veryaged"],"quantity":1},
+      "L": {"type":"block","code":"game:debarkedlog-{wood}-ud","quantity":1},
+      "N": {"type":"item","code":"game:metalnailsandstrips-brass","quantity":4},
+      "I": {"type":"item","code":"game:ingot-brass","quantity":1},
+      "P": {"type":"item","code":"game:leather-normal-*","quantity":1}
+    },
+    "allowedVariants": {"wood":["birch","oak","maple","pine","acacia","kapok","baldcypress","larch","redwood","ebony","walnut","purpleheart","aged","veryaged"]},
+    "width": 3,
+    "height": 3,
+    "output": {"type":"block","code":"geodecraft:geodedisplaystand-table-{wood}-north","quantity":1}
+  },
+  {
+    "ingredientPattern": "NIP,_B_,_L_",
+    "ingredients": {
+      "B": {"type":"item","code":"game:plank-*","name":"wood","allowedVariants":["birch","oak","maple","pine","acacia","kapok","baldcypress","larch","redwood","ebony","walnut","purpleheart","aged","veryaged"],"quantity":4},
+      "L": {"type":"block","code":"game:debarkedlog-{wood}-ud","quantity":1},
+      "N": {"type":"item","code":"game:metalnailsandstrips-brass","quantity":4},
+      "I": {"type":"item","code":"game:ingot-brass","quantity":1},
+      "P": {"type":"item","code":"game:leather-normal-*","quantity":1}
+    },
+    "allowedVariants": {"wood":["birch","oak","maple","pine","acacia","kapok","baldcypress","larch","redwood","ebony","walnut","purpleheart","aged","veryaged"]},
+    "width": 3,
+    "height": 3,
+    "output": {"type":"block","code":"geodecraft:geodedisplaystand-plinth-{wood}-north","quantity":1}
+  }
+]

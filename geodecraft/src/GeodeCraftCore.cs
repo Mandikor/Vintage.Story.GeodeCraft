@@ -24,6 +24,9 @@ namespace geodecraft.src
             api.RegisterBlockEntityClass("GeodeCraftWorktableEntity", typeof(BlockEntityGeodeWorktable));
             api.RegisterBlockClass("GeodeCraftWorkedGeode", typeof(BlockWorkedGeode));
             api.RegisterBlockClass("GeodeCraftHalf", typeof(BlockGeodeHalf));
+            api.RegisterBlockClass("GeodeCraftDisplayStand", typeof(BlockGeodeDisplayStand));
+            api.RegisterBlockBehaviorClass("GeodeCraftDisplayOrientation", typeof(BlockBehaviorGeodeDisplayOrientation));
+            api.RegisterBlockEntityClass("GeodeCraftDisplayStandEntity", typeof(BlockEntityGeodeDisplayStand));
             api.RegisterBlockEntityClass("GeodeCraftHalfEntity", typeof(BlockEntityGeodeHalf));
             api.RegisterItemClass("GeodeCraftFind", typeof(ItemGeodeFind));
             api.RegisterItemClass("GeodeCraftGrindingPad", typeof(ItemGeodeGrindingPad));
@@ -50,6 +53,7 @@ namespace geodecraft.src
             // and synchronized by the game. Do not read a client-local switch.
             if (api.Side != EnumAppSide.Server) return;
             ToolsmithAbrasives.Apply(api);
+            GeodePolishedTrade.Apply(api);
             if (!GeodeCraftConfig.Load(api))
                 OriginalGeodeProcessing.Apply(api);
             else

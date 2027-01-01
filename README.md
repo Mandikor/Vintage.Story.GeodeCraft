@@ -16,6 +16,7 @@ Geode Craft expands the experience of discovering and processing geodes. Its goa
 - Normal tool durability consumption during survival gameplay.
 - A dedicated chisel-only pry-open action that reveals the geode interior and yields persistent randomized halves, crystals, specimens and fragments. The halves open along the clear front/rear axis of the table, and the small-geode jaws release during opening.
 - A separate two-block finishing station, with replaceable abrasive pads, animated pressure arm, 10-litre water reservoir, manual tap and hand-cranked rotary platter. The station supports three sequential wet grinding passes, final polishing, persistent specimen progress, material-dependent pad wear and dynamic color-coded feedback.
+- Direct luxury-trader purchases of fully polished halves and three craftable exhibition pedestal styles with 14 wood variants, 16 placement directions and seven adjustable cradle angles.
 
 ## Building the worktable in Survival
 
@@ -61,6 +62,41 @@ The manual processing workflow is now implemented and tested in-game. Mechanical
 
 With Toolsmith installed, its standard sandpaper replaces the duplicate coarse-sheet recipe and can be used to craft coarse pads. Geode Craft's quartz and flint sheets remain craftable and all three Geode Craft sheets can be converted to Toolsmith paper. This optional compatibility was verified using an isolated recipe fixture; real-mod gameplay validation remains pending.
 
+## Trading polished specimens
+
+Luxury traders now buy fully polished Geode Craft halves directly, without wrapping. They recognize all supported host rocks; the value depends on size, mineral and whether the specimen is solid or hollow.
+
+| Mineral | Small solid | Small hollow | Large solid | Large hollow |
+| --- | ---: | ---: | ---: | ---: |
+| Quartz | 5 | 6 | 16 | 18 |
+| Smoky quartz | 6 | 7 | 18 | 20 |
+| Rose quartz | 6 | 7 | 18 | 20 |
+| Amethyst | 7 | 8 | 21 | 23 |
+| Olivine | 8 | 9 | 22 | 24 |
+
+Prices are in rusty gears. Each trader selects from the normal randomized demand list; existing funds, stock and refresh rules still apply. The original packed-geode trade is unchanged, and unfinished specimens do not qualify for these offers.
+
+## Exhibition pedestals
+
+Three designs are available in 14 wood variants: a fluted **column pedestal**, a four-legged **exhibition stand**, and a paneled **museum plinth**. Each uses the same leather-padded brass cradle and accepts a small or large Geode Craft half, solid or hollow, at any finishing stage.
+
+All three recipes use the same materials: one debarked log, four boards of the matching wood, four brass nails and strips, one brass ingot and one piece of normal leather. The top row is always nails and strips (4), ingot (1), leather (1). The remaining two rows distinguish the wooden structures:
+
+| Design | Middle row | Bottom row |
+| --- | --- | --- |
+| Column pedestal | empty / log / empty | board / 2 boards / board |
+| Exhibition stand | board / log / board | board / empty / board |
+| Museum plinth | empty / 4 boards / empty | empty / log / empty |
+
+Both aged and very aged debarked logs and boards are supported; decayed variants without matching boards are excluded. All 42 recipes are available in the survival handbook.
+
+- Place the pedestal facing your viewing direction in 22.5-degree steps (16 horizontal orientations), with room above for a large specimen.
+- Right-click with a geode half to mount it; right-click with an empty hand to retrieve the exact specimen, including its finishing state.
+- Right-click with the vanilla wrench in the main hand to cycle through seven cradle inclinations (0, 15, 30, 45, 60, 75 and 90 degrees). New and older pedestals default to 45 degrees. The selected angle persists in the placed block across reloads. The brass arms and the mounted specimen move together around the hinge; polished glints follow the displayed surface.
+- Dismantling a loaded pedestal in Survival returns the pedestal and its specimen separately. Placing the recovered pedestal starts again at 45 degrees.
+
+The author confirmed the recipes, placement, inclination, both geode sizes and loaded-pedestal recovery in-game. Ordinary furniture remains part of the original mod's workflow.
+
 ## Original geode products
 
 An intact, untreated, large **hollow** Geode Craft half can be exchanged for the corresponding original open geode. Once any grinding or polishing work has begun, conversion is blocked to protect the specimen's progress. Hold the half and sneak-right-click an empty, fully assembled worktable. The conversion consumes exactly one half and preserves its rock and mineral type. The original open geode is a 10-litre liquid container and can be used in the original table, chair and display recipes, even with original processing disabled. Small and solid halves cannot be converted.
@@ -82,9 +118,10 @@ The C# source in `geodecraft/src/` is organized by responsibility, following the
 - `Config/`: versioned server configuration.
 - `Gui/`: client-side handbook recipe presentation.
 - `Systems/Animation/`: player strike and pry animations.
-- `Systems/GeodeWorking/`: processing state, damage, interior, crack geometry, opening layout and yield calculations.
+- `Systems/GeodeWorking/`: processing state, damage, interior, crack geometry, opening layout and yield calculations, display-cradle motion and wrench interaction.
 - `Systems/Compatibility/`: original processing, handbook, world-generation and optional Toolsmith abrasive compatibility.
 - `Systems/Finishing/`: two-block station layout, pressure-arm and drive motion, specimen progress, pad wear, tooltip colors, stage-specific meshes, three-dimensional cut-face roughness and illumination-dependent glints.
+- `Systems/Trading/`: polished-specimen demand, prices and native tradable-stack matching.
 - `Systems/GeodeCreativeInventory.cs`: creative inventory categorization.
 
 Namespaces, registered class names, asset codes and save data are unchanged by this layout.
@@ -102,6 +139,8 @@ The models are under geodecraft/assets/geodecraft/shapes/:
 Keep common geometry and texture keys consistent across the relevant model files. The code depends on the named turntable, jaw-left and jaw-right elements; the guide rails and jaws must remain children of the turntable, and each leather pad must remain a child of its jaw. The platter pivot is (8, 13, 8), the geode support height is 14.05 model units, small jaws move inward by 4 units and large jaws lift by 2.5 units. Changes to these functional dimensions require corresponding code and collision-box adjustments. Cosmetic changes are safe when these constraints are preserved.
 
 The finishing station uses `block/geodefinishingtable.json`, with three static `geodefinishingpreview-*.json` shapes for development previews and separate mounted-pad, small-insert and reservoir-water shapes. The rotary platter and its pad carrier must remain under `turntable` (pivot 8, 13, 8). The abrasive surface is at 15.9 model units; the crank rotates around (24, 8, 16.1), and the swivel arm around (18.8, 24.6, 8). Keep the `crank`, `crank-shaft`, `drive-rear-axle-*`, `swivel-arm`, `pressure-*` and `water-tap-lever` names and hierarchy synchronized with their renderers. Position or size changes may also require interaction hitbox adjustments.
+
+The exhibition pedestals use `block/geodedisplaystand-column.json`, `block/geodedisplaystand-table.json` and `block/geodedisplaystand-plinth.json`, with shared `block/geodedisplaystand-cradle-small.json` and `block/geodedisplaystand-cradle-large.json` holder models. The wooden top is at 10.55 model units. Elements named `mount-*` and `hinge-*` remain fixed; all other cradle elements follow the hinge rotation. The reference pose is 45 degrees. The small pivot is (8, 13.3, 7.8), and the large pivot is (8, 16.4, 6.7). Maintain these pivots, specimen alignment and the angle-specific bounds in `GeodeDisplayMotion` when editing the cradle geometry.
 
 ## Configuration
 
@@ -125,11 +164,13 @@ Geode Craft currently targets Vintage Story **1.22.8**. It is an add-on for eith
 
 ## Roadmap
 
-The manual splitting, grinding and polishing workflow and its five visible surface states are complete. The next milestone is to give polished specimens a meaningful use: higher-value luxury-trader offers and dedicated exhibition pieces. Ordinary furniture remains covered by the original mod. Mechanical power, survival balancing, further mineral uses and optional mod integrations remain planned.
+The manual splitting, grinding and polishing workflow, five visible surface states, polished-specimen trade and the three dedicated exhibition pedestals are complete. A later model milestone will introduce more naturally shaped geodes, diverse three-dimensional interior crystals and additional visual variants, preserving existing specimen, finish and trade data. Ordinary furniture remains covered by the original mod. Mechanical power, survival balancing, further mineral uses and optional mod integrations remain planned.
 
 **Development status:** Geode Craft 0.1.0 is a work in progress. The current worktable, strike mechanics, visual effects and sound effects have been tested in-game. The author has tested geode opening and the corrected mineral textures in-game. Isolated server tests also verified the randomized output and persistence after reload with both supported base mods. The author also confirmed the three survival assembly stages, placement orientation, completed-table recovery, constrained opening direction and smooth small-jaw release in-game. Both settings of the original-processing switch and restored geode generation with the original base mod have also been confirmed in-game. The author verified the original half conversion, liquid storage, furniture crafting with andesite, granite, limestone, bauxite and sandstone, handbook previews, the creative tabs, upright mineral-find icons and the repaired rotten display-stand texture. Isolated registry checks covered 120 convertible half types, 1,920 original furniture recipes, 2,787 base-mod creative entries and 794 Geode Craft creative entries per supported base mod.
 
 The finishing-station prototype has also passed manual client tests; isolated 1.22.8 server checks covered 56 wood/orientation variants, native assembly and recovery in four directions, pad and specimen persistence, clamp interlocks, three water types, capacity, flow, crank motion and wet-abrasion conditions. The author verified the final audiovisual behavior, all four finishing stages, saved progress, wear and pad disposal, and the colored tooltip in-game. Native server probes covered all 480 specimen variants, the four sequential passes, wet-contact accounting, placed-half persistence, wear and replacement for all four grades. The color endpoints and interpolated values were checked against the compiled code. The author also confirmed the five visible surface stages, balanced relief distribution, translucent grinding marks, polished shine, fresh fracture relief during opening, and stationary glints in daylight and with carried lights in darkness. Build and geometry tests passed, including 25 shape-stage checks, 2,160 texture-size checks against both supported base mods, and 5,000 sampled glint positions; the client log showed no finishing-overlay size warnings. The untreated conversion route is protected against loss of processing progress. Multiplayer, survival balancing, and the actual Toolsmith integration remain to be tested.
+
+The author also confirmed the luxury-trader purchases of polished specimens and the three exhibition pedestals, including the 22.5-degree placement increments, seven wrench-adjusted inclinations, crafting recipes and survival recovery of the pedestal and geode. Native trade tests covered all 480 specimen variants in each supported base mod. The final isolated pedestal probe passed 12,689 checks on 1.22.8, including 672 block variants, 42 registered recipes and their native crafting outputs, angular positioning, preservation of mounted specimens and saved inclination, and matching mesh/glint transforms. The test server startup reported no recipe resolution errors.
 
 See [TODO.md](TODO.md) and [CHANGELOG.md](CHANGELOG.md) for the development progress.
 

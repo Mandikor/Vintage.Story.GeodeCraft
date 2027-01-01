@@ -2,8 +2,7 @@
 
 ## Next steps
 
-- [ ] Design and implement higher-value luxury-trader purchases for polished specimens, respecting saved finish state and size/mineral/interior differences.
-- [ ] Add special exhibition pieces for polished halves while preserving their finish; ordinary furniture remains the original mod's role.
+- [ ] Later milestone: replace the transitional original-style geode geometry with the approved visual direction from the approved 2027-01-01 A/B/C exhibition-pedestal concept sheet: naturally rounded but irregular/faceted voxel shells, a narrow stone perimeter and a visibly polished cut rim or solid fracture face, deep hollow interiors with distinct three-dimensional crystal clusters, and multiple natural silhouettes, crystal arrangements and color/material variations. Treat the new geometry as a separate milestone; plan migration carefully so existing blocks, finds, processing states, trade and original-mod conversion remain compatible.
 - [ ] Review grinding duration, abrasive lifetime and polishing costs during survival balance testing.
 - [ ] Integrate actual Vanilla mechanical drive at the rear axle, with optional automatic water feed in a later upgrade.
 - [ ] Validate the actual Toolsmith integration in-game; extend cleaning, mineral uses and optional mod integrations.
@@ -16,6 +15,13 @@
 - [ ] Validate multiplayer behavior, survival balance, translations and save compatibility before the first public release.
 
 ## Completed
+
+- [x] Three approved exhibition pedestal designs (fluted column, four-legged stand and paneled museum plinth), each in 14 wood variants, with fitted leather-padded brass cradles for small and large, solid and hollow halves.
+- [x] Three distinct shaped survival recipes with identical material costs: one matching debarked log, four boards, four brass nails and strips, one brass ingot and one normal leather. All 42 recipes resolve and craft correctly; restrict recipe expansion to valid woods, including aged and very aged.
+- [x] 16 horizontal placement directions in 22.5-degree steps, seven wrench-adjusted inclination steps from 0 to 90 degrees, default 45 degrees, retained while placed and reset on re-placement. Specimen, cradle and illuminated polished glints share the hinge transform.
+- [x] Mount and retrieve the exact geode half with its finishing state; breaking a loaded pedestal in Survival returns the pedestal and specimen separately. Client-confirmed. Final native probe passed 12,689 checks, including angles, recipe outputs and specimen persistence.
+
+- [x] Luxury traders buy unwrapped, fully polished halves in 20 demand categories (size, interior and mineral; any host rock). Prices 5-9 rusty gears for small halves and 16-24 for large halves, with regular trader funds, stock and refresh rules. Original trade offers preserved. Native matching and persistence checks passed for all 480 variants with both baseline mods; client trade tested successfully.
 
 - [x] Five visible surface states with cached meshes, material-matched 16/32-pixel overlays, progressively diminishing three-dimensional relief and reflective polish for small/large, solid/hollow specimens. Keep natural interior crystals and original block IDs unchanged.
 - [x] Show fresh fracture roughness during opening and retain the correct stage in held, inventory, placed, contained and finishing-station meshes; refresh the station mesh when a pass completes.

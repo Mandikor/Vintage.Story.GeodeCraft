@@ -1,0 +1,402 @@
+{
+  "code": "geodedisplaystand",
+  "class": "GeodeCraftDisplayStand",
+  "entityClass": "GeodeCraftDisplayStandEntity",
+  "drawtype": "json",
+  "blockmaterial": "Wood",
+  "variantgroups": [
+    {
+      "code": "style",
+      "states": [
+        "column",
+        "table",
+        "plinth"
+      ]
+    },
+    {
+      "code": "wood",
+      "states": [
+        "aged",
+        "veryaged"
+      ],
+      "loadFromProperties": "block/wood"
+    },
+    {
+      "code": "side",
+      "states": [
+        "north",
+        "east",
+        "south",
+        "west",
+        "sse",
+        "se",
+        "ese",
+        "ene",
+        "ne",
+        "nne",
+        "nnw",
+        "nw",
+        "wnw",
+        "wsw",
+        "sw",
+        "ssw"
+      ]
+    }
+  ],
+  "creativeinventory": {
+    "geodecraft": [
+      "*-north"
+    ]
+  },
+  "textures": {
+    "wood": {
+      "base": "game:block/wood/debarked/{wood}"
+    },
+    "plank": {
+      "baseByType": {
+        "*-aged-*": "game:block/wood/planks/aged/aged1",
+        "*-veryaged-*": "game:block/wood/planks/aged/veryaged1",
+        "*": "game:block/wood/planks/{wood}1"
+      }
+    },
+    "darkwood": {
+      "baseByType": {
+        "*-aged-*": "game:block/wood/planks/aged/aged4",
+        "*-veryaged-*": "game:block/wood/planks/aged/veryaged4",
+        "*": "game:block/wood/planks/{wood}4"
+      }
+    },
+    "brass": {
+      "base": "game:block/metal/plate/brass"
+    },
+    "brassrim": {
+      "base": "game:block/metal/tarnished/brass"
+    },
+    "leather": {
+      "base": "game:block/leather/plain"
+    }
+  },
+  "maxStackSize": 1,
+  "resistance": 2.5,
+  "replaceable": 600,
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "sideao": {
+    "all": false
+  },
+  "sounds": {
+    "place": "game:block/planks",
+    "hit": "game:block/planks",
+    "break": "game:block/planks",
+    "walk": "game:walk/wood"
+  },
+  "placedPriorityInteract": true,
+  "behaviors": [
+    {
+      "name": "GeodeCraftDisplayOrientation",
+      "properties": {
+        "dropBlockFace": "north"
+      }
+    },
+    {
+      "name": "Multiblock",
+      "properties": {
+        "sizex": 1,
+        "sizey": 2,
+        "sizez": 1,
+        "cposition": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "offsetHitboxes": true
+      }
+    }
+  ],
+  "shapeByType": {
+    "*-column-*-south": {
+      "base": "geodecraft:block/geodedisplaystand-column",
+      "rotateY": 0
+    },
+    "*-column-*-sse": {
+      "base": "geodecraft:block/geodedisplaystand-column",
+      "rotateY": 22.5
+    },
+    "*-column-*-se": {
+      "base": "geodecraft:block/geodedisplaystand-column",
+      "rotateY": 45
+    },
+    "*-column-*-ese": {
+      "base": "geodecraft:block/geodedisplaystand-column",
+      "rotateY": 67.5
+    },
+    "*-column-*-east": {
+      "base": "geodecraft:block/geodedisplaystand-column",
+      "rotateY": 90
+    },
+    "*-column-*-ene": {
+      "base": "geodecraft:block/geodedisplaystand-column",
+      "rotateY": 112.5
+    },
+    "*-column-*-ne": {
+      "base": "geodecraft:block/geodedisplaystand-column",
+      "rotateY": 135
+    },
+    "*-column-*-nne": {
+      "base": "geodecraft:block/geodedisplaystand-column",
+      "rotateY": 157.5
+    },
+    "*-column-*-north": {
+      "base": "geodecraft:block/geodedisplaystand-column",
+      "rotateY": 180
+    },
+    "*-column-*-nnw": {
+      "base": "geodecraft:block/geodedisplaystand-column",
+      "rotateY": 202.5
+    },
+    "*-column-*-nw": {
+      "base": "geodecraft:block/geodedisplaystand-column",
+      "rotateY": 225
+    },
+    "*-column-*-wnw": {
+      "base": "geodecraft:block/geodedisplaystand-column",
+      "rotateY": 247.5
+    },
+    "*-column-*-west": {
+      "base": "geodecraft:block/geodedisplaystand-column",
+      "rotateY": 270
+    },
+    "*-column-*-wsw": {
+      "base": "geodecraft:block/geodedisplaystand-column",
+      "rotateY": 292.5
+    },
+    "*-column-*-sw": {
+      "base": "geodecraft:block/geodedisplaystand-column",
+      "rotateY": 315
+    },
+    "*-column-*-ssw": {
+      "base": "geodecraft:block/geodedisplaystand-column",
+      "rotateY": 337.5
+    },
+    "*-table-*-south": {
+      "base": "geodecraft:block/geodedisplaystand-table",
+      "rotateY": 0
+    },
+    "*-table-*-sse": {
+      "base": "geodecraft:block/geodedisplaystand-table",
+      "rotateY": 22.5
+    },
+    "*-table-*-se": {
+      "base": "geodecraft:block/geodedisplaystand-table",
+      "rotateY": 45
+    },
+    "*-table-*-ese": {
+      "base": "geodecraft:block/geodedisplaystand-table",
+      "rotateY": 67.5
+    },
+    "*-table-*-east": {
+      "base": "geodecraft:block/geodedisplaystand-table",
+      "rotateY": 90
+    },
+    "*-table-*-ene": {
+      "base": "geodecraft:block/geodedisplaystand-table",
+      "rotateY": 112.5
+    },
+    "*-table-*-ne": {
+      "base": "geodecraft:block/geodedisplaystand-table",
+      "rotateY": 135
+    },
+    "*-table-*-nne": {
+      "base": "geodecraft:block/geodedisplaystand-table",
+      "rotateY": 157.5
+    },
+    "*-table-*-north": {
+      "base": "geodecraft:block/geodedisplaystand-table",
+      "rotateY": 180
+    },
+    "*-table-*-nnw": {
+      "base": "geodecraft:block/geodedisplaystand-table",
+      "rotateY": 202.5
+    },
+    "*-table-*-nw": {
+      "base": "geodecraft:block/geodedisplaystand-table",
+      "rotateY": 225
+    },
+    "*-table-*-wnw": {
+      "base": "geodecraft:block/geodedisplaystand-table",
+      "rotateY": 247.5
+    },
+    "*-table-*-west": {
+      "base": "geodecraft:block/geodedisplaystand-table",
+      "rotateY": 270
+    },
+    "*-table-*-wsw": {
+      "base": "geodecraft:block/geodedisplaystand-table",
+      "rotateY": 292.5
+    },
+    "*-table-*-sw": {
+      "base": "geodecraft:block/geodedisplaystand-table",
+      "rotateY": 315
+    },
+    "*-table-*-ssw": {
+      "base": "geodecraft:block/geodedisplaystand-table",
+      "rotateY": 337.5
+    },
+    "*-plinth-*-south": {
+      "base": "geodecraft:block/geodedisplaystand-plinth",
+      "rotateY": 0
+    },
+    "*-plinth-*-sse": {
+      "base": "geodecraft:block/geodedisplaystand-plinth",
+      "rotateY": 22.5
+    },
+    "*-plinth-*-se": {
+      "base": "geodecraft:block/geodedisplaystand-plinth",
+      "rotateY": 45
+    },
+    "*-plinth-*-ese": {
+      "base": "geodecraft:block/geodedisplaystand-plinth",
+      "rotateY": 67.5
+    },
+    "*-plinth-*-east": {
+      "base": "geodecraft:block/geodedisplaystand-plinth",
+      "rotateY": 90
+    },
+    "*-plinth-*-ene": {
+      "base": "geodecraft:block/geodedisplaystand-plinth",
+      "rotateY": 112.5
+    },
+    "*-plinth-*-ne": {
+      "base": "geodecraft:block/geodedisplaystand-plinth",
+      "rotateY": 135
+    },
+    "*-plinth-*-nne": {
+      "base": "geodecraft:block/geodedisplaystand-plinth",
+      "rotateY": 157.5
+    },
+    "*-plinth-*-north": {
+      "base": "geodecraft:block/geodedisplaystand-plinth",
+      "rotateY": 180
+    },
+    "*-plinth-*-nnw": {
+      "base": "geodecraft:block/geodedisplaystand-plinth",
+      "rotateY": 202.5
+    },
+    "*-plinth-*-nw": {
+      "base": "geodecraft:block/geodedisplaystand-plinth",
+      "rotateY": 225
+    },
+    "*-plinth-*-wnw": {
+      "base": "geodecraft:block/geodedisplaystand-plinth",
+      "rotateY": 247.5
+    },
+    "*-plinth-*-west": {
+      "base": "geodecraft:block/geodedisplaystand-plinth",
+      "rotateY": 270
+    },
+    "*-plinth-*-wsw": {
+      "base": "geodecraft:block/geodedisplaystand-plinth",
+      "rotateY": 292.5
+    },
+    "*-plinth-*-sw": {
+      "base": "geodecraft:block/geodedisplaystand-plinth",
+      "rotateY": 315
+    },
+    "*-plinth-*-ssw": {
+      "base": "geodecraft:block/geodedisplaystand-plinth",
+      "rotateY": 337.5
+    }
+  },
+  "collisionSelectionBoxesByType": {
+    "*-column-*": [
+      {
+        "x1": 0.1438,
+        "y1": 0,
+        "z1": 0.1438,
+        "x2": 0.8563,
+        "y2": 0.1375,
+        "z2": 0.8563
+      },
+      {
+        "x1": 0.3188,
+        "y1": 0.1375,
+        "z1": 0.3188,
+        "x2": 0.6813,
+        "y2": 0.5781,
+        "z2": 0.6813
+      },
+      {
+        "x1": 0.1844,
+        "y1": 0.5781,
+        "z1": 0.1844,
+        "x2": 0.8156,
+        "y2": 0.6594,
+        "z2": 0.8156
+      }
+    ],
+    "*-table-*": [
+      {
+        "x1": 0.1388,
+        "y1": 0,
+        "z1": 0.1388,
+        "x2": 0.2394,
+        "y2": 0.6094,
+        "z2": 0.2394
+      },
+      {
+        "x1": 0.7606,
+        "y1": 0,
+        "z1": 0.1388,
+        "x2": 0.8613,
+        "y2": 0.6094,
+        "z2": 0.2394
+      },
+      {
+        "x1": 0.1388,
+        "y1": 0,
+        "z1": 0.7606,
+        "x2": 0.2394,
+        "y2": 0.6094,
+        "z2": 0.8613
+      },
+      {
+        "x1": 0.7606,
+        "y1": 0,
+        "z1": 0.7606,
+        "x2": 0.8613,
+        "y2": 0.6094,
+        "z2": 0.8613
+      },
+      {
+        "x1": 0.1138,
+        "y1": 0.5469,
+        "z1": 0.1138,
+        "x2": 0.8863,
+        "y2": 0.6631,
+        "z2": 0.8863
+      }
+    ],
+    "*-plinth-*": [
+      {
+        "x1": 0.1,
+        "y1": 0,
+        "z1": 0.1,
+        "x2": 0.9,
+        "y2": 0.6594,
+        "z2": 0.9
+      }
+    ]
+  },
+  "attributes": {
+    "handbook": {
+      "groupBy": [
+        "geodedisplaystand-{style}-{wood}-*"
+      ]
+    }
+  }
+}

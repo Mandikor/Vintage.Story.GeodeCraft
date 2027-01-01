@@ -54,11 +54,18 @@ namespace geodecraft.src
             client == null || slot.Itemstack == null || !ReferenceEquals(targetAtlas, client.BlockTextureAtlas)
                 ? null! : GeodeSurfaceMeshes.Build(client, client.Tesselator, slot.Itemstack)!;
 
-        private string DisplayName() => Lang.Get("geodecraft:half-name",
+        // Only special trader offer stacks accept other host-rock variants.
+        // Ordinary item matching remains unchanged, including crafting.
+        public override bool Satisfies(ItemStack thisStack, ItemStack otherStack) =>
+            GeodePolishedTrade.IsOffer(thisStack)
+                ? GeodePolishedTrade.Matches(thisStack, otherStack)
+                : base.Satisfies(thisStack, otherStack);
+
+        private string DisplayName(ItemStack? stack = null) => Lang.Get("geodecraft:half-name",
             Lang.Get("geodecraft:size-" + Variant["size"]),
             Lang.Get("geodecraft:filling-" + Variant["filling"]),
             Lang.Get("geodecraft:mineral-" + Variant["type"]),
-            Lang.Get("game:block-rock-" + Variant["rock"]));
+            GeodePolishedTrade.IsOffer(stack) ? Lang.Get("geodecraft:trade-any-rock") : Lang.Get("game:block-rock-" + Variant["rock"]));
 
         // Only intact, hollow large specimens share the geometry and cavity
         // of the original liquid container. Match the precise original rock
@@ -76,12 +83,17 @@ namespace geodecraft.src
         {
             base.GetHeldItemInfo(inSlot, dsc, world, withDebugInfo);
             GeodeFinishProgress.AppendInfo(dsc, inSlot.Itemstack);
+            if (GeodePolishedTrade.IsOffer(inSlot.Itemstack))
+            {
+                dsc.AppendLine(Lang.Get("geodecraft:trade-polished-demand"));
+                return;
+            }
             if (OriginalHalfCode(this) != null)
                 dsc.AppendLine(Lang.Get(GeodeFinishProgress.Read(inSlot.Itemstack).HasWork
                     ? "geodecraft:half-convert-worked" : "geodecraft:half-convert-help"));
         }
 
-        public override string GetHeldItemName(ItemStack itemStack) => DisplayName();
+        public override string GetHeldItemName(ItemStack itemStack) => DisplayName(itemStack);
         public override string GetPlacedBlockName(IWorldAccessor world, BlockPos pos) => DisplayName();
 
         private ItemStack StoredStack(IWorldAccessor world, BlockPos pos) =>
