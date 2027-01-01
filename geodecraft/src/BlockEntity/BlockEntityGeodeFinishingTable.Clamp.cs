@@ -96,8 +96,7 @@ public sealed partial class BlockEntityGeodeFinishingTable
             tess.TesselateShape(Block, insert, out var insertMesh, Block.Shape.RotateXYZCopy);
             if (insertMesh != null) pool.AddMeshData(insertMesh);
         }
-        var mesh = capi.TesselatorManager.GetDefaultBlockMesh(block)?.Clone();
-        if (mesh == null) tess.TesselateBlock(block, out mesh);
+        var mesh = GeodeSurfaceMeshes.Build(capi, tess, stack);
         if (mesh == null) return;
         // Half meshes stand cut-face up at their native height. Rotate them about
         // that height's midpoint, then set the fracture face on the abrasive.

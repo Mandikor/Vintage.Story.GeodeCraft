@@ -447,9 +447,160 @@
       }
     },
     {
-      "name": "rim-north",
+      "name": "rim-north-corner-west",
       "from": [
         6.5,
+        0.85,
+        6.5
+      ],
+      "to": [
+        7.0,
+        2,
+        6.9
+      ],
+      "rotationOrigin": [
+        6.5,
+        0.85,
+        6.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#geodeouter",
+          "uv": [
+            0.0,
+            0,
+            0.5,
+            1.15
+          ]
+        },
+        "east": {
+          "texture": "#geodeouter",
+          "uv": [
+            0,
+            0,
+            1,
+            1.15
+          ],
+          "enabled": false
+        },
+        "south": {
+          "texture": "#geodeouter",
+          "uv": [
+            0.0,
+            0,
+            0.5,
+            1.15
+          ]
+        },
+        "west": {
+          "texture": "#geodeouter",
+          "uv": [
+            0,
+            0,
+            1,
+            1.15
+          ]
+        },
+        "up": {
+          "texture": "#geodeouter",
+          "uv": [
+            0.0,
+            0,
+            0.5,
+            1
+          ]
+        },
+        "down": {
+          "texture": "#geodeouter",
+          "uv": [
+            0.0,
+            0,
+            0.5,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "name": "rim-north",
+      "from": [
+        7.0,
+        0.85,
+        6.5
+      ],
+      "to": [
+        9.0,
+        2,
+        6.9
+      ],
+      "rotationOrigin": [
+        6.5,
+        0.85,
+        6.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#geodeouter",
+          "uv": [
+            0.5,
+            0,
+            2.5,
+            1.15
+          ]
+        },
+        "east": {
+          "texture": "#geodeouter",
+          "uv": [
+            0,
+            0,
+            1,
+            1.15
+          ],
+          "enabled": false
+        },
+        "south": {
+          "texture": "#geodeouter",
+          "uv": [
+            0.5,
+            0,
+            2.5,
+            1.15
+          ]
+        },
+        "west": {
+          "texture": "#geodeouter",
+          "uv": [
+            0,
+            0,
+            1,
+            1.15
+          ],
+          "enabled": false
+        },
+        "up": {
+          "texture": "#crystalcolorsolid",
+          "uv": [
+            4.3637,
+            2.5455,
+            11.6363,
+            4
+          ]
+        },
+        "down": {
+          "texture": "#geodeouter",
+          "uv": [
+            0.5,
+            0,
+            2.5,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "name": "rim-north-corner-east",
+      "from": [
+        9.0,
         0.85,
         6.5
       ],
@@ -467,9 +618,9 @@
         "north": {
           "texture": "#geodeouter",
           "uv": [
+            2.5,
             0,
-            0,
-            3,
+            3.0,
             1.15
           ]
         },
@@ -485,9 +636,85 @@
         "south": {
           "texture": "#geodeouter",
           "uv": [
+            2.5,
+            0,
+            3.0,
+            1.15
+          ]
+        },
+        "west": {
+          "texture": "#geodeouter",
+          "uv": [
             0,
             0,
-            3,
+            1,
+            1.15
+          ],
+          "enabled": false
+        },
+        "up": {
+          "texture": "#geodeouter",
+          "uv": [
+            2.5,
+            0,
+            3.0,
+            1
+          ]
+        },
+        "down": {
+          "texture": "#geodeouter",
+          "uv": [
+            2.5,
+            0,
+            3.0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "name": "rim-south-corner-west",
+      "from": [
+        6.5,
+        0.85,
+        9.1
+      ],
+      "to": [
+        7.0,
+        2,
+        9.5
+      ],
+      "rotationOrigin": [
+        6.5,
+        0.85,
+        9.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#geodeouter",
+          "uv": [
+            0.0,
+            0,
+            0.5,
+            1.15
+          ]
+        },
+        "east": {
+          "texture": "#geodeouter",
+          "uv": [
+            0,
+            0,
+            1,
+            1.15
+          ],
+          "enabled": false
+        },
+        "south": {
+          "texture": "#geodeouter",
+          "uv": [
+            0.0,
+            0,
+            0.5,
             1.15
           ]
         },
@@ -503,18 +730,18 @@
         "up": {
           "texture": "#geodeouter",
           "uv": [
+            0.0,
             0,
-            0,
-            3,
+            0.5,
             1
           ]
         },
         "down": {
           "texture": "#geodeouter",
           "uv": [
+            0.0,
             0,
-            0,
-            3,
+            0.5,
             1
           ]
         }
@@ -523,7 +750,83 @@
     {
       "name": "rim-south",
       "from": [
+        7.0,
+        0.85,
+        9.1
+      ],
+      "to": [
+        9.0,
+        2,
+        9.5
+      ],
+      "rotationOrigin": [
         6.5,
+        0.85,
+        9.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#geodeouter",
+          "uv": [
+            0.5,
+            0,
+            2.5,
+            1.15
+          ]
+        },
+        "east": {
+          "texture": "#geodeouter",
+          "uv": [
+            0,
+            0,
+            1,
+            1.15
+          ],
+          "enabled": false
+        },
+        "south": {
+          "texture": "#geodeouter",
+          "uv": [
+            0.5,
+            0,
+            2.5,
+            1.15
+          ]
+        },
+        "west": {
+          "texture": "#geodeouter",
+          "uv": [
+            0,
+            0,
+            1,
+            1.15
+          ],
+          "enabled": false
+        },
+        "up": {
+          "texture": "#crystalcolorsolid",
+          "uv": [
+            4.3637,
+            12,
+            11.6363,
+            13.4545
+          ]
+        },
+        "down": {
+          "texture": "#geodeouter",
+          "uv": [
+            0.5,
+            0,
+            2.5,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "name": "rim-south-corner-east",
+      "from": [
+        9.0,
         0.85,
         9.1
       ],
@@ -541,9 +844,9 @@
         "north": {
           "texture": "#geodeouter",
           "uv": [
+            2.5,
             0,
-            0,
-            3,
+            3.0,
             1.15
           ]
         },
@@ -559,9 +862,9 @@
         "south": {
           "texture": "#geodeouter",
           "uv": [
+            2.5,
             0,
-            0,
-            3,
+            3.0,
             1.15
           ]
         },
@@ -572,23 +875,24 @@
             0,
             1,
             1.15
-          ]
+          ],
+          "enabled": false
         },
         "up": {
           "texture": "#geodeouter",
           "uv": [
+            2.5,
             0,
-            0,
-            3,
+            3.0,
             1
           ]
         },
         "down": {
           "texture": "#geodeouter",
           "uv": [
+            2.5,
             0,
-            0,
-            3,
+            3.0,
             1
           ]
         }
@@ -649,12 +953,12 @@
           ]
         },
         "up": {
-          "texture": "#geodeouter",
+          "texture": "#crystalcolorsolid",
           "uv": [
-            0,
-            0,
-            1,
-            2.1999999999999993
+            2.5455,
+            4,
+            4,
+            12
           ]
         },
         "down": {
@@ -723,12 +1027,12 @@
           ]
         },
         "up": {
-          "texture": "#geodeouter",
+          "texture": "#crystalcolorsolid",
           "uv": [
-            0,
-            0,
-            1,
-            2.1999999999999993
+            12,
+            4,
+            13.4545,
+            12
           ]
         },
         "down": {

@@ -398,7 +398,7 @@ namespace geodecraft.src
             if (dx * dx + dy * dy + dz * dz > 36) return false;
 
             var targetCode = BlockGeodeHalf.OriginalHalfCode(slot.Itemstack?.Block);
-            if (targetCode == null) return false;
+            if (targetCode == null || GeodeFinishProgress.Read(slot.Itemstack).HasWork) return false;
             var target = Api.World.GetBlock(targetCode);
             if (target == null || target.BlockId == 0) return false;
 

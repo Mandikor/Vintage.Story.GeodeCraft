@@ -109,6 +109,7 @@ public sealed partial class BlockEntityGeodeFinishingTable
         long elapsed = Math.Max(0, now - waterTickAt);
         waterTickAt = now;
         if (!WaterFlowing || elapsed == 0) return;
+        var previousStage = GeodeFinishProgress.Read(half).Stage;
         // Work only during the part of this interval when water was available.
         if (WetGrinding && Api?.Side == EnumAppSide.Server)
             GeodePadWear.Work(pad, half, Math.Min(elapsed / 1000.0, waterLitres / WaterFlowLitresPerSecond));
@@ -117,7 +118,7 @@ public sealed partial class BlockEntityGeodeFinishingTable
         if (waterLitres < 1e-8) waterLitres = 0;
         // Update the amount for the tooltip, but only rebuild terrain mesh
         // at half-litre boundaries, including empty.
-        MarkDirty(previousLevel != WaterLevel);
+        MarkDirty(previousLevel != WaterLevel || previousStage != GeodeFinishProgress.Read(half).Stage);
     }
 
     private void SaveWater(ITreeAttribute tree)

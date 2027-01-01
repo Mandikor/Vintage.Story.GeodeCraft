@@ -21,6 +21,12 @@ namespace geodecraft.src
             // block interaction over held-block placement while sneaking.
             if (byPlayer.Entity.Controls.Sneak && BlockGeodeHalf.OriginalHalfCode(slot.Itemstack?.Block) != null)
             {
+                if (GeodeFinishProgress.Read(slot.Itemstack).HasWork)
+                {
+                    if (world.Api is Vintagestory.API.Client.ICoreClientAPI capi)
+                        capi.TriggerIngameError(this, "half-convert-worked", Vintagestory.API.Config.Lang.Get("geodecraft:half-convert-worked"));
+                    return true;
+                }
                 if (world.Side == EnumAppSide.Server) table.TryConvertHalf(byPlayer, slot);
                 return true;
             }

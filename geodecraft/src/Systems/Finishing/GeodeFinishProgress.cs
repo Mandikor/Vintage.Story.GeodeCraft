@@ -2,6 +2,7 @@ using System;
 using System.Text;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
+using Vintagestory.API.Datastructures;
 
 namespace geodecraft.src;
 
@@ -23,12 +24,22 @@ public readonly record struct GeodeFinishProgress(GeodeSurfaceStage Stage, doubl
 
     public static GeodeFinishProgress Read(ItemStack? stack)
     {
-        int raw = stack?.Attributes.GetInt(StageAttribute) ?? 0;
+        // Vanilla /giveblock deserializes JSON integers as LongAttribute,
+        // whereas normal processing and existing saves use IntAttribute.
+        // Accept both without changing the saved format or truncating invalid values.
+        long raw = stack?.Attributes[StageAttribute] switch
+        {
+            IntAttribute value => value.value,
+            LongAttribute value => value.value,
+            _ => 0
+        };
         var stage = raw is >= 0 and <= 4 ? (GeodeSurfaceStage)raw : GeodeSurfaceStage.Untreated;
         double fraction = stack?.Attributes.GetDouble(ProgressAttribute) ?? 0;
         fraction = double.IsFinite(fraction) ? Math.Clamp(fraction, 0, 0.999999999) : 0;
         return new(stage, stage == GeodeSurfaceStage.Polished ? 0 : fraction);
     }
+
+    public bool HasWork => Stage != GeodeSurfaceStage.Untreated || Progress > 0;
 
     public string? RequiredGrade => Stage switch
     {

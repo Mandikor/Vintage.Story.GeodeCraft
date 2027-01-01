@@ -58,6 +58,54 @@
       },
       "crystalcolorsolid": {
         "base": "game:block/stone/quartz/full/plain1"
+      },
+      "finish-1-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-1-32"
+        ]
+      },
+      "finish-1-crystalcolorsolid": {
+        "base": "game:block/stone/quartz/full/plain1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-1-32"
+        ]
+      },
+      "finish-2-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-2-32"
+        ]
+      },
+      "finish-2-crystalcolorsolid": {
+        "base": "game:block/stone/quartz/full/plain1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-2-32"
+        ]
+      },
+      "finish-3-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-3-32"
+        ]
+      },
+      "finish-3-crystalcolorsolid": {
+        "base": "game:block/stone/quartz/full/plain1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-3-32"
+        ]
+      },
+      "finish-4-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-4-32"
+        ]
+      },
+      "finish-4-crystalcolorsolid": {
+        "base": "game:block/stone/quartz/full/plain1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-4-32"
+        ]
       }
     },
     "*-quartz": {
@@ -69,6 +117,54 @@
       },
       "crystalcolorsolid": {
         "base": "geodesandgemstones:block/smallgeodes/crystaltypes/quartz"
+      },
+      "finish-1-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-1-32"
+        ]
+      },
+      "finish-1-crystalcolorsolid": {
+        "base": "geodesandgemstones:block/smallgeodes/crystaltypes/quartz",
+        "overlays": [
+          "geodecraft:block/finishing/surface-1"
+        ]
+      },
+      "finish-2-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-2-32"
+        ]
+      },
+      "finish-2-crystalcolorsolid": {
+        "base": "geodesandgemstones:block/smallgeodes/crystaltypes/quartz",
+        "overlays": [
+          "geodecraft:block/finishing/surface-2"
+        ]
+      },
+      "finish-3-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-3-32"
+        ]
+      },
+      "finish-3-crystalcolorsolid": {
+        "base": "geodesandgemstones:block/smallgeodes/crystaltypes/quartz",
+        "overlays": [
+          "geodecraft:block/finishing/surface-3"
+        ]
+      },
+      "finish-4-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-4-32"
+        ]
+      },
+      "finish-4-crystalcolorsolid": {
+        "base": "geodesandgemstones:block/smallgeodes/crystaltypes/quartz",
+        "overlays": [
+          "geodecraft:block/finishing/surface-4"
+        ]
       }
     },
     "geodehalf-large-*-amethyst": {
@@ -80,6 +176,54 @@
       },
       "crystalcolorsolid": {
         "base": "geodesandgemstones:block/giantgeodes/crystaltypes/amethyst"
+      },
+      "finish-1-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-1-32"
+        ]
+      },
+      "finish-1-crystalcolorsolid": {
+        "base": "geodesandgemstones:block/giantgeodes/crystaltypes/amethyst",
+        "overlays": [
+          "geodecraft:block/finishing/surface-1-32"
+        ]
+      },
+      "finish-2-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-2-32"
+        ]
+      },
+      "finish-2-crystalcolorsolid": {
+        "base": "geodesandgemstones:block/giantgeodes/crystaltypes/amethyst",
+        "overlays": [
+          "geodecraft:block/finishing/surface-2-32"
+        ]
+      },
+      "finish-3-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-3-32"
+        ]
+      },
+      "finish-3-crystalcolorsolid": {
+        "base": "geodesandgemstones:block/giantgeodes/crystaltypes/amethyst",
+        "overlays": [
+          "geodecraft:block/finishing/surface-3-32"
+        ]
+      },
+      "finish-4-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-4-32"
+        ]
+      },
+      "finish-4-crystalcolorsolid": {
+        "base": "geodesandgemstones:block/giantgeodes/crystaltypes/amethyst",
+        "overlays": [
+          "geodecraft:block/finishing/surface-4-32"
+        ]
       }
     },
     "*-amethyst": {
@@ -91,6 +235,54 @@
       },
       "crystalcolorsolid": {
         "base": "geodesandgemstones:block/smallgeodes/crystaltypes/amethyst"
+      },
+      "finish-1-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-1-32"
+        ]
+      },
+      "finish-1-crystalcolorsolid": {
+        "base": "geodesandgemstones:block/smallgeodes/crystaltypes/amethyst",
+        "overlays": [
+          "geodecraft:block/finishing/surface-1"
+        ]
+      },
+      "finish-2-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-2-32"
+        ]
+      },
+      "finish-2-crystalcolorsolid": {
+        "base": "geodesandgemstones:block/smallgeodes/crystaltypes/amethyst",
+        "overlays": [
+          "geodecraft:block/finishing/surface-2"
+        ]
+      },
+      "finish-3-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-3-32"
+        ]
+      },
+      "finish-3-crystalcolorsolid": {
+        "base": "geodesandgemstones:block/smallgeodes/crystaltypes/amethyst",
+        "overlays": [
+          "geodecraft:block/finishing/surface-3"
+        ]
+      },
+      "finish-4-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-4-32"
+        ]
+      },
+      "finish-4-crystalcolorsolid": {
+        "base": "geodesandgemstones:block/smallgeodes/crystaltypes/amethyst",
+        "overlays": [
+          "geodecraft:block/finishing/surface-4"
+        ]
       }
     },
     "geodehalf-large-*-smokyquartz": {
@@ -102,6 +294,54 @@
       },
       "crystalcolorsolid": {
         "base": "geodesandgemstones:block/giantgeodes/crystaltypes/smokyquartz"
+      },
+      "finish-1-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-1-32"
+        ]
+      },
+      "finish-1-crystalcolorsolid": {
+        "base": "geodesandgemstones:block/giantgeodes/crystaltypes/smokyquartz",
+        "overlays": [
+          "geodecraft:block/finishing/surface-1-32"
+        ]
+      },
+      "finish-2-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-2-32"
+        ]
+      },
+      "finish-2-crystalcolorsolid": {
+        "base": "geodesandgemstones:block/giantgeodes/crystaltypes/smokyquartz",
+        "overlays": [
+          "geodecraft:block/finishing/surface-2-32"
+        ]
+      },
+      "finish-3-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-3-32"
+        ]
+      },
+      "finish-3-crystalcolorsolid": {
+        "base": "geodesandgemstones:block/giantgeodes/crystaltypes/smokyquartz",
+        "overlays": [
+          "geodecraft:block/finishing/surface-3-32"
+        ]
+      },
+      "finish-4-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-4-32"
+        ]
+      },
+      "finish-4-crystalcolorsolid": {
+        "base": "geodesandgemstones:block/giantgeodes/crystaltypes/smokyquartz",
+        "overlays": [
+          "geodecraft:block/finishing/surface-4-32"
+        ]
       }
     },
     "*-smokyquartz": {
@@ -113,6 +353,54 @@
       },
       "crystalcolorsolid": {
         "base": "geodesandgemstones:block/smallgeodes/crystaltypes/smokyquartz"
+      },
+      "finish-1-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-1-32"
+        ]
+      },
+      "finish-1-crystalcolorsolid": {
+        "base": "geodesandgemstones:block/smallgeodes/crystaltypes/smokyquartz",
+        "overlays": [
+          "geodecraft:block/finishing/surface-1"
+        ]
+      },
+      "finish-2-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-2-32"
+        ]
+      },
+      "finish-2-crystalcolorsolid": {
+        "base": "geodesandgemstones:block/smallgeodes/crystaltypes/smokyquartz",
+        "overlays": [
+          "geodecraft:block/finishing/surface-2"
+        ]
+      },
+      "finish-3-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-3-32"
+        ]
+      },
+      "finish-3-crystalcolorsolid": {
+        "base": "geodesandgemstones:block/smallgeodes/crystaltypes/smokyquartz",
+        "overlays": [
+          "geodecraft:block/finishing/surface-3"
+        ]
+      },
+      "finish-4-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-4-32"
+        ]
+      },
+      "finish-4-crystalcolorsolid": {
+        "base": "geodesandgemstones:block/smallgeodes/crystaltypes/smokyquartz",
+        "overlays": [
+          "geodecraft:block/finishing/surface-4"
+        ]
       }
     },
     "geodehalf-large-*-rosequartz": {
@@ -124,6 +412,54 @@
       },
       "crystalcolorsolid": {
         "base": "geodesandgemstones:block/giantgeodes/crystaltypes/rosequartz"
+      },
+      "finish-1-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-1-32"
+        ]
+      },
+      "finish-1-crystalcolorsolid": {
+        "base": "geodesandgemstones:block/giantgeodes/crystaltypes/rosequartz",
+        "overlays": [
+          "geodecraft:block/finishing/surface-1-32"
+        ]
+      },
+      "finish-2-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-2-32"
+        ]
+      },
+      "finish-2-crystalcolorsolid": {
+        "base": "geodesandgemstones:block/giantgeodes/crystaltypes/rosequartz",
+        "overlays": [
+          "geodecraft:block/finishing/surface-2-32"
+        ]
+      },
+      "finish-3-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-3-32"
+        ]
+      },
+      "finish-3-crystalcolorsolid": {
+        "base": "geodesandgemstones:block/giantgeodes/crystaltypes/rosequartz",
+        "overlays": [
+          "geodecraft:block/finishing/surface-3-32"
+        ]
+      },
+      "finish-4-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-4-32"
+        ]
+      },
+      "finish-4-crystalcolorsolid": {
+        "base": "geodesandgemstones:block/giantgeodes/crystaltypes/rosequartz",
+        "overlays": [
+          "geodecraft:block/finishing/surface-4-32"
+        ]
       }
     },
     "*-rosequartz": {
@@ -135,6 +471,54 @@
       },
       "crystalcolorsolid": {
         "base": "geodesandgemstones:block/smallgeodes/crystaltypes/rosequartz"
+      },
+      "finish-1-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-1-32"
+        ]
+      },
+      "finish-1-crystalcolorsolid": {
+        "base": "geodesandgemstones:block/smallgeodes/crystaltypes/rosequartz",
+        "overlays": [
+          "geodecraft:block/finishing/surface-1"
+        ]
+      },
+      "finish-2-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-2-32"
+        ]
+      },
+      "finish-2-crystalcolorsolid": {
+        "base": "geodesandgemstones:block/smallgeodes/crystaltypes/rosequartz",
+        "overlays": [
+          "geodecraft:block/finishing/surface-2"
+        ]
+      },
+      "finish-3-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-3-32"
+        ]
+      },
+      "finish-3-crystalcolorsolid": {
+        "base": "geodesandgemstones:block/smallgeodes/crystaltypes/rosequartz",
+        "overlays": [
+          "geodecraft:block/finishing/surface-3"
+        ]
+      },
+      "finish-4-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-4-32"
+        ]
+      },
+      "finish-4-crystalcolorsolid": {
+        "base": "geodesandgemstones:block/smallgeodes/crystaltypes/rosequartz",
+        "overlays": [
+          "geodecraft:block/finishing/surface-4"
+        ]
       }
     },
     "geodehalf-large-*-olivine": {
@@ -146,6 +530,54 @@
       },
       "crystalcolorsolid": {
         "base": "geodesandgemstones:block/giantgeodes/crystaltypes/olivine"
+      },
+      "finish-1-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-1-32"
+        ]
+      },
+      "finish-1-crystalcolorsolid": {
+        "base": "geodesandgemstones:block/giantgeodes/crystaltypes/olivine",
+        "overlays": [
+          "geodecraft:block/finishing/surface-1-32"
+        ]
+      },
+      "finish-2-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-2-32"
+        ]
+      },
+      "finish-2-crystalcolorsolid": {
+        "base": "geodesandgemstones:block/giantgeodes/crystaltypes/olivine",
+        "overlays": [
+          "geodecraft:block/finishing/surface-2-32"
+        ]
+      },
+      "finish-3-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-3-32"
+        ]
+      },
+      "finish-3-crystalcolorsolid": {
+        "base": "geodesandgemstones:block/giantgeodes/crystaltypes/olivine",
+        "overlays": [
+          "geodecraft:block/finishing/surface-3-32"
+        ]
+      },
+      "finish-4-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-4-32"
+        ]
+      },
+      "finish-4-crystalcolorsolid": {
+        "base": "geodesandgemstones:block/giantgeodes/crystaltypes/olivine",
+        "overlays": [
+          "geodecraft:block/finishing/surface-4-32"
+        ]
       }
     },
     "*-olivine": {
@@ -157,6 +589,54 @@
       },
       "crystalcolorsolid": {
         "base": "geodesandgemstones:block/smallgeodes/crystaltypes/olivine"
+      },
+      "finish-1-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-1-32"
+        ]
+      },
+      "finish-1-crystalcolorsolid": {
+        "base": "geodesandgemstones:block/smallgeodes/crystaltypes/olivine",
+        "overlays": [
+          "geodecraft:block/finishing/surface-1"
+        ]
+      },
+      "finish-2-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-2-32"
+        ]
+      },
+      "finish-2-crystalcolorsolid": {
+        "base": "geodesandgemstones:block/smallgeodes/crystaltypes/olivine",
+        "overlays": [
+          "geodecraft:block/finishing/surface-2"
+        ]
+      },
+      "finish-3-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-3-32"
+        ]
+      },
+      "finish-3-crystalcolorsolid": {
+        "base": "geodesandgemstones:block/smallgeodes/crystaltypes/olivine",
+        "overlays": [
+          "geodecraft:block/finishing/surface-3"
+        ]
+      },
+      "finish-4-geodeouter": {
+        "base": "game:block/stone/rock/{rock}1",
+        "overlays": [
+          "geodecraft:block/finishing/surface-4-32"
+        ]
+      },
+      "finish-4-crystalcolorsolid": {
+        "base": "geodesandgemstones:block/smallgeodes/crystaltypes/olivine",
+        "overlays": [
+          "geodecraft:block/finishing/surface-4"
+        ]
       }
     }
   },

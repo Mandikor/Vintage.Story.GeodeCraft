@@ -45,13 +45,25 @@ The finishing station is separate from the splitting worktable, so both can rema
 
 The station and its mounting recipe, all four pad grades, clamp motion for both specimen sizes, water handling, crank animation, particles and sounds have been tested in-game. Water and mounted components persist with the station; a held crank interaction does not resume automatically after reloading. The author also confirmed the sequential grinding and polishing passes, retained specimen progress, pad wear and exhausted-pad removal, and the colored tooltip in-game. The existing static preview blocks are development aids, not functional stations.
 
-**Not yet implemented:** visible changes to the cut face and mechanical power connection. The five surface states are stored and shown in tooltips, but the specimen models still have their original appearance. The rear axle is currently visual only.
+### Visible surface finish
+
+Each geode half now has five visible surface states:
+
+- **Untreated:** a freshly fractured surface with small three-dimensional rock and mineral tips, visible immediately after opening.
+- **Coarse-ground:** fewer, smaller tips and distinct but translucent coarse grinding marks.
+- **Medium-ground:** progressively smoother relief with finer grinding marks.
+- **Fine-ground:** only a few tiny remaining surface tips and faint marks.
+- **Polished:** a smooth, reflective cut surface, with occasional brief stationary glints on placed specimens.
+
+All four size/interior combinations retain their natural material colors and geometry. Hollow specimens are worked only along their cut rim; solid specimens are worked across the entire cut face. Natural crystals inside hollow halves are unaffected. The cut-face meshes follow each specimen's saved stage in the inventory, in hand, when placed, on compatible displays and in the finishing station. Glints occur only on polished surfaces with sufficient surrounding light, including carried torches or lanterns, and do not emit actual world light.
+
+The manual processing workflow is now implemented and tested in-game. Mechanical power is not yet implemented; the rear axle is currently visual only.
 
 With Toolsmith installed, its standard sandpaper replaces the duplicate coarse-sheet recipe and can be used to craft coarse pads. Geode Craft's quartz and flint sheets remain craftable and all three Geode Craft sheets can be converted to Toolsmith paper. This optional compatibility was verified using an isolated recipe fixture; real-mod gameplay validation remains pending.
 
 ## Original geode products
 
-An intact, large **hollow** Geode Craft half can be exchanged for the corresponding original open geode. Hold the half and sneak-right-click an empty, fully assembled worktable. The conversion consumes exactly one half and preserves its rock and mineral type. The original open geode is a 10-litre liquid container and can be used in the original table, chair and display recipes, even with original processing disabled. Small and solid halves cannot be converted.
+An intact, untreated, large **hollow** Geode Craft half can be exchanged for the corresponding original open geode. Once any grinding or polishing work has begun, conversion is blocked to protect the specimen's progress. Hold the half and sneak-right-click an empty, fully assembled worktable. The conversion consumes exactly one half and preserves its rock and mineral type. The original open geode is a 10-litre liquid container and can be used in the original table, chair and display recipes, even with original processing disabled. Small and solid halves cannot be converted.
 
 With the original open geode selected, open the survival handbook to see its matching furniture recipes. Display recipes cycle through compatible woods, and furniture pages include rotating rock-variant previews with matching ingredients and outputs. All original geode detail pages are available without filling the search list with duplicate furniture entries.
 
@@ -72,7 +84,7 @@ The C# source in `geodecraft/src/` is organized by responsibility, following the
 - `Systems/Animation/`: player strike and pry animations.
 - `Systems/GeodeWorking/`: processing state, damage, interior, crack geometry, opening layout and yield calculations.
 - `Systems/Compatibility/`: original processing, handbook, world-generation and optional Toolsmith abrasive compatibility.
-- `Systems/Finishing/`: two-block station layout, pressure-arm and drive motion, specimen progress, pad wear and tooltip colors.
+- `Systems/Finishing/`: two-block station layout, pressure-arm and drive motion, specimen progress, pad wear, tooltip colors, stage-specific meshes, three-dimensional cut-face roughness and illumination-dependent glints.
 - `Systems/GeodeCreativeInventory.cs`: creative inventory categorization.
 
 Namespaces, registered class names, asset codes and save data are unchanged by this layout.
@@ -113,11 +125,11 @@ Geode Craft currently targets Vintage Story **1.22.8**. It is an add-on for eith
 
 ## Roadmap
 
-The next milestone is visual differentiation of the five existing surface states: untreated, coarse-ground, medium-ground, fine-ground and polished. Refine the cut rim of hollow halves and full cut face of solid halves while preserving natural crystal geometry and existing material variant codes. Cleaning, mechanical power and additional mineral-related mod integrations remain planned.
+The manual splitting, grinding and polishing workflow and its five visible surface states are complete. The next milestone is to give polished specimens a meaningful use: higher-value luxury-trader offers and dedicated exhibition pieces. Ordinary furniture remains covered by the original mod. Mechanical power, survival balancing, further mineral uses and optional mod integrations remain planned.
 
 **Development status:** Geode Craft 0.1.0 is a work in progress. The current worktable, strike mechanics, visual effects and sound effects have been tested in-game. The author has tested geode opening and the corrected mineral textures in-game. Isolated server tests also verified the randomized output and persistence after reload with both supported base mods. The author also confirmed the three survival assembly stages, placement orientation, completed-table recovery, constrained opening direction and smooth small-jaw release in-game. Both settings of the original-processing switch and restored geode generation with the original base mod have also been confirmed in-game. The author verified the original half conversion, liquid storage, furniture crafting with andesite, granite, limestone, bauxite and sandstone, handbook previews, the creative tabs, upright mineral-find icons and the repaired rotten display-stand texture. Isolated registry checks covered 120 convertible half types, 1,920 original furniture recipes, 2,787 base-mod creative entries and 794 Geode Craft creative entries per supported base mod.
 
-The finishing-station prototype has also passed manual client tests; isolated 1.22.8 server checks covered 56 wood/orientation variants, native assembly and recovery in four directions, pad and specimen persistence, clamp interlocks, three water types, capacity, flow, crank motion and wet-abrasion conditions. The author verified the final audiovisual behavior, all four finishing stages, saved progress, wear and pad disposal, and the colored tooltip in-game. Native server probes covered all 480 specimen variants, the four sequential passes, wet-contact accounting, placed-half persistence, wear and replacement for all four grades. The color endpoints and interpolated values were checked against the compiled code. Multiplayer and the actual Toolsmith integration remain to be tested.
+The finishing-station prototype has also passed manual client tests; isolated 1.22.8 server checks covered 56 wood/orientation variants, native assembly and recovery in four directions, pad and specimen persistence, clamp interlocks, three water types, capacity, flow, crank motion and wet-abrasion conditions. The author verified the final audiovisual behavior, all four finishing stages, saved progress, wear and pad disposal, and the colored tooltip in-game. Native server probes covered all 480 specimen variants, the four sequential passes, wet-contact accounting, placed-half persistence, wear and replacement for all four grades. The color endpoints and interpolated values were checked against the compiled code. The author also confirmed the five visible surface stages, balanced relief distribution, translucent grinding marks, polished shine, fresh fracture relief during opening, and stationary glints in daylight and with carried lights in darkness. Build and geometry tests passed, including 25 shape-stage checks, 2,160 texture-size checks against both supported base mods, and 5,000 sampled glint positions; the client log showed no finishing-overlay size warnings. The untreated conversion route is protected against loss of processing progress. Multiplayer, survival balancing, and the actual Toolsmith integration remain to be tested.
 
 See [TODO.md](TODO.md) and [CHANGELOG.md](CHANGELOG.md) for the development progress.
 

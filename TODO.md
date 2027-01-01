@@ -2,7 +2,8 @@
 
 ## Next steps
 
-- [ ] Cache visual meshes/textures for the five surface states; level the cut face and progressively improve its appearance without damaging the natural interior crystals. Work only on the rim of hollow halves and the full cut surface of solid halves. Reflect the result in inventory, in-hand and world rendering.
+- [ ] Design and implement higher-value luxury-trader purchases for polished specimens, respecting saved finish state and size/mineral/interior differences.
+- [ ] Add special exhibition pieces for polished halves while preserving their finish; ordinary furniture remains the original mod's role.
 - [ ] Review grinding duration, abrasive lifetime and polishing costs during survival balance testing.
 - [ ] Integrate actual Vanilla mechanical drive at the rear axle, with optional automatic water feed in a later upgrade.
 - [ ] Validate the actual Toolsmith integration in-game; extend cleaning, mineral uses and optional mod integrations.
@@ -15,6 +16,12 @@
 - [ ] Validate multiplayer behavior, survival balance, translations and save compatibility before the first public release.
 
 ## Completed
+
+- [x] Five visible surface states with cached meshes, material-matched 16/32-pixel overlays, progressively diminishing three-dimensional relief and reflective polish for small/large, solid/hollow specimens. Keep natural interior crystals and original block IDs unchanged.
+- [x] Show fresh fracture roughness during opening and retain the correct stage in held, inventory, placed, contained and finishing-station meshes; refresh the station mesh when a pass completes.
+- [x] Short stationary glints on illuminated, placed polished halves, with distance-aware dynamic light from held sources. Confirmed in-game with natural and carried light.
+- [x] Protect any started or completed finishing work from conversion to original geode products; keep untouched large hollow halves convertible.
+- [x] Verify five command-issued surface stages, legacy integer attributes, 25 relief shape-stage cases, 2,160 matching texture resolutions and 5,000 glint positions. Final surface appearance approved in-game; no overlay size warnings in the client log.
 
 - [x] Persistent per-specimen finishing state and progress: untreated, coarse-ground, medium-ground, fine-ground and polished, using the existing 480 specimen block variants. State survives removal, placement, pickup and reinsertion.
 - [x] Sequential wet-contact processing with coarse sand, medium quartz, fine flint and leather/iron-oxide polishing pads. All four grades and progress retention confirmed in-game.

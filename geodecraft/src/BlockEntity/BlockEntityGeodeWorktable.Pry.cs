@@ -283,7 +283,8 @@ namespace geodecraft.src
                 RenderLooseFinds(pool, tess, half, finds, size, intact);
                 return true;
             }
-            var mesh = capi.TesselatorManager.GetDefaultBlockMesh(half)?.Clone();
+            var mesh = isOpened ? GeodeSurfaceMeshes.Build(capi, tess, new ItemStack(half))
+                : capi.TesselatorManager.GetDefaultBlockMesh(half)?.Clone();
             if (mesh == null) tess.TesselateBlock(half, out mesh);
             if (mesh == null) return false;
 

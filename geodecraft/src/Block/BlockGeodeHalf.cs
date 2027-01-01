@@ -1,12 +1,59 @@
 using System.Text;
+using System.Collections.Generic;
+using Vintagestory.API.Client;
+using Vintagestory.GameContent;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Vintagestory.API.MathTools;
 
 namespace geodecraft.src
 {
-    public sealed class BlockGeodeHalf : Block
+    public sealed class BlockGeodeHalf : Block, IContainedMeshSource
     {
+        private ICoreClientAPI? client;
+        private readonly Dictionary<GeodeSurfaceStage, MultiTextureMeshRef> finishMeshes = new();
+
+        public override void OnLoaded(ICoreAPI api)
+        {
+            base.OnLoaded(api);
+            client = api as ICoreClientAPI;
+        }
+
+        public override void OnUnloaded(ICoreAPI api)
+        {
+            if (api.Side == EnumAppSide.Client)
+            {
+                foreach (var mesh in finishMeshes.Values) mesh.Dispose();
+                finishMeshes.Clear();
+            }
+            client = null;
+            base.OnUnloaded(api);
+        }
+
+        public override void OnBeforeRender(ICoreClientAPI capi, ItemStack itemstack,
+            EnumItemRenderTarget target, ref ItemRenderInfo renderinfo)
+        {
+            base.OnBeforeRender(capi, itemstack, target, ref renderinfo);
+            var stage = GeodeFinishProgress.Read(itemstack).Stage;
+
+            if (!finishMeshes.TryGetValue(stage, out var model) || model.Disposed)
+            {
+                var mesh = GeodeSurfaceMeshes.Build(capi, capi.Tesselator, itemstack);
+                if (mesh == null) return;
+                finishMeshes[stage] = model = capi.Render.UploadMultiTextureMesh(mesh);
+            }
+            renderinfo.ModelRef = model;
+        }
+
+        // Shelves and display cases cache meshes independently of the held item renderer.
+        // Include the completed stage in the key; partial progress intentionally shares it.
+        public string GetMeshCacheKey(ItemSlot slot) =>
+            Code + "-finish-" + (int)GeodeFinishProgress.Read(slot.Itemstack).Stage;
+
+        public MeshData GenMesh(ItemSlot slot, ITextureAtlasAPI targetAtlas, BlockPos atBlockPos) =>
+            client == null || slot.Itemstack == null || !ReferenceEquals(targetAtlas, client.BlockTextureAtlas)
+                ? null! : GeodeSurfaceMeshes.Build(client, client.Tesselator, slot.Itemstack)!;
+
         private string DisplayName() => Lang.Get("geodecraft:half-name",
             Lang.Get("geodecraft:size-" + Variant["size"]),
             Lang.Get("geodecraft:filling-" + Variant["filling"]),
@@ -30,7 +77,8 @@ namespace geodecraft.src
             base.GetHeldItemInfo(inSlot, dsc, world, withDebugInfo);
             GeodeFinishProgress.AppendInfo(dsc, inSlot.Itemstack);
             if (OriginalHalfCode(this) != null)
-                dsc.AppendLine(Lang.Get("geodecraft:half-convert-help"));
+                dsc.AppendLine(Lang.Get(GeodeFinishProgress.Read(inSlot.Itemstack).HasWork
+                    ? "geodecraft:half-convert-worked" : "geodecraft:half-convert-help"));
         }
 
         public override string GetHeldItemName(ItemStack itemStack) => DisplayName();
