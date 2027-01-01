@@ -273,6 +273,8 @@
   "finishing-water-fill": "Right-click the reservoir with fresh, salt or hot water to fill.",
   "finishing-tap-open": "Tap open. Right-click with an empty hand to close.",
   "finishing-tap-closed": "Tap closed. Right-click with an empty hand to open.",
+  "finishing-mechanical-running": "Mechanical drive running.",
+  "finishing-mechanical-connected": "Connected to mechanical network.",
   "finishing-crank-start": "Hold right-click on the crank with an empty hand to turn.",
   "finishing-crank-unclamped": "Clamp the geode half first.",
   "finishing-crank-wet": "Wet grinding: open the tap and supply water.",

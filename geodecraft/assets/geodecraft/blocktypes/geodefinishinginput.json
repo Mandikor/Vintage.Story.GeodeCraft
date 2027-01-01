@@ -1,0 +1,22 @@
+{
+  "code": "geodefinishinginput",
+  "class": "GeodeCraftFinishingInput",
+  "entityClass": "Generic",
+  "entityBehaviors": [{ "name": "GeodeCraftMechanicalConsumer", "properties": { "mechPartShape": null, "resistance": 0.1 } }],
+  "handbook": { "exclude": true },
+  "variantgroups": [
+    { "code": "dx", "states": ["n1", "0", "p1"] },
+    { "code": "dy", "states": ["0"] },
+    { "code": "dz", "states": ["n1", "0", "p1"] }
+  ],
+  "skipVariants": ["*-n1-0-n1", "*-n1-0-p1", "*-0-0-0", "*-p1-0-n1", "*-p1-0-p1"],
+  "shape": { "base": "game:block/basic/nothing" },
+  "drawtype": "json",
+  "sidesolid": { "all": false },
+  "sideopaque": { "all": false },
+  "blockmaterial": "Wood",
+  "replaceable": 160,
+  "resistance": 4,
+  "lightAbsorption": 0,
+  "drops": []
+}

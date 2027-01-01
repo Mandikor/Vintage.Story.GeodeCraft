@@ -95,7 +95,7 @@ public sealed partial class BlockEntityGeodeFinishingTable
             DisposeFinishingSounds();
             return;
         }
-        float speed = Math.Clamp((float)(driveMotion.Sample(capi.World.ElapsedMilliseconds).speed /
+        float speed = Math.Clamp((float)(SampleDrive(capi.World.ElapsedMilliseconds).speed /
             FinishingDriveMotion.CrankDegreesPerMs), 0f, 1f);
         bool contact = AbrasiveContact;
         string? grade = PadGrade(pad);

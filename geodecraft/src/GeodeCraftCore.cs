@@ -17,6 +17,8 @@ namespace geodecraft.src
         {
             api.RegisterBlockClass("GeodeCraftWorktable", typeof(BlockGeodeWorktable));
             api.RegisterBlockClass("GeodeCraftFinishingTable", typeof(BlockGeodeFinishingTable));
+            api.RegisterBlockClass("GeodeCraftFinishingInput", typeof(BlockGeodeFinishingInput));
+            api.RegisterBlockEntityBehaviorClass("GeodeCraftMechanicalConsumer", typeof(FinishingMechanicalConsumer));
             api.RegisterBlockEntityClass("GeodeCraftFinishingTableEntity", typeof(BlockEntityGeodeFinishingTable));
             api.RegisterBlockClass("GeodeCraftWorktableBase", typeof(BlockGeodeWorktableBase));
             api.RegisterBlockClass("GeodeCraftWorktableMounted", typeof(BlockGeodeWorktableMounted));

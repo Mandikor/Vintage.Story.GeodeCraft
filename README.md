@@ -15,7 +15,7 @@ Geode Craft expands the experience of discovering and processing geodes. Its goa
 - Persistent processing progress, including the hidden interior type. Partially worked geodes retain their cracks when carried, placed, or returned to the worktable.
 - Normal tool durability consumption during survival gameplay.
 - A dedicated chisel-only pry-open action that reveals the geode interior and yields persistent randomized halves, crystals, specimens and fragments. The halves open along the clear front/rear axis of the table, and the small-geode jaws release during opening.
-- A separate two-block finishing station, with replaceable abrasive pads, animated pressure arm, 10-litre water reservoir, manual tap and hand-cranked rotary platter. The station supports three sequential wet grinding passes, final polishing, persistent specimen progress, material-dependent pad wear and dynamic color-coded feedback.
+- A separate two-block finishing station, with replaceable abrasive pads, animated pressure arm, 10-litre water reservoir, manual tap and a rotary platter with manual or native mechanical drive. The station supports three sequential wet grinding passes, final polishing, persistent specimen progress, material-dependent pad wear and dynamic color-coded feedback.
 - Direct luxury-trader purchases of fully polished halves and three craftable exhibition pedestal styles with 14 wood variants, 16 placement directions and seven adjustable cradle angles.
 
 ## Building the worktable in Survival
@@ -39,12 +39,18 @@ The finishing station is separate from the splitting worktable, so both can rema
 3. Craft sandpaper from sand (coarse), crushed quartz (medium) or powdered flint (fine), one parchment and 0.5 litres of hot pitch glue in a bucket, fired bowl or jug. Each recipe produces four sheets. Arrange four sheets of the same grade in a 2x2 grid to produce one grinding pad. Unused pads stack up to eight. Craft a polishing pad from one iron-oxide powder and one piece of normal leather in a vertical grid. Quartz-family mineral fragments can also be crushed into crushed quartz.
 4. Right-click the platter with a grinding pad and then with a small or large geode half. Right-click the swivel arm with an empty hand to swing it into place and lower its leather-padded pressure head. Right-click again to release; remove the geode before removing the pad.
 5. Right-click the reservoir with a water-filled liquid container. Fresh water, salt water and hot water are treated equally and can be mixed; capacity is 10 litres. Right-click the tap with an empty hand to open or close it. Water consumption is 0.025 litres per second (1.5 litres per minute) while the tap is open in a loaded station, even if the platter is stationary. The water level, tap position and discharge are visible.
-6. Hold the right mouse button on the front crank with an empty hand. The crank and platter accelerate smoothly, with 2:1 gearing, and coast briefly on release. The clamped specimen stays stationary while the abrasive turns underneath. The drive can turn without water, but processing and wet-abrasion effects require a usable matching pad, clamped specimen and flowing water. Interlocks prevent unclamping or removing components while the drive is moving.
+6. With no mechanical rotation, hold the right mouse button on the front crank with an empty hand. The crank and platter accelerate smoothly, with 2:1 gearing, and coast briefly on release. Alternatively, connect the rear axle to a powered native mechanical network as described below. The clamped specimen stays stationary while the abrasive turns underneath. The drive can turn without water, but processing and wet-abrasion effects require a usable matching pad, clamped specimen and flowing water. Interlocks prevent mounting, unclamping or removing components while the drive is moving.
 7. Process each half in order: coarse sand, medium quartz, fine flint, then leather polishing. Larger, solid and harder specimens take longer. Each completed pass unlocks the next; interrupted work resumes at its saved progress, even after removing, placing or reinserting the half. The same specimen block IDs are retained.
 8. The abrasive wears only during productive wet contact; harder host rocks consume more pad life. Remove the half before changing the pad. Partly used pads preserve their remaining durability and cannot be merged; fresh pads still stack to eight. Completely exhausted pads stay mounted until removed, then disintegrate with a tearing sound rather than becoming waste items. Breaking the table does not drop exhausted pads.
 9. Coarse pads produce larger rock-colored particles, medium pads smaller particles, fine pads predominantly fine wet spray, and polishing produces fine slurry without rock chips. Native positional sound layers reproduce the wooden crank, water and abrasive contact; the blend varies with grit and speed and fades as the drive stops. The tooltip shows remaining pad condition and current pass progress on a smooth red-yellow-green scale (0%, 50%, 100%). A completed pass remains visibly at 100% while its pad is mounted.
 
 The station and its mounting recipe, all four pad grades, clamp motion for both specimen sizes, water handling, crank animation, particles and sounds have been tested in-game. Water and mounted components persist with the station; a held crank interaction does not resume automatically after reloading. The author also confirmed the sequential grinding and polishing passes, retained specimen progress, pad wear and exhausted-pad removal, and the colored tooltip in-game. The existing static preview blocks are development aids, not functional stations.
+
+### Mechanical power
+
+The rear connector, centered on the right-hand base block at half-block height, matches the cross-section of a vanilla wooden axle. Connect a wooden axle, angled gear, transmission (with a clutch for switching), or creative motor to that rear face. The station is a native mechanical consumer with resistance 0.1, the same base resistance as the vanilla quern. It needs sufficient torque to turn, and its platter and processing rate follow the actual geared speed of the network. The front hand crank stays stationary and cannot be used while mechanical power is turning the input; hand operation becomes available again when it stops.
+
+Stop or disengage the drive before mounting or removing a pad or specimen, or releasing the pressure arm. Grinding still requires a clamped specimen, the appropriate usable pad and flowing water. The manual tap and its existing consumption rate are unchanged. Mechanical operation does not require another crafted component; previously placed finishing stations upgrade their matching native drive-side proxy when loaded, preserving the station and its contents.
 
 ### Visible surface finish
 
@@ -58,7 +64,7 @@ Each geode half now has five visible surface states:
 
 All four size/interior combinations retain their natural material colors and geometry. Hollow specimens are worked only along their cut rim; solid specimens are worked across the entire cut face. Natural crystals inside hollow halves are unaffected. The cut-face meshes follow each specimen's saved stage in the inventory, in hand, when placed, on compatible displays and in the finishing station. Glints occur only on polished surfaces with sufficient surrounding light, including carried torches or lanterns, and do not emit actual world light.
 
-The manual processing workflow is now implemented and tested in-game. Mechanical power is not yet implemented; the rear axle is currently visual only.
+The manual and mechanical processing workflows are now implemented and tested in-game.
 
 With Toolsmith installed, its standard sandpaper replaces the duplicate coarse-sheet recipe and can be used to craft coarse pads. Geode Craft's quartz and flint sheets remain craftable and all three Geode Craft sheets can be converted to Toolsmith paper. This optional compatibility was verified using an isolated recipe fixture; real-mod gameplay validation remains pending.
 
@@ -105,7 +111,7 @@ With the original open geode selected, open the survival handbook to see its mat
 
 ## Creative inventory
 
-Two dedicated tabs are added alongside the existing creative categories: **Geodes and Gemstones** (either supported base mod) and **Geode Craft**. They include all collectible families and material variants, with a single canonical orientation for directional blocks. New block and item definitions in these domains are added automatically. Previously hidden processing states remain hidden from the survival handbook.
+Two dedicated tabs are added alongside the existing creative categories: **Geodes and Gemstones** (either supported base mod) and **Geode Craft**. They include all collectible families and material variants, with a single canonical orientation for directional blocks. New collectible block and item definitions in these domains are added automatically; the internal mechanical multiblock proxies are deliberately excluded. Previously hidden processing states remain hidden from the survival handbook.
 
 ## Source layout
 
@@ -113,14 +119,14 @@ The C# source in `geodecraft/src/` is organized by responsibility, following the
 
 - `GeodeCraftCore.cs`: mod entry point, class registration and compatibility initialization.
 - `Block/`: worktable assembly blocks, worked geodes and geode halves.
-- `BlockEntity/`: persistent worktable and geode state, including partial classes for finishing-station clamping, water, hand drive, rendering and audio.
+- `BlockEntity/`: persistent worktable and geode state, including partial classes for finishing-station clamping, water, manual and mechanical drive, rendering and audio.
 - `Item/`: loose mineral finds and abrasive-pad durability.
 - `Config/`: versioned server configuration.
 - `Gui/`: client-side handbook recipe presentation.
 - `Systems/Animation/`: player strike and pry animations.
 - `Systems/GeodeWorking/`: processing state, damage, interior, crack geometry, opening layout and yield calculations, display-cradle motion and wrench interaction.
 - `Systems/Compatibility/`: original processing, handbook, world-generation and optional Toolsmith abrasive compatibility.
-- `Systems/Finishing/`: two-block station layout, pressure-arm and drive motion, specimen progress, pad wear, tooltip colors, stage-specific meshes, three-dimensional cut-face roughness and illumination-dependent glints.
+- `Systems/Finishing/`: two-block station layout, pressure-arm and drive motion, native mechanical consumer, specimen progress, pad wear, tooltip colors, stage-specific meshes, three-dimensional cut-face roughness and illumination-dependent glints.
 - `Systems/Trading/`: polished-specimen demand, prices and native tradable-stack matching.
 - `Systems/GeodeCreativeInventory.cs`: creative inventory categorization.
 
@@ -138,7 +144,7 @@ The models are under geodecraft/assets/geodecraft/shapes/:
 
 Keep common geometry and texture keys consistent across the relevant model files. The code depends on the named turntable, jaw-left and jaw-right elements; the guide rails and jaws must remain children of the turntable, and each leather pad must remain a child of its jaw. The platter pivot is (8, 13, 8), the geode support height is 14.05 model units, small jaws move inward by 4 units and large jaws lift by 2.5 units. Changes to these functional dimensions require corresponding code and collision-box adjustments. Cosmetic changes are safe when these constraints are preserved.
 
-The finishing station uses `block/geodefinishingtable.json`, with three static `geodefinishingpreview-*.json` shapes for development previews and separate mounted-pad, small-insert and reservoir-water shapes. The rotary platter and its pad carrier must remain under `turntable` (pivot 8, 13, 8). The abrasive surface is at 15.9 model units; the crank rotates around (24, 8, 16.1), and the swivel arm around (18.8, 24.6, 8). Keep the `crank`, `crank-shaft`, `drive-rear-axle-*`, `swivel-arm`, `pressure-*` and `water-tap-lever` names and hierarchy synchronized with their renderers. Position or size changes may also require interaction hitbox adjustments.
+The finishing station uses `block/geodefinishingtable.json`, with three static `geodefinishingpreview-*.json` shapes for development previews and separate mounted-pad, small-insert and reservoir-water shapes. The rotary platter and its pad carrier must remain under `turntable` (pivot 8, 13, 8). The abrasive surface is at 15.9 model units; the crank rotates around (24, 8, 16.1), and the swivel arm around (18.8, 24.6, 8). Keep the `crank`, `crank-shaft`, `drive-rear-axle-*`, `swivel-arm`, `pressure-*` and `water-tap-lever` names and hierarchy synchronized with their renderers. The rear axle pivot is (24, 8, 0), with a 4-by-2 and 2-by-4 model-unit cross-section matching the native wooden axle. The front crank and rear shaft have separate animated meshes; the mechanical connector remains in the drive-side base cell. Position or size changes may also require interaction hitbox adjustments.
 
 The exhibition pedestals use `block/geodedisplaystand-column.json`, `block/geodedisplaystand-table.json` and `block/geodedisplaystand-plinth.json`, with shared `block/geodedisplaystand-cradle-small.json` and `block/geodedisplaystand-cradle-large.json` holder models. The wooden top is at 10.55 model units. Elements named `mount-*` and `hinge-*` remain fixed; all other cradle elements follow the hinge rotation. The reference pose is 45 degrees. The small pivot is (8, 13.3, 7.8), and the large pivot is (8, 16.4, 6.7). Maintain these pivots, specimen alignment and the angle-specific bounds in `GeodeDisplayMotion` when editing the cradle geometry.
 
@@ -164,7 +170,7 @@ Geode Craft currently targets Vintage Story **1.22.8**. It is an add-on for eith
 
 ## Roadmap
 
-The manual splitting, grinding and polishing workflow, five visible surface states, polished-specimen trade and the three dedicated exhibition pedestals are complete. A later model milestone will introduce more naturally shaped geodes, diverse three-dimensional interior crystals and additional visual variants, preserving existing specimen, finish and trade data. Ordinary furniture remains covered by the original mod. Mechanical power, survival balancing, further mineral uses and optional mod integrations remain planned.
+The manual splitting, manual and mechanically driven grinding and polishing workflow, five visible surface states, polished-specimen trade and the three dedicated exhibition pedestals are complete. A later model milestone will introduce more naturally shaped geodes, diverse three-dimensional interior crystals and additional visual variants, preserving existing specimen, finish and trade data. Ordinary furniture remains covered by the original mod. Optional automatic water supply, survival balancing, further mineral uses and optional mod integrations remain planned.
 
 **Development status:** Geode Craft 0.1.0 is a work in progress. The current worktable, strike mechanics, visual effects and sound effects have been tested in-game. The author has tested geode opening and the corrected mineral textures in-game. Isolated server tests also verified the randomized output and persistence after reload with both supported base mods. The author also confirmed the three survival assembly stages, placement orientation, completed-table recovery, constrained opening direction and smooth small-jaw release in-game. Both settings of the original-processing switch and restored geode generation with the original base mod have also been confirmed in-game. The author verified the original half conversion, liquid storage, furniture crafting with andesite, granite, limestone, bauxite and sandstone, handbook previews, the creative tabs, upright mineral-find icons and the repaired rotten display-stand texture. Isolated registry checks covered 120 convertible half types, 1,920 original furniture recipes, 2,787 base-mod creative entries and 794 Geode Craft creative entries per supported base mod.
 
@@ -172,7 +178,7 @@ The finishing-station prototype has also passed manual client tests; isolated 1.
 
 The author also confirmed the luxury-trader purchases of polished specimens and the three exhibition pedestals, including the 22.5-degree placement increments, seven wrench-adjusted inclinations, crafting recipes and survival recovery of the pedestal and geode. Native trade tests covered all 480 specimen variants in each supported base mod. The final isolated pedestal probe passed 12,689 checks on 1.22.8, including 672 block variants, 42 registered recipes and their native crafting outputs, angular positioning, preservation of mounted specimens and saved inclination, and matching mesh/glint transforms. The test server startup reported no recipe resolution errors.
 
-See [TODO.md](TODO.md) and [CHANGELOG.md](CHANGELOG.md) for the development progress.
+The rear mechanical drive was verified in an isolated Vintage Story 1.22.8 server using Geodes and Gemstones: 370 checks passed, covering 16 native power circuits (direct creative motor, wooden axle, angled gears, and transmission with clutch in all four station orientations), actual network resistance, wet-only progress and pad wear, water consumption, disconnection and multiblock removal. The author confirmed the mechanical and manual drive handover, stationary crank during powered operation, speed and torque behavior, and the placement, clamping, grinding and removal interlocks in-game.
 
 [Vintage Story ModDB](https://mods.vintagestory.at/geodecraft)
 

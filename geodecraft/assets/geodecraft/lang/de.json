@@ -272,6 +272,8 @@
   "finishing-water-fill": "Rechtsklick auf den Behälter mit Wasser, Salzwasser oder heißem Wasser: befüllen.",
   "finishing-tap-open": "Wasserhahn offen. Rechtsklick mit leerer Hand: schließen.",
   "finishing-tap-closed": "Wasserhahn geschlossen. Rechtsklick mit leerer Hand: öffnen.",
+  "finishing-mechanical-running": "Mechanischer Antrieb läuft.",
+  "finishing-mechanical-connected": "Mit dem Mechaniknetz verbunden.",
   "finishing-crank-start": "Rechte Maustaste mit leerer Hand auf der Kurbel gedrückt halten: drehen.",
   "finishing-crank-unclamped": "Arretiere zuerst die Geodenhälfte.",
   "finishing-crank-wet": "Nassschleifen: Hahn öffnen und Wasser zuführen.",

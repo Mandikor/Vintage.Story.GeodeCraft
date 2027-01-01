@@ -112,7 +112,7 @@ public sealed partial class BlockEntityGeodeFinishingTable
         var previousStage = GeodeFinishProgress.Read(half).Stage;
         // Work only during the part of this interval when water was available.
         if (WetGrinding && Api?.Side == EnumAppSide.Server)
-            GeodePadWear.Work(pad, half, Math.Min(elapsed / 1000.0, waterLitres / WaterFlowLitresPerSecond));
+            GeodePadWear.Work(pad, half, Math.Min(elapsed / 1000.0, waterLitres / WaterFlowLitresPerSecond) * WorkSpeedMultiplier);
         int previousLevel = WaterLevel;
         waterLitres = Math.Max(0, waterLitres - elapsed * WaterFlowLitresPerSecond / 1000.0);
         if (waterLitres < 1e-8) waterLitres = 0;

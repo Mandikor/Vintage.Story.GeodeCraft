@@ -31,6 +31,8 @@ public static class GeodeCreativeInventory
     public static bool AddTab(JObject definition, string tab)
     {
         if (definition.GetValue("code", StringComparison.OrdinalIgnoreCase)?.Type != JTokenType.String) return false;
+        // Internal multiblock nodes are not items a player should ever place.
+        if (tab == CraftTab && (string?)definition["code"] == "geodefinishinginput") return false;
         var groups = definition.GetValue("variantgroups", StringComparison.OrdinalIgnoreCase) as JArray;
         // Only one inventory item per orientation, with all material variants.
         // A placed object still rotates normally using its existing behavior.

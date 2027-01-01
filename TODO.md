@@ -4,7 +4,7 @@
 
 - [ ] Later milestone: replace the transitional original-style geode geometry with the approved visual direction from the approved 2027-01-01 A/B/C exhibition-pedestal concept sheet: naturally rounded but irregular/faceted voxel shells, a narrow stone perimeter and a visibly polished cut rim or solid fracture face, deep hollow interiors with distinct three-dimensional crystal clusters, and multiple natural silhouettes, crystal arrangements and color/material variations. Treat the new geometry as a separate milestone; plan migration carefully so existing blocks, finds, processing states, trade and original-mod conversion remain compatible.
 - [ ] Review grinding duration, abrasive lifetime and polishing costs during survival balance testing.
-- [ ] Integrate actual Vanilla mechanical drive at the rear axle, with optional automatic water feed in a later upgrade.
+- [ ] Consider an optional automatic water feed in a later upgrade; retain manual tap control.
 - [ ] Validate the actual Toolsmith integration in-game; extend cleaning, mineral uses and optional mod integrations.
 - [ ] Remove development-only finishing preview blocks when their save compatibility and release handling are decided.
 
@@ -15,6 +15,11 @@
 - [ ] Validate multiplayer behavior, survival balance, translations and save compatibility before the first public release.
 
 ## Completed
+
+- [x] Match the rear axle cross-section and bearing to the vanilla wooden axle, centered at the drive-side base cell and aligned in all four station orientations.
+- [x] Native mechanical consumer at the rear connector, using the vanilla quern's 0.1 resistance; direct motor, axle, angled gear and transmission with clutch work in all four orientations. Existing stations upgrade their matching technical proxy without changing the controller or specimen data.
+- [x] Automatic drive follows actual geared network speed and torque. The front crank remains stationary and unavailable while powered, and manual operation is available when mechanical rotation stops. Retain the manual tap, wet-processing requirements and stationary-component interlocks.
+- [x] Mechanical operation and stopping, wet-only progress and wear, water consumption, and multiblock removal passed 370 isolated native server checks. Author confirmed drive switching, required power, speed response, clamp/water conditions and stationary removal in-game.
 
 - [x] Three approved exhibition pedestal designs (fluted column, four-legged stand and paneled museum plinth), each in 14 wood variants, with fitted leather-padded brass cradles for small and large, solid and hollow halves.
 - [x] Three distinct shaped survival recipes with identical material costs: one matching debarked log, four boards, four brass nails and strips, one brass ingot and one normal leather. All 42 recipes resolve and craft correctly; restrict recipe expansion to valid woods, including aged and very aged.

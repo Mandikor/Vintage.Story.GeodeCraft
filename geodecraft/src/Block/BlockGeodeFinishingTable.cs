@@ -15,6 +15,13 @@ public sealed class BlockGeodeFinishingTable : Block
     public const int CrankSelectionIndex = 7;
     public const int HalfSelectionIndex = 8;
 
+    public override void OnBlockPlaced(IWorldAccessor world, BlockPos pos, ItemStack byItemStack = null!)
+    {
+        base.OnBlockPlaced(world, pos, byItemStack);
+        if (world.Side == EnumAppSide.Server && world.BlockAccessor.GetBlockEntity(pos) is BlockEntityGeodeFinishingTable table)
+            table.EnsureMechanicalInput();
+    }
+
     public override bool OnBlockInteractStart(IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel)
     {
         if (blockSel == null) return false;
